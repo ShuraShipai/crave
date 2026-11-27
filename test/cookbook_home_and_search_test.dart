@@ -1,4 +1,5 @@
 import 'package:crave/features/cookbook/presentation/widgets/recipe_data.dart';
+import 'package:crave/features/cookbook/presentation/widgets/add_recipe_sheet.dart';
 import 'package:crave/features/cookbook/presentation/screens/cookbook_home_screen.dart';
 import 'package:crave/features/search/search_screen.dart';
 import 'package:flutter/material.dart';
@@ -72,6 +73,20 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Good morning'), findsOneWidget);
+  });
+
+  testWidgets('cookbook add button opens the add recipe sheet', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [recipesProvider.overrideWith((ref) async => const [])],
+        child: MaterialApp(home: CookbookHomeScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Add recipe').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(AddRecipeSheet), findsOneWidget);
+    expect(find.text('Add a recipe'), findsOneWidget);
   });
 }
 

@@ -9,6 +9,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../search/search_screen.dart';
 import '../widgets/empty_cookbook_illustration.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/add_recipe_sheet.dart';
 import '../widgets/recipe_data.dart';
 import '../widgets/recipe_row_with_actions.dart';
 import '../widgets/recent_recipe_tile.dart';
@@ -49,6 +50,38 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
       MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/search'),
         builder: (_) => const SearchScreen(),
+      ),
+    );
+  }
+
+  void _openAddRecipe() {
+    if (widget.onAddAnotherWay != null) {
+      widget.onAddAnotherWay!();
+      return;
+    }
+    showModalBottomSheet<void>(
+      context: context,
+      routeSettings: const RouteSettings(name: '/add-recipe'),
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(38)),
+      ),
+      builder: (sheetContext) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(38)),
+        ),
+        child: AddRecipeSheet(
+          onPasteLink: () {
+            Navigator.of(sheetContext).pop();
+            if (widget.onPasteLink != null) {
+              widget.onPasteLink!();
+            } else {
+              Navigator.of(context).pushNamed('/cookbook/paste-link');
+            }
+          },
+        ),
       ),
     );
   }
@@ -133,7 +166,7 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
               title: 'Your kitchen is waiting',
               message: 'Add the first recipe you grew up with.',
               actionLabel: 'Add recipe',
-              onAction: widget.onAddAnotherWay,
+              onAction: _openAddRecipe,
             ),
           ],
         ),
@@ -221,10 +254,39 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
         height: 52,
         child: Align(
           alignment: Alignment.centerRight,
-          child: IconButton.filledTonal(
-            tooltip: 'Add recipe',
-            onPressed: widget.onAddAnotherWay,
-            icon: const Icon(Icons.add),
+          child: Transform.translate(
+            offset: const Offset(4, 0),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.elevatedSurface.withValues(alpha: 0.78),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.textPrimary.withValues(alpha: 0.16),
+                    offset: const Offset(0, 2),
+                    blurRadius: 8,
+                  ),
+                ],
+                border: Border.all(
+                  color: AppColors.white.withValues(alpha: 0.47),
+                  width: 0.5,
+                ),
+              ),
+              child: SizedBox(
+                width: AppDimensions.iconButtonSize,
+                height: AppDimensions.iconButtonSize,
+                child: IconButton(
+                  tooltip: 'Add recipe',
+                  onPressed: _openAddRecipe,
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(
+                    Icons.add,
+                    size: AppDimensions.icon,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

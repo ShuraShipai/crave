@@ -45,7 +45,7 @@ class TodaysPickCard extends StatelessWidget {
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.elevatedSurface,
+                  color: AppColors.peach,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
