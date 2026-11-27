@@ -148,28 +148,58 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
 
   Widget _buildContent(List<Recipe> recipes, DateTime now) {
     if (recipes.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimensions.screenHorizontalPadding,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _header(now),
-            const SizedBox(height: 14),
-            const Center(child: ClipOval(child: EmptyCookbookIllustration())),
-            Expanded(
-              child: EmptyState(
-                title: 'Your kitchen is waiting',
-                message: 'Add the first recipe you grew up with.',
-                actionLabel: 'Add recipe',
-                onAction: _openAddRecipe,
-                verticalPadding: 12,
-                pinActionToBottom: true,
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxHeight < 620) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.screenHorizontalPadding,
               ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _header(now),
+                  const SizedBox(height: 14),
+                  const Center(
+                    child: ClipOval(child: EmptyCookbookIllustration()),
+                  ),
+                  EmptyState(
+                    title: 'Your kitchen is waiting',
+                    message: 'Add the first recipe you grew up with.',
+                    actionLabel: 'Add recipe',
+                    onAction: _openAddRecipe,
+                    verticalPadding: 24,
+                  ),
+                ],
+              ),
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.screenHorizontalPadding,
             ),
-          ],
-        ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _header(now),
+                const SizedBox(height: 14),
+                const Center(
+                  child: ClipOval(child: EmptyCookbookIllustration()),
+                ),
+                Expanded(
+                  child: EmptyState(
+                    title: 'Your kitchen is waiting',
+                    message: 'Add the first recipe you grew up with.',
+                    actionLabel: 'Add recipe',
+                    onAction: _openAddRecipe,
+                    verticalPadding: 12,
+                    pinActionToBottom: true,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       );
     }
     _pick ??= recipes.first;
