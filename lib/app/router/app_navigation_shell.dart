@@ -1,19 +1,22 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_dimensions.dart';
+import '../../core/theme/app_radius.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_typography.dart';
 import 'route_names.dart';
 
-/// Four-slot navigation boundary for future feature screens.
-///
-/// This widget requires real screen content from its caller and is not mounted
-/// by app startup until those screens are implemented.
-class AppNavigationShell extends StatelessWidget {
+/// Keeps each top-level destination mounted in its own navigation stack.
+class AppNavigationShell extends StatefulWidget {
   const AppNavigationShell({
     required this.cookbook,
     required this.collections,
     required this.shopping,
     required this.profile,
-    required this.selectedTab,
-    required this.onTabSelected,
+    this.initialTab = AppTab.cookbook,
+    this.onTabSelected,
     super.key,
   });
 
@@ -21,41 +24,151 @@ class AppNavigationShell extends StatelessWidget {
   final Widget collections;
   final Widget shopping;
   final Widget profile;
-  final AppTab selectedTab;
-  final ValueChanged<AppTab> onTabSelected;
+  final AppTab initialTab;
+  final ValueChanged<AppTab>? onTabSelected;
+
+  @override
+  State<AppNavigationShell> createState() => _AppNavigationShellState();
+}
+
+class _AppNavigationShellState extends State<AppNavigationShell> {
+  late AppTab _selectedTab = widget.initialTab;
+  final List<GlobalKey<NavigatorState>> _navigatorKeys = List.generate(
+    AppTab.values.length,
+    (_) => GlobalKey<NavigatorState>(),
+  );
+
+  List<Widget> get _tabRoots => [
+    widget.cookbook,
+    widget.collections,
+    widget.shopping,
+    widget.profile,
+  ];
+
+  void _selectTab(AppTab tab) {
+    if (tab == _selectedTab) {
+      _navigatorKeys[tab.index].currentState?.popUntil(
+        (route) => route.isFirst,
+      );
+      return;
+    }
+
+    setState(() => _selectedTab = tab);
+    widget.onTabSelected?.call(tab);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final screens = [cookbook, collections, shopping, profile];
     final colorScheme = Theme.of(context).colorScheme;
+    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+    final barBottom = math.max(
+      AppSpacing.medium,
+      bottomInset + AppSpacing.small,
+    );
+    final contentBottomPadding =
+        AppDimensions.bottomNavigationHeight + barBottom + AppSpacing.medium;
 
     return Scaffold(
-      body: IndexedStack(index: selectedTab.index, children: screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedTab.index,
-        onDestinationSelected: (index) => onTabSelected(AppTab.values[index]),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book, color: colorScheme.primary),
-            label: AppTab.cookbook.label,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.grid_view_outlined),
-            selectedIcon: Icon(Icons.grid_view, color: colorScheme.primary),
-            label: AppTab.collections.label,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.shopping_cart_outlined),
-            selectedIcon: Icon(Icons.shopping_cart, color: colorScheme.primary),
-            label: AppTab.shopping.label,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person, color: colorScheme.primary),
-            label: AppTab.profile.label,
+      backgroundColor: colorScheme.surface,
+      body: SafeArea(
+        bottom: false,
+        child: Stack(
+          children: [
+            IndexedStack(
+              index: _selectedTab.index,
+              children: [
+                for (var index = 0; index < _tabRoots.length; index++)
+                  Navigator(
+                    key: _navigatorKeys[index],
+                    onGenerateRoute: (_) => MaterialPageRoute<void>(
+                      builder: (_) => Padding(
+                        padding: EdgeInsets.only(bottom: contentBottomPadding),
+                        child: _tabRoots[index],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            Positioned(
+              left: AppSpacing.medium,
+              right: AppSpacing.medium,
+              bottom: barBottom,
+              child: _buildFloatingTabBar(colorScheme),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFloatingTabBar(ColorScheme colorScheme) {
+    const icons = [
+      (Icons.menu_book_outlined, Icons.menu_book),
+      (Icons.grid_view_outlined, Icons.grid_view),
+      (Icons.shopping_cart_outlined, Icons.shopping_cart),
+      (Icons.person_outline, Icons.person),
+    ];
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: colorScheme.outlineVariant),
+        boxShadow: [
+          BoxShadow(
+            color: colorScheme.shadow.withValues(alpha: 0.14),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
         ],
+      ),
+      child: SizedBox(
+        height: AppDimensions.bottomNavigationHeight,
+        child: Row(
+          children: [
+            for (final tab in AppTab.values)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: tab == _selectedTab,
+                  label: tab.label,
+                  child: Tooltip(
+                    message: tab.label,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      onTap: () => _selectTab(tab),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            tab == _selectedTab
+                                ? icons[tab.index].$2
+                                : icons[tab.index].$1,
+                            size: AppDimensions.iconLarge,
+                            color: tab == _selectedTab
+                                ? colorScheme.primary
+                                : colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(height: AppSpacing.xSmall),
+                          Text(
+                            tab.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.label.copyWith(
+                              color: tab == _selectedTab
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

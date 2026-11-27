@@ -1,12 +1,13 @@
 /// Central identifier for the initial, content-free application route.
 abstract final class AppRouteNames {
   static const String root = '/';
+  static const String welcome = '/welcome';
+  static const String home = '/home';
+  static const String cookbookHome = '/cookbook';
+  static const String pasteLink = '/cookbook/paste-link';
 }
 
-/// The four top-level destinations established by the product reference.
-///
-/// These identify shell slots only; they are not registered routes until the
-/// corresponding product screens exist.
+/// The four top-level destinations mounted by the application shell.
 enum AppTab {
   cookbook('Cookbook'),
   collections('Collections'),
