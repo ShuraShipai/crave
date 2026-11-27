@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
@@ -59,7 +60,11 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final backgroundColor = theme.brightness == Brightness.dark
+        ? AppColors.backgroundDark
+        : AppColors.background;
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final barBottom = math.max(
       AppSpacing.medium,
@@ -69,7 +74,7 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
         AppDimensions.bottomNavigationHeight + barBottom + AppSpacing.medium;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: backgroundColor,
       body: SafeArea(
         bottom: false,
         child: Stack(
@@ -102,6 +107,10 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
   }
 
   Widget _buildFloatingTabBar(ColorScheme colorScheme) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tabSurface = isDark
+        ? AppColors.elevatedSurfaceDark
+        : AppColors.elevatedSurface;
     const icons = [
       (Icons.menu_book_outlined, Icons.menu_book),
       (Icons.grid_view_outlined, Icons.grid_view),
@@ -111,9 +120,12 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: tabSurface.withValues(alpha: 0.78),
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(
+          color: AppColors.white.withValues(alpha: 0.47),
+          width: 0.5,
+        ),
         boxShadow: [
           BoxShadow(
             color: colorScheme.shadow.withValues(alpha: 0.14),
