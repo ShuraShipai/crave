@@ -55,32 +55,37 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
   }
 
   void _openAddRecipe() {
-    if (widget.onAddAnotherWay != null) {
-      widget.onAddAnotherWay!();
-      return;
-    }
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       routeSettings: const RouteSettings(name: '/add-recipe'),
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(38)),
       ),
-      builder: (sheetContext) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(38)),
-        ),
-        child: AddRecipeSheet(
-          onPasteLink: () {
-            Navigator.of(sheetContext).pop();
-            if (widget.onPasteLink != null) {
-              widget.onPasteLink!();
-            } else {
-              Navigator.of(context).pushNamed('/cookbook/paste-link');
-            }
-          },
+      builder: (sheetContext) => SafeArea(
+        top: false,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.background,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(38)),
+          ),
+          child: SingleChildScrollView(
+            child: AddRecipeSheet(
+              onPasteLink: () {
+                Navigator.of(sheetContext).pop();
+                if (widget.onPasteLink != null) {
+                  widget.onPasteLink!();
+                } else {
+                  Navigator.of(
+                    context,
+                    rootNavigator: true,
+                  ).pushNamed('/cookbook/paste-link');
+                }
+              },
+            ),
+          ),
         ),
       ),
     );
