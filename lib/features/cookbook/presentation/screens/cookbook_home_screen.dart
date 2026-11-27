@@ -166,8 +166,6 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                   EmptyState(
                     title: 'Your kitchen is waiting',
                     message: 'Add the first recipe you grew up with.',
-                    actionLabel: 'Add recipe',
-                    onAction: _openAddRecipe,
                     verticalPadding: 24,
                   ),
                 ],
@@ -190,10 +188,7 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                   child: EmptyState(
                     title: 'Your kitchen is waiting',
                     message: 'Add the first recipe you grew up with.',
-                    actionLabel: 'Add recipe',
-                    onAction: _openAddRecipe,
                     verticalPadding: 12,
-                    pinActionToBottom: true,
                   ),
                 ),
               ],
