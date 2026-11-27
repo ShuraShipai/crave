@@ -148,25 +148,25 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
 
   Widget _buildContent(List<Recipe> recipes, DateTime now) {
     if (recipes.isEmpty) {
-      return SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppDimensions.screenHorizontalPadding,
-          0,
-          AppDimensions.screenHorizontalPadding,
-          28,
+      return Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.screenHorizontalPadding,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _header(now),
             const SizedBox(height: 14),
-            const EmptyCookbookIllustration(),
-            const SizedBox(height: AppSpacing.large),
-            EmptyState(
-              title: 'Your kitchen is waiting',
-              message: 'Add the first recipe you grew up with.',
-              actionLabel: 'Add recipe',
-              onAction: _openAddRecipe,
+            const Center(child: ClipOval(child: EmptyCookbookIllustration())),
+            Expanded(
+              child: EmptyState(
+                title: 'Your kitchen is waiting',
+                message: 'Add the first recipe you grew up with.',
+                actionLabel: 'Add recipe',
+                onAction: _openAddRecipe,
+                verticalPadding: 12,
+                pinActionToBottom: true,
+              ),
             ),
           ],
         ),
