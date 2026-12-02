@@ -324,6 +324,7 @@ class _RecipeManualWizardScreenState
       return;
     }
     if (_step == 2 && _yieldCount != null && _yieldCount! <= 0) return;
+    _storeDraft();
     setState(() => _step++);
   }
 
@@ -384,7 +385,9 @@ class _RecipeManualWizardScreenState
       if (!updated) return;
       if (_missingAmounts.isNotEmpty) return;
     }
-    if (mounted) setState(() => _step = 4);
+    if (!mounted) return;
+    _storeDraft();
+    setState(() => _step = 4);
   }
 
   void _storeDraft() {
