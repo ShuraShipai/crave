@@ -8,6 +8,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/recipe_row_with_actions.dart';
 import '../../../../core/widgets/show_crave_sheet.dart';
 import '../../../cookbook/presentation/widgets/choice_sheet.dart';
+import '../../../cookbook/presentation/widgets/screen_back_leading.dart';
 import '../widgets/rename_collection_sheet.dart';
 import '../widgets/add_recipes_to_collection_sheet.dart';
 import 'collections_screen.dart';
@@ -215,10 +216,9 @@ class CollectionDetailScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
               child: Row(
                 children: [
-                  IconButton(
-                    tooltip: 'Back',
-                    onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(Icons.chevron_left, size: 28),
+                  const Padding(
+                    padding: EdgeInsets.only(left: 8),
+                    child: ScreenBackLeading(),
                   ),
                   const Spacer(),
                   IconButton(

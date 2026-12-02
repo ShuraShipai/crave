@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 /// A small library for recipe URLs saved on this device.
 class SavedLinksScreen extends ConsumerWidget {
@@ -29,7 +30,11 @@ class SavedLinksScreen extends ConsumerWidget {
     final links = ref.watch(savedLinksProvider);
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('Saved links')),
+      appBar: AppBar(
+        leadingWidth: ScreenBackLeading.width,
+        leading: const ScreenBackLeading(),
+        title: const Text('Saved links'),
+      ),
       body: links.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(

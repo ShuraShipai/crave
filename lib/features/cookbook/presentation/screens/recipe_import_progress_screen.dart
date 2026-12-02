@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipe_page_importer.dart';
 import '../../domain/recipe.dart';
+import '../widgets/screen_back_leading.dart';
 
 class RecipeImportProgressResult {
   const RecipeImportProgressResult({this.recipe, this.failure});
@@ -97,11 +98,8 @@ class _RecipeImportProgressScreenState
     backgroundColor: AppColors.background,
     appBar: AppBar(
       automaticallyImplyLeading: false,
-      leading: IconButton(
-        tooltip: 'Close',
-        onPressed: _close,
-        icon: const Icon(Icons.close),
-      ),
+      leadingWidth: ScreenBackLeading.width,
+      leading: ScreenBackLeading(onPressed: _close),
       title: const Text('Finding the recipe'),
     ),
     body: SafeArea(

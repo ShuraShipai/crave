@@ -11,6 +11,7 @@ import '../../application/recipe_text_parser.dart';
 import '../../application/recipe_text_recognizer.dart';
 import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 class RecipeReadingScreen extends ConsumerStatefulWidget {
   const RecipeReadingScreen({required this.imagePath, super.key});
@@ -86,11 +87,8 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Cancel',
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: const Icon(Icons.close),
-        ),
+        leadingWidth: ScreenBackLeading.width,
+        leading: const ScreenBackLeading(),
       ),
       body: SafeArea(
         child: Column(

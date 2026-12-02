@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../widgets/screen_back_leading.dart';
 
 Uint8List _encodeJpeg(img.Image image) => img.encodeJpg(image, quality: 92);
 
@@ -143,6 +144,8 @@ class _RecipeScanCropScreenState extends State<RecipeScanCropScreen> {
     appBar: AppBar(
       backgroundColor: const Color(0xFF1A1411),
       foregroundColor: const Color(0xFFF9F2E5),
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
       title: Text(
         'Check scan',
         style: AppTypography.bodyEmphasized.copyWith(

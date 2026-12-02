@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/permission_recovery.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 enum RecipeImageImportMode { scan, screenshot }
 
@@ -144,11 +145,8 @@ class _RecipeImageImportScreenState
     appBar: AppBar(
       backgroundColor: const Color(0xFF1A1411),
       foregroundColor: const Color(0xFFF9F2E5),
-      leading: IconButton(
-        tooltip: 'Close',
-        onPressed: () => Navigator.of(context).maybePop(),
-        icon: const Icon(Icons.close),
-      ),
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
       title: Text(
         _isScan ? 'Scan recipe' : 'Choose a screenshot',
         style: AppTypography.bodyEmphasized.copyWith(

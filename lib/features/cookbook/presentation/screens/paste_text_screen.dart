@@ -7,6 +7,7 @@ import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 class PasteTextScreen extends ConsumerStatefulWidget {
   const PasteTextScreen({super.key});
@@ -40,7 +41,11 @@ class _PasteTextScreenState extends ConsumerState<PasteTextScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('Paste text')),
+    appBar: AppBar(
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
+      title: const Text('Paste text'),
+    ),
     body: Padding(
       padding: const EdgeInsets.all(AppDimensions.screenHorizontalPadding),
       child: Column(

@@ -18,6 +18,7 @@ import 'recipe_import_progress_screen.dart';
 import 'recipe_not_found_screen.dart';
 import 'link_import_failed_screen.dart';
 import '../../../../app/router/route_names.dart';
+import '../widgets/screen_back_leading.dart';
 
 /// Converts recipe structured data when present, with a save-link fallback.
 class PasteLinkScreen extends ConsumerStatefulWidget {
@@ -190,11 +191,8 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
-          leading: IconButton(
-            tooltip: 'Close',
-            onPressed: () => Navigator.of(context).maybePop(),
-            icon: const Icon(Icons.close),
-          ),
+          leadingWidth: ScreenBackLeading.width,
+          leading: const ScreenBackLeading(),
           title: Text(
             'Paste a link',
             style: AppTypography.bodyEmphasized.copyWith(

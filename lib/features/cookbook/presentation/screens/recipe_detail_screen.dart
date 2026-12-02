@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipes_provider.dart';
 import '../../../collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
+import '../widgets/screen_back_leading.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {
   const RecipeDetailScreen({required this.recipeId, super.key});
@@ -18,6 +19,8 @@ class RecipeDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
       title: const Text('Recipe'),
       actions: [
         IconButton(
