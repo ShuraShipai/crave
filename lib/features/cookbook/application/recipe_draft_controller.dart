@@ -27,8 +27,12 @@ class RecipeDraftController extends Notifier<RecipeDraft> {
       state = recipeDraftFromText(text, sourceUrl: sourceUrl);
 
   /// A draft built from a recipe imported from a web page.
-  void startFromRecipe(Recipe recipe) =>
-      state = RecipeDraft.fromRecipe(recipe);
+  void startFromRecipe(Recipe recipe) => state = RecipeDraft.fromRecipe(recipe);
+
+  /// A draft of an already saved recipe, for editing it. Saving replaces the
+  /// saved recipe (same id) rather than adding a copy.
+  void startEditing(Recipe recipe) =>
+      state = RecipeDraft.fromRecipe(recipe, forEditing: true);
 
   /// A draft that only remembers where the recipe came from, for example
   /// when a link could not be read and the user pastes the text instead.

@@ -264,6 +264,7 @@ class _RecipeManualWizardScreenState
 
   void _storeDraft() {
     _draft = RecipeDraft(
+      id: _draft.id,
       title: _title.text.trim(),
       category: _category.text.trim(),
       durationMinutes: _positiveInteger(_minutes.text),
@@ -329,8 +330,9 @@ class _RecipeManualWizardScreenState
       final duplicate = savedRecipes
           .where(
             (recipe) =>
+                recipe.id != _draft.id &&
                 recipe.title.trim().toLowerCase() ==
-                _title.text.trim().toLowerCase(),
+                    _title.text.trim().toLowerCase(),
           )
           .firstOrNull;
       if (duplicate != null && mounted) {
