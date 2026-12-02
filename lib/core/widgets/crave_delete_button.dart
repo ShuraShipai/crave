@@ -18,6 +18,6 @@ class CraveDeleteButton extends StatelessWidget {
     tooltip: tooltip,
     onPressed: onPressed,
     constraints: const BoxConstraints.tightFor(width: 54, height: 54),
-    icon: const Icon(Icons.delete_outline, color: AppColors.textSecondary),
+    icon: const Icon(Icons.delete_outline, color: AppColors.error),
   );
 }
