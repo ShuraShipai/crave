@@ -427,6 +427,7 @@ class _RecipeManualWizardScreenState
         TextField(
           controller: _title,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           style: const TextStyle(fontWeight: FontWeight.w700),
           decoration: const InputDecoration(
             hintText: 'Recipe name',
@@ -440,6 +441,7 @@ class _RecipeManualWizardScreenState
               child: TextField(
                 controller: _category,
                 textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(
                   hintText: 'Category (optional)',
                 ),

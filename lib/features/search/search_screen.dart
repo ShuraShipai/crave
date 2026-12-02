@@ -216,6 +216,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget _results(List<Recipe> recipes, String query) {
     final results = filterRecipes(recipes, query);
     return ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.only(top: 14),
       children: [
         if (_recents.isNotEmpty) ...[

@@ -96,6 +96,8 @@ class RecipeWizardScaffold extends StatelessWidget {
             ),
             Expanded(
               child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.fromLTRB(
                   RecipeWizardTheme.pageInset,
                   10,

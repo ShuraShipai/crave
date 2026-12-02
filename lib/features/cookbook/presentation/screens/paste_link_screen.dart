@@ -203,6 +203,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
           ),
         ),
         body: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.fromLTRB(
             AppDimensions.screenHorizontalPadding,
             AppSpacing.element,

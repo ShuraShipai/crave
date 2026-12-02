@@ -178,6 +178,8 @@ class _AddRecipeToCollectionsSheetState
               const SizedBox(height: 8),
               Expanded(
                 child: ListView.builder(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: EdgeInsets.zero,
                   itemCount: widget.collections.length,
                   itemBuilder: (context, index) {
