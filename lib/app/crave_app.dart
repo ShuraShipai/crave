@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
 import 'dismiss_keyboard_on_tap.dart';
@@ -15,12 +16,15 @@ class CraveApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      // Dark mode is not built for every screen yet; stay light like the designs.
+      themeMode: ThemeMode.light,
       navigatorKey: AppRouter.navigatorKey,
       initialRoute: AppRouteNames.root,
       onGenerateRoute: AppRouter.onGenerateRoute,
-      builder: (context, child) =>
-          DismissKeyboardOnTap(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark,
+        child: DismissKeyboardOnTap(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }
