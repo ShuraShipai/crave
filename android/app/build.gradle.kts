@@ -34,6 +34,11 @@ android {
     }
 }
 
+dependencies {
+    // Bundle Latin OCR on device so scan works without a model download at runtime.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17

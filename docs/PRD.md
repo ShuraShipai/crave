@@ -10,7 +10,7 @@ Evidence labels used below:
 - **Assumption** means necessary to describe a likely behaviour but not fully specified in the HTML.
 - **Open question** means product or technical direction must be decided before relying on it.
 
-The current repository is an early Flutter shell: it has a global theme and an empty scaffold, but no product features, routing, persistence, or Riverpod dependency. See [ARCHITECTURE.md](ARCHITECTURE.md) and [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) for implementation rules.
+The current repository implements Launch and Welcome, a four-destination shell, Cookbook with local recipe storage, an Add recipe sheet, link import from Schema.org recipe data and parseable YouTube descriptions, camera/gallery OCR on iOS and Android, clipboard entry, and the staged manual recipe flow. Unsupported links can be stored locally. Collections currently start empty and use in-memory state; Shopping and Profile remain placeholders. See [ARCHITECTURE.md](ARCHITECTURE.md) and [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) for implementation boundaries.
 
 ## 2. Product overview and vision
 
@@ -44,6 +44,8 @@ The design depicts an individual home cook who collects recipes from varied sour
 ### 6.1 First use and recipe capture
 
 The welcome screen explains the cookbook's value and local-storage claims. A user can start adding a recipe and choose a link, scan, photo, pasted text, or manual entry path. Manual entry is a five-step flow: recipe details, method, yield, review, and optional cover photo. A user can save despite a missing amount, with a prompt to fix it later.
+
+**Implemented in the current app:** Launch displays the Crave mark, then automatically replaces itself with Welcome after one second. Welcome presents its benefit rows and Get started action. Cookbook shows the selected empty state and offers Add a recipe and Paste a link entry actions. The Add recipe sheet routes its supported link option to a URL field; valid URLs can be saved locally. Link conversion, fetching, full recipe storage, and scan/photo/text/manual entry remain unimplemented. The Welcome statement that recipe data stays on-device and links are fetched online remains broader than the current implementation: only saved URLs are currently stored locally, and no link fetching occurs.
 
 ### 6.2 Find and organize recipes
 

@@ -78,10 +78,16 @@ class TodaysPickCard extends StatelessWidget {
             color: AppColors.textPrimary,
           ),
         ),
-        Text(
-          '${recipe.durationMinutes} min · ${recipe.portions} portions',
-          style: AppTypography.label.copyWith(color: AppColors.textSecondary),
-        ),
+        if (recipe.durationMinutes != null || recipe.portions != null)
+          Text(
+            [
+              if (recipe.durationMinutes != null)
+                '${recipe.durationMinutes} min',
+              if (recipe.portions != null)
+                '${recipe.portions} ${recipe.yieldUnit ?? 'portions'}',
+            ].join(' · '),
+            style: AppTypography.label.copyWith(color: AppColors.textSecondary),
+          ),
       ],
     ),
   );

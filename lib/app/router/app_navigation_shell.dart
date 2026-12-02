@@ -16,6 +16,7 @@ class AppNavigationShell extends StatefulWidget {
     required this.collections,
     required this.shopping,
     required this.profile,
+    this.onGenerateRoute,
     this.initialTab = AppTab.cookbook,
     this.onTabSelected,
     super.key,
@@ -25,6 +26,7 @@ class AppNavigationShell extends StatefulWidget {
   final Widget collections;
   final Widget shopping;
   final Widget profile;
+  final Route<dynamic>? Function(RouteSettings settings)? onGenerateRoute;
   final AppTab initialTab;
   final ValueChanged<AppTab>? onTabSelected;
 
@@ -85,12 +87,21 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
                 for (var index = 0; index < _tabRoots.length; index++)
                   Navigator(
                     key: _navigatorKeys[index],
-                    onGenerateRoute: (_) => MaterialPageRoute<void>(
-                      builder: (_) => Padding(
-                        padding: EdgeInsets.only(bottom: contentBottomPadding),
-                        child: _tabRoots[index],
-                      ),
-                    ),
+                    onGenerateRoute: (settings) {
+                      if (settings.name != null && settings.name != '/') {
+                        final route = widget.onGenerateRoute?.call(settings);
+                        if (route != null) return route;
+                      }
+                      return MaterialPageRoute<void>(
+                        settings: settings,
+                        builder: (_) => Padding(
+                          padding: EdgeInsets.only(
+                            bottom: contentBottomPadding,
+                          ),
+                          child: _tabRoots[index],
+                        ),
+                      );
+                    },
                   ),
               ],
             ),

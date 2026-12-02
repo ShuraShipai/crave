@@ -56,6 +56,8 @@ Borders are generally low-contrast warm brown with alpha; list separators are ve
 
 ## 6. Component rules
 
+The implemented Welcome and Cookbook entry surfaces use existing theme tokens. Feature-local components include `CraveLogoMark`, `WelcomeBenefitRow`, `EmptyCookbookIllustration`, `EmptyCookbookActions`, `CookbookTabBar`, `AddRecipeSheet`, and `AddRecipeMethodRow`; none are cross-feature core components. The screen-specific CTA shadow uses the reference clay tint without adding a global token. The empty Cookbook illustration is custom painted from the geometry in Screen 32's inline SVG because no SVG package is present.
+
 ### Buttons
 
 Primary actions use clay fill, cream/white text, semibold DM Sans, a 54 px minimum height, and rounded-pill ends. Secondary buttons use a quiet tinted/surface fill and no strong elevation. Destructive actions use semantic error treatment only where the design calls for destructive behavior. Preserve the large CTA placement and paired-action hierarchy shown in each screen. Keep adequate touch targets.

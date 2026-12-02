@@ -6,16 +6,16 @@ import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../search/search_screen.dart';
 import '../widgets/empty_cookbook_illustration.dart';
 import '../widgets/empty_state.dart';
-import '../widgets/add_recipe_sheet.dart';
+import '../widgets/empty_cookbook_actions.dart';
 import '../widgets/recipe_data.dart';
 import '../widgets/recipe_row_with_actions.dart';
 import '../widgets/recent_recipe_tile.dart';
 import '../widgets/section_header.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/todays_pick_card.dart';
+import '../../../collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
 
 class CookbookHomeScreen extends ConsumerStatefulWidget {
   const CookbookHomeScreen({
@@ -46,50 +46,11 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
   }
 
   void _openSearch() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        settings: const RouteSettings(name: '/search'),
-        builder: (_) => const SearchScreen(),
-      ),
-    );
+    Navigator.of(context).pushNamed('/search');
   }
 
-  void _openAddRecipe() {
-    showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      routeSettings: const RouteSettings(name: '/add-recipe'),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(38)),
-      ),
-      builder: (sheetContext) => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(38),
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: AppColors.background),
-            child: SingleChildScrollView(
-              child: AddRecipeSheet(
-                onPasteLink: () {
-                  Navigator.of(sheetContext).pop();
-                  if (widget.onPasteLink != null) {
-                    widget.onPasteLink!();
-                  } else {
-                    Navigator.of(
-                      context,
-                      rootNavigator: true,
-                    ).pushNamed('/cookbook/paste-link');
-                  }
-                },
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  void _openAddRecipe() =>
+      Navigator.of(context, rootNavigator: true).pushNamed('/add-recipe');
 
   void _openRecipe(Recipe recipe) {
     if (widget.onOpenRecipe != null) {
@@ -173,6 +134,13 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                     message: 'Add the first recipe you grew up with.',
                     verticalPadding: 24,
                   ),
+                  EmptyCookbookActions(
+                    onPasteLink: () => Navigator.of(
+                      context,
+                      rootNavigator: true,
+                    ).pushNamed('/cookbook/paste-link'),
+                    onAddAnotherWay: _openAddRecipe,
+                  ),
                 ],
               ),
             );
@@ -190,10 +158,23 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                   child: ClipOval(child: EmptyCookbookIllustration()),
                 ),
                 Expanded(
-                  child: EmptyState(
-                    title: 'Your kitchen is waiting',
-                    message: 'Add the first recipe you grew up with.',
-                    verticalPadding: 12,
+                  child: Column(
+                    children: [
+                      const Expanded(
+                        child: EmptyState(
+                          title: 'Your kitchen is waiting',
+                          message: 'Add the first recipe you grew up with.',
+                          verticalPadding: 12,
+                        ),
+                      ),
+                      EmptyCookbookActions(
+                        onPasteLink: () => Navigator.of(
+                          context,
+                          rootNavigator: true,
+                        ).pushNamed('/cookbook/paste-link'),
+                        onAddAnotherWay: _openAddRecipe,
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -261,6 +242,8 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
               return RecipeRowWithActions(
                 recipe: recipe,
                 onTap: () => _openRecipe(recipe),
+                onLongPress: () =>
+                    showRecipeLongPressMenu(context, ref, recipe.id),
               );
             }, childCount: recipes.length),
           ),
@@ -282,42 +265,44 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
     children: [
       SizedBox(
         height: 52,
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: Transform.translate(
-            offset: const Offset(4, 0),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.elevatedSurface.withValues(alpha: 0.78),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.textPrimary.withValues(alpha: 0.16),
-                    offset: const Offset(0, 2),
-                    blurRadius: 8,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Transform.translate(
+              offset: const Offset(4, 0),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.elevatedSurface.withValues(alpha: 0.78),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.textPrimary.withValues(alpha: 0.16),
+                      offset: const Offset(0, 2),
+                      blurRadius: 8,
+                    ),
+                  ],
+                  border: Border.all(
+                    color: AppColors.white.withValues(alpha: 0.47),
+                    width: 0.5,
                   ),
-                ],
-                border: Border.all(
-                  color: AppColors.white.withValues(alpha: 0.47),
-                  width: 0.5,
                 ),
-              ),
-              child: SizedBox(
-                width: AppDimensions.iconButtonSize,
-                height: AppDimensions.iconButtonSize,
-                child: IconButton(
-                  tooltip: 'Add recipe',
-                  onPressed: _openAddRecipe,
-                  padding: EdgeInsets.zero,
-                  icon: const Icon(
-                    Icons.add,
-                    size: AppDimensions.icon,
-                    color: AppColors.textPrimary,
+                child: SizedBox(
+                  width: AppDimensions.iconButtonSize,
+                  height: AppDimensions.iconButtonSize,
+                  child: IconButton(
+                    tooltip: 'Add recipe',
+                    onPressed: _openAddRecipe,
+                    padding: EdgeInsets.zero,
+                    icon: const Icon(
+                      Icons.add,
+                      size: AppDimensions.icon,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
       Text(
@@ -351,9 +336,14 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
         children: [
           const Icon(Icons.search, color: AppColors.textSecondary),
           const SizedBox(width: AppSpacing.element),
-          Text(
-            'Search recipes or ingredients',
-            style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+          Expanded(
+            child: Text(
+              'Search recipes or ingredients',
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
           ),
         ],
       ),

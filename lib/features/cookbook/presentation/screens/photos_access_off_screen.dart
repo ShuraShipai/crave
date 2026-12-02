@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../application/permission_recovery.dart';
+import '../../application/recipe_draft_controller.dart';
+
+class PhotosAccessOffScreen extends ConsumerStatefulWidget {
+  const PhotosAccessOffScreen({super.key});
+
+  @override
+  ConsumerState<PhotosAccessOffScreen> createState() =>
+      _PhotosAccessOffScreenState();
+}
+
+class _PhotosAccessOffScreenState extends ConsumerState<PhotosAccessOffScreen>
+    with WidgetsBindingObserver {
+  bool _openingSettings = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_openingSettings && state == AppLifecycleState.resumed && mounted) {
+      _openingSettings = false;
+      Navigator.of(context).pop(PermissionRecoveryAction.retry);
+    }
+  }
+
+  Future<void> _openSettings() async {
+    _openingSettings = true;
+    try {
+      await PermissionRecovery.openAppSettings();
+    } catch (_) {
+      _openingSettings = false;
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open Settings.')),
+        );
+      }
+    }
+  }
+
+  void _pasteText() {
+    ref.read(recipeDraftProvider.notifier).start();
+    Navigator.of(context).pushNamed('/cookbook/paste-text');
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.background,
+    body: SafeArea(
+      child: Column(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, 90, 28, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const CircleAvatar(
+                    radius: 48,
+                    backgroundColor: AppColors.peach,
+                    child: Icon(
+                      Icons.photo_library_outlined,
+                      color: AppColors.primary,
+                      size: 32,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Photos access is off',
+                    style: AppTypography.headlineLarge.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.compact),
+                  Text(
+                    'Turn it on in Settings to import a screenshot, or write the recipe yourself.',
+                    style: AppTypography.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(
+                AppDimensions.screenHorizontalPadding,
+              ),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: AppDimensions.buttonHeight,
+                    child: FilledButton(
+                      onPressed: _openSettings,
+                      child: const Text('Open Settings'),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.compact),
+                  SizedBox(
+                    width: double.infinity,
+                    height: AppDimensions.buttonHeight,
+                    child: FilledButton.tonal(
+                      onPressed: _pasteText,
+                      child: const Text('Paste text instead'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

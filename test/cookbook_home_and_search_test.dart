@@ -79,7 +79,20 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [recipesProvider.overrideWith((ref) async => const [])],
-        child: MaterialApp(home: CookbookHomeScreen()),
+        child: MaterialApp(
+          home: CookbookHomeScreen(),
+          routes: {
+            '/add-recipe': (_) => const Scaffold(
+              body: AddRecipeSheet(
+                onPasteLink: _noop,
+                onScanPage: _noop,
+                onChooseScreenshot: _noop,
+                onPasteText: _noop,
+                onWriteItYourself: _noop,
+              ),
+            ),
+          },
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -89,6 +102,8 @@ void main() {
     expect(find.text('Add a recipe'), findsOneWidget);
   });
 }
+
+void _noop() {}
 
 class _EmptyRecentStore extends RecentSearchStore {
   _EmptyRecentStore()

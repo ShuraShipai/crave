@@ -54,6 +54,7 @@ Before implementing a new feature, inspect `PRD.md`, `ARCHITECTURE.md`, `DESIGN_
 - Do not add dependencies casually. Explain the concrete requirement and check platform coverage, maintenance, security, and test implications.
 - `flutter_riverpod` is installed and ready for feature implementation through the application-level `ProviderScope`; do not add a second state-management package.
 - Do not add backend SDKs, persistence packages, OCR/extraction vendors, router packages, analytics, or code-generation tooling until requirements and tradeoffs are explicit.
+- The approved local URL-only Save link action uses `shared_preferences` through the Cookbook data adapter. Keep it limited to URLs; it is not the selected store for recipe records.
 - Riverpod code generation is optional, never mandatory for every provider.
 - Do not run broad package upgrades as incidental cleanup.
 
@@ -86,5 +87,6 @@ Before implementing a new feature, inspect `PRD.md`, `ARCHITECTURE.md`, `DESIGN_
 
 ## Existing project state to remember
 
-The current repository contains Flutter platform scaffolding, app startup/router foundations, the global theme, `flutter_riverpod`, `cupertino_icons`, `flutter_test`, and `flutter_lints`. No product route destinations, feature state, backend, or established persistence layer have been implemented. The existing widget test still refers to the removed Flutter counter sample and is not a valid Crave acceptance test; revise it when app implementation begins. These facts should be rechecked as the project evolves.
+The current repository contains Flutter platform scaffolding, Launch and Welcome screens, the Cookbook empty state, an Add recipe sheet, a Paste a link screen with URL validation and local URL saving, registered `/`, `/welcome`, `/cookbook`, and `/cookbook/paste-link` routes, an unmounted four-destination navigation shell, the global theme, Riverpod, and `shared_preferences`. Link saving is the only persisted feature; there is no link importer or recipe store. Scan, photo, text, manual, conversion, and tab destinations are not implemented. Widget tests cover the current entry path; visual comparison against the design reference remains outstanding. Recheck these facts as the project evolves.
+'
 

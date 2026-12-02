@@ -8,12 +8,22 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: EmptyState(
-          title: 'Profile',
-          message: 'Your profile will appear here.',
+        child: Column(
+          children: [
+            const EmptyState(
+              title: 'Profile',
+              message: 'Your profile will appear here.',
+            ),
+            ListTile(
+              leading: const Icon(Icons.bookmark_border),
+              title: const Text('Saved links'),
+              onTap: () =>
+                  Navigator.of(context).pushNamed('/cookbook/saved-links'),
+            ),
+          ],
         ),
       ),
     );

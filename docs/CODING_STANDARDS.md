@@ -100,7 +100,7 @@ class FeaturedRecipeCard extends StatelessWidget { /* ... */ }
 - Tests should cover success, loading, empty, failure, and retry/cancel behavior when applicable.
 - Document non-obvious domain decisions and platform constraints; do not narrate obvious code line-by-line.
 - Update PRD/architecture/design/screen documentation when an approved product or architecture decision changes it.
-- The current `test/widget_test.dart` still expects the removed `MyApp` counter sample; update that test when implementation work begins. Do not treat it as a product behavior test.
+- `test/widget_test.dart` covers the Launch-to-Welcome transition, Welcome content/callback, the Cookbook empty state, Add recipe sheet, URL validation, and saving a link through an overridden store. Passing tests do not establish visual verification against the HTML reference. The scan, photo, text, manual, conversion, and tab destinations remain unimplemented.
 
 ## 9. Dependencies
 

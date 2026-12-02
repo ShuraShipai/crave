@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -20,14 +22,31 @@ class RecentRecipeTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            height: 110,
-            decoration: BoxDecoration(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Container(
+              height: 110,
+              width: double.infinity,
               color: AppColors.peach,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: const Center(
-              child: Icon(Icons.restaurant, color: AppColors.primary, size: 34),
+              child: recipe.imagePath == null
+                  ? const Center(
+                      child: Icon(
+                        Icons.restaurant,
+                        color: AppColors.primary,
+                        size: 34,
+                      ),
+                    )
+                  : Image.file(
+                      File(recipe.imagePath!),
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const Center(
+                        child: Icon(
+                          Icons.restaurant,
+                          color: AppColors.primary,
+                          size: 34,
+                        ),
+                      ),
+                    ),
             ),
           ),
           const SizedBox(height: 6),
@@ -39,10 +58,13 @@ class RecentRecipeTile extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          Text(
-            '${recipe.durationMinutes} min',
-            style: AppTypography.label.copyWith(color: AppColors.textSecondary),
-          ),
+          if (recipe.durationMinutes != null)
+            Text(
+              '${recipe.durationMinutes} min',
+              style: AppTypography.label.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
         ],
       ),
     ),

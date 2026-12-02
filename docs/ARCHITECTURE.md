@@ -14,11 +14,11 @@ The design reference defines product UI; this document defines implementation bo
 - Use Flutter's built-in navigation APIs behind one `AppRouter` boundary initially. Do not scatter route strings or navigation decisions throughout widgets. Evaluate a routing package only if deep links, nested tab stacks, or route restoration require it; make that a documented dependency decision before adding it.
 - Use the existing theme token files as the only app-wide design-token source.
 - Keep native/plugin integrations behind data or platform-adapter boundaries.
-- No backend, persistence engine, code generator, or plugin is selected by the current repository/design evidence.
+- No backend, general recipe database, or code generator is selected by the current repository/design evidence. Recipe records and saved links currently use `shared_preferences` as a small local prototype store; photo files live in app documents storage. Revisit this choice before production-scale recipe data or backup/restore.
 
 ## 3. Proposed folder structure
 
-Create folders as features are implemented; do not generate all of them in advance.
+Create folders as features are implemented; do not generate all of them in advance. Current features include `launch/`, `welcome/`, and `cookbook/`. Cookbook now owns its screens/widgets, saved-link application state, and local URL adapter; later feature folders below are examples, not existing code.
 
 ```text
 lib/
@@ -37,13 +37,28 @@ lib/
 │   └── presentation/
 │       └── widgets/                  # Feature-neutral shared widgets only
 └── features/
+    ├── launch/
+    │   └── presentation/
+    │       ├── screens/launch_screen.dart
+    │       └── widgets/crave_logo_mark.dart
+    ├── welcome/
+    │   └── presentation/
+    │       ├── screens/welcome_screen.dart
+    │       └── widgets/welcome_benefit_row.dart
     ├── cookbook/
     │   ├── presentation/
     │   │   ├── screens/
+    │   │   │   ├── cookbook_home_screen.dart
+    │   │   │   └── paste_link_screen.dart
     │   │   └── widgets/
-    │   ├── application/              # Providers and use-case coordination
-    │   ├── domain/                   # Rules/entities only when non-trivial
-    │   └── data/                     # Repositories/adapters only when needed
+    │   │       ├── add_recipe_method_row.dart
+    │   │       ├── add_recipe_sheet.dart
+    │   │       ├── empty_cookbook_actions.dart
+    │   │       └── empty_cookbook_illustration.dart
+    │   ├── application/
+    │   │   └── saved_links_controller.dart
+    │   └── data/
+    │       └── local_saved_link_store.dart
     ├── recipe_editor/
     ├── recipe_import/
     ├── recipe_details/
@@ -71,7 +86,7 @@ Contains pure Dart types and rules that matter independently of widgets or stora
 
 ### Data (only where justified)
 
-Implements data access and platform integration behind feature-owned repository/adapters. A repository provides a stable boundary to local persistence, files, network fetching, or plugins. Keep serialization, migrations, and plugin-specific types in this layer. Do not select a persistence or extraction vendor until the open questions in the PRD are answered.
+Implements data access and platform integration behind feature-owned repository/adapters. A repository provides a stable boundary to local persistence, files, network fetching, or plugins. Keep serialization, migrations, and plugin-specific types in this layer. The saved URL list uses `SharedPreferencesAsync` as a narrow local store; the full recipe database and link extraction vendor remain open until their PRD questions are answered.
 
 ### Shared core
 
@@ -128,9 +143,11 @@ Keep recipe editor drafts, search query, collection selection, and import progre
 
 ## 6. Routing and app composition
 
-`main.dart` wraps the app in `ProviderScope` and runs the root app. `CraveApp` owns `MaterialApp`, themes, and the central route configuration. `AppRouter` is the only place that maps route identity to screens and defines nested/tab navigation. Screens receive typed IDs/data through route arguments or providers rather than parsing arbitrary strings.
+`main.dart` wraps the app in `ProviderScope` and runs the root app. `CraveApp` owns `MaterialApp`, themes, and the central route configuration. `AppRouter` registers Launch, Welcome, the main four-tab shell, Paste a link, Search, Collections, collection details, Saved links, and recipe details. Launch waits one second then replaces itself with Welcome. Welcome's Get started action pushes the main shell.
 
-Represent the four primary destinations (Cookbook, Collections, Shopping, Profile) in one shell so tab selection and tab navigation do not get reimplemented by each screen. Keep recipe capture/editor, details, cooking, preferences, backup, and dialogs/sheets connected through named router actions. Exact route transitions/back-stack policy remain product decisions and must be validated against the design.
+`AppNavigationShell` provides a four-slot `IndexedStack` for Cookbook, Collections, Shopping, and Profile. Collections is connected; Shopping and Profile still show placeholder content. Exact route transitions/back-stack policy remain product decisions and must be validated against the design.
+
+Recipe capture supports local entry, clipboard parsing, camera/image-picker input, on-device text recognition (Apple Vision on iOS and bundled ML Kit on Android), and recipe-page import from Schema.org JSON-LD or parseable YouTube descriptions. Page HTML is fetched online; extracted recipe records are saved locally. Unsupported pages can still be saved as links. The HTTP/HTML implementation is best-effort and will fail on sites that block direct requests or omit structured recipe data. `savedLinksProvider` remains backed by `LocalSavedLinkStore` and `SharedPreferencesAsync`. Recipe duration, yield, and category are optional; the app does not invent them when they are absent. Manual recipes also persist per-step timer minutes.
 
 Do not navigate by constructing another `MaterialApp`, embedding route tables in feature screens, or passing callbacks through many unrelated layers. A screen can accept a direct callback for a local component interaction; cross-screen navigation belongs at the screen/router boundary.
 
@@ -144,7 +161,7 @@ Do not navigate by constructing another `MaterialApp`, embedding route tables in
 
 ## 8. Dependency management
 
-Current direct dependencies include Flutter SDK, `cupertino_icons`, and `flutter_riverpod`; dev dependencies are `flutter_test` and `flutter_lints`. `flutter_riverpod` provides the app-level `ProviderScope` and is the only state-management package. Avoid adding `provider`, BLoC, redundant icon/UI kits, or a persistence/network package before an evidenced requirement is chosen.
+Current direct dependencies include Flutter SDK, `cupertino_icons`, `flutter_riverpod`, `shared_preferences`, `image_picker`, `path_provider`, `http`, `html`, and `url_launcher`; dev dependencies are `flutter_test` and `flutter_lints`. `flutter_riverpod` provides the app-level `ProviderScope` and is the only state-management package. iOS Vision and Android's bundled ML Kit SDK provide on-device OCR.
 
 Every new package must have a written purpose, compatibility check, maintenance/security review, and test strategy. Prefer platform APIs already available through Flutter where sufficient. Pin/constraint versions consistently with `pubspec.yaml`; do not run broad upgrades as incidental work.
 

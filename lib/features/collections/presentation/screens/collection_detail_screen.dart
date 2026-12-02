@@ -7,7 +7,9 @@ import '../../../../core/theme/app_typography.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/recipe_row_with_actions.dart';
 import '../widgets/rename_collection_dialog.dart';
+import '../widgets/add_recipes_to_collection_sheet.dart';
 import 'collections_screen.dart';
+import '../../../cookbook/presentation/widgets/recipe_data.dart' as cookbook;
 
 class CollectionDetailScreen extends ConsumerWidget {
   const CollectionDetailScreen({required this.collectionId, super.key});
@@ -108,7 +110,9 @@ class CollectionDetailScreen extends ConsumerWidget {
       builder: (_) => RenameCollectionDialog(initialName: collection.name),
     );
     if (name != null && name.trim().isNotEmpty) {
-      ref.read(collectionsProvider.notifier).rename(collection.id, name.trim());
+      await ref
+          .read(collectionsProvider.notifier)
+          .rename(collection.id, name.trim());
     }
   }
 
@@ -135,91 +139,75 @@ class CollectionDetailScreen extends ConsumerWidget {
       ),
     );
     if (confirmed == true && context.mounted) {
-      ref.read(collectionsProvider.notifier).delete(collection.id);
+      await ref.read(collectionsProvider.notifier).delete(collection.id);
+      if (!context.mounted) return;
       Navigator.of(context).maybePop();
     }
   }
 
-  Future<void> _addRecipe(
-    BuildContext context,
-    WidgetRef ref,
-    List<RecipeRecord> candidates,
-  ) async {
-    final chosen = await showModalBottomSheet<String>(
+  Future<void> _addRecipe(BuildContext context, WidgetRef ref) async {
+    final allRecipes = await ref.read(cookbook.recipesProvider.future);
+    if (!context.mounted) return;
+    await ref.read(collectionsProvider.notifier).ensureLoaded();
+    if (!context.mounted) return;
+    final collection = ref
+        .read(collectionsProvider)
+        .where((item) => item.id == collectionId)
+        .firstOrNull;
+    if (collection == null) return;
+    final selected = await showModalBottomSheet<Set<String>>(
       context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) => Container(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      builder: (_) => Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * .78,
+        ),
         decoration: const BoxDecoration(
           color: AppColors.background,
           borderRadius: AppRadius.sheetShape,
         ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.border,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Add a recipe',
-                style: AppTypography.headlineLarge.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              if (candidates.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Text('All cookbook recipes are already here.'),
-                ),
-              for (final recipe in candidates)
-                Material(
-                  color: AppColors.background,
-                  child: ListTile(
-                    title: Text(recipe.name),
-                    subtitle: Text(recipe.subtitle),
-                    onTap: () => Navigator.pop(sheetContext, recipe.id),
-                  ),
-                ),
-            ],
-          ),
+        child: AddRecipesToCollectionSheet(
+          recipes: allRecipes,
+          selectedRecipeIds: collection.recipeIds.toSet(),
         ),
       ),
     );
-    if (chosen != null) {
-      ref.read(collectionsProvider.notifier).addRecipe(collectionId, chosen);
+    if (selected != null) {
+      await ref
+          .read(collectionsProvider.notifier)
+          .setRecipeIds(collectionId, selected);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final collection = ref
-        .watch(collectionsProvider)
+    final collections = ref.watch(collectionsProvider);
+    final controller = ref.read(collectionsProvider.notifier);
+    final collection = collections
         .where((item) => item.id == collectionId)
         .firstOrNull;
     if (collection == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted && Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-      });
-      return const Scaffold(
+      if (controller.isLoaded) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (context.mounted && Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          }
+        });
+      }
+      return Scaffold(
         backgroundColor: AppColors.background,
-        body: SizedBox.shrink(),
+        body: controller.isLoaded
+            ? const SizedBox.shrink()
+            : const Center(child: CircularProgressIndicator()),
       );
     }
-    final recipes = ref.watch(collectionRecipesProvider(collectionId));
-    final allRecipes = ref.watch(recipesProvider);
-    final candidates = allRecipes
-        .where((recipe) => !collection.recipeIds.contains(recipe.id))
+    final allRecipes =
+        ref.watch(cookbook.recipesProvider).asData?.value ??
+        const <cookbook.Recipe>[];
+    final recipes = allRecipes
+        .where((recipe) => collection.recipeIds.contains(recipe.id))
         .toList();
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -243,7 +231,7 @@ class CollectionDetailScreen extends ConsumerWidget {
                   ),
                   IconButton(
                     tooltip: 'Add recipe',
-                    onPressed: () => _addRecipe(context, ref, candidates),
+                    onPressed: () => _addRecipe(context, ref),
                     icon: const Icon(Icons.add),
                   ),
                 ],
@@ -266,7 +254,7 @@ class CollectionDetailScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: Text(
-                  '${collection.recipeIds.length} ${collection.recipeIds.length == 1 ? 'recipe' : 'recipes'}',
+                  '${recipes.length} ${recipes.length == 1 ? 'recipe' : 'recipes'}',
                   style: AppTypography.label.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -285,8 +273,13 @@ class CollectionDetailScreen extends ConsumerWidget {
                       separatorBuilder: (_, _) =>
                           const Divider(height: 1, color: AppColors.divider),
                       itemBuilder: (context, index) => RecipeRowWithActions(
-                        title: recipes[index].name,
-                        subtitle: recipes[index].subtitle,
+                        title: recipes[index].title,
+                        subtitle: [
+                          if (recipes[index].category != null)
+                            recipes[index].category!,
+                          if (recipes[index].durationMinutes != null)
+                            '${recipes[index].durationMinutes} min',
+                        ].join(' · '),
                         onTap: () => Navigator.of(
                           context,
                         ).pushNamed('/recipe', arguments: recipes[index].id),

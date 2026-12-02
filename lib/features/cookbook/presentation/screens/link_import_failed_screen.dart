@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../application/saved_links_controller.dart';
+
+enum LinkImportFailedAction { retry, saved }
+
+class LinkImportFailedScreen extends ConsumerStatefulWidget {
+  const LinkImportFailedScreen({required this.uri, super.key});
+
+  final Uri uri;
+
+  @override
+  ConsumerState<LinkImportFailedScreen> createState() =>
+      _LinkImportFailedScreenState();
+}
+
+class _LinkImportFailedScreenState
+    extends ConsumerState<LinkImportFailedScreen> {
+  bool _saving = false;
+
+  Future<void> _saveLink() async {
+    setState(() => _saving = true);
+    try {
+      await ref.read(savedLinksProvider.notifier).save(widget.uri.toString());
+      if (mounted) {
+        Navigator.of(context).pop(LinkImportFailedAction.saved);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Couldn't save this link. Try again.")),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.background,
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.screenHorizontalPadding,
+        ),
+        child: Column(
+          children: [
+            const Spacer(),
+            const Icon(Icons.link_off, size: 48, color: AppColors.primary),
+            const SizedBox(height: AppSpacing.section),
+            Text(
+              "Couldn't read this link",
+              textAlign: TextAlign.center,
+              style: AppTypography.headlineLarge.copyWith(
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.compact),
+            Text(
+              'The page didn’t load or has no recipe. Check your connection and try again.',
+              textAlign: TextAlign.center,
+              style: AppTypography.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const Spacer(),
+            SizedBox(
+              width: double.infinity,
+              height: AppDimensions.buttonHeight,
+              child: FilledButton(
+                onPressed: _saving
+                    ? null
+                    : () => Navigator.of(
+                        context,
+                      ).pop(LinkImportFailedAction.retry),
+                child: const Text('Try again'),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.compact),
+            SizedBox(
+              width: double.infinity,
+              height: AppDimensions.buttonHeight,
+              child: FilledButton.tonal(
+                onPressed: _saving ? null : _saveLink,
+                child: Text(_saving ? 'Saving…' : 'Save link only'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

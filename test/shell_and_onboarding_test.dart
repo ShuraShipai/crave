@@ -6,6 +6,7 @@ import 'package:crave/features/launch/presentation/screens/launch_screen.dart';
 import 'package:crave/features/profile/presentation/screens/profile_screen.dart';
 import 'package:crave/features/shopping/presentation/screens/shopping_screen.dart';
 import 'package:crave/features/welcome/presentation/screens/welcome_screen.dart';
+import 'package:crave/features/collections/presentation/screens/collections_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +17,10 @@ void main() {
     (tester) async {
       final store = _MemoryOnboardingStore();
       final container = ProviderContainer(
-        overrides: [onboardingCompletionStoreProvider.overrideWithValue(store)],
+        overrides: [
+          onboardingCompletionStoreProvider.overrideWithValue(store),
+          collectionStoreProvider.overrideWithValue(_MemoryCollectionStore()),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -47,7 +51,10 @@ void main() {
   ) async {
     final store = _MemoryOnboardingStore()..isComplete = true;
     final container = ProviderContainer(
-      overrides: [onboardingCompletionStoreProvider.overrideWithValue(store)],
+      overrides: [
+        onboardingCompletionStoreProvider.overrideWithValue(store),
+        collectionStoreProvider.overrideWithValue(_MemoryCollectionStore()),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -150,4 +157,11 @@ class _MemoryOnboardingStore implements OnboardingCompletionStore {
   Future<void> write(bool isComplete) async {
     this.isComplete = isComplete;
   }
+}
+
+class _MemoryCollectionStore implements CollectionStore {
+  @override
+  Future<List<CollectionRecord>> read() async => [];
+  @override
+  Future<void> write(List<CollectionRecord> collections) async {}
 }

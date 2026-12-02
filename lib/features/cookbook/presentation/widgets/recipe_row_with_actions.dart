@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -7,13 +9,20 @@ import '../../../../core/theme/app_typography.dart';
 import 'recipe_data.dart';
 
 class RecipeRowWithActions extends StatelessWidget {
-  const RecipeRowWithActions({required this.recipe, this.onTap, super.key});
+  const RecipeRowWithActions({
+    required this.recipe,
+    this.onTap,
+    this.onLongPress,
+    super.key,
+  });
   final Recipe recipe;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
+    onLongPress: onLongPress,
     borderRadius: AppRadius.mediumShape,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.element),
@@ -26,7 +35,14 @@ class RecipeRowWithActions extends StatelessWidget {
               color: AppColors.peach,
               borderRadius: AppRadius.mediumShape,
             ),
-            child: const Icon(Icons.restaurant, color: AppColors.primary),
+            child: recipe.imagePath != null
+                ? Image.file(
+                    File(recipe.imagePath!),
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) =>
+                        const Icon(Icons.restaurant, color: AppColors.primary),
+                  )
+                : const Icon(Icons.restaurant, color: AppColors.primary),
           ),
           const SizedBox(width: AppSpacing.row),
           Expanded(
@@ -41,12 +57,17 @@ class RecipeRowWithActions extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xSmall),
-                Text(
-                  '${recipe.category} · ${recipe.durationMinutes} min',
-                  style: AppTypography.label.copyWith(
-                    color: AppColors.textSecondary,
+                if (recipe.category != null || recipe.durationMinutes != null)
+                  Text(
+                    [
+                      if (recipe.category != null) recipe.category!,
+                      if (recipe.durationMinutes != null)
+                        '${recipe.durationMinutes} min',
+                    ].join(' · '),
+                    style: AppTypography.label.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

@@ -1,0 +1,397 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../application/recipe_page_importer.dart';
+import '../../application/recipe_draft_controller.dart';
+import '../../application/saved_links_controller.dart';
+import '../widgets/recipe_data.dart';
+import 'recipe_import_progress_screen.dart';
+import 'recipe_not_found_screen.dart';
+import 'link_import_failed_screen.dart';
+import '../../../../app/router/route_names.dart';
+
+/// Converts recipe structured data when present, with a save-link fallback.
+class PasteLinkScreen extends ConsumerStatefulWidget {
+  const PasteLinkScreen({super.key});
+
+  @override
+  ConsumerState<PasteLinkScreen> createState() => _PasteLinkScreenState();
+}
+
+class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _urlController = TextEditingController();
+  bool _isWorking = false;
+  Recipe? _previewRecipe;
+
+  @override
+  void initState() {
+    super.initState();
+    _urlController.text = ref.read(recipeDraftProvider).sourceUrl ?? '';
+  }
+
+  @override
+  void dispose() {
+    _urlController.dispose();
+    super.dispose();
+  }
+
+  Uri? _parseWebUrl(String? value) {
+    final input = value?.trim() ?? '';
+    final uri = Uri.tryParse(input);
+    if (uri == null ||
+        !uri.hasScheme ||
+        (uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty) {
+      return null;
+    }
+    return uri;
+  }
+
+  String? _validateUrl(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Enter a recipe link.';
+    }
+    if (_parseWebUrl(value) == null) {
+      return 'Enter a valid http or https link.';
+    }
+    return null;
+  }
+
+  Future<void> _saveLink() async {
+    if (!_formKey.currentState!.validate()) return;
+    final link = _parseWebUrl(_urlController.text)!;
+    setState(() => _isWorking = true);
+    try {
+      final result = await ref
+          .read(savedLinksProvider.notifier)
+          .save(link.toString());
+      if (!mounted) return;
+      if (result == SaveLinkResult.alreadySaved) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('This link is already in your saved links.'),
+          ),
+        );
+        return;
+      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Saved on this device.')));
+      Navigator.of(context).pop(true);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Couldn't save this link. Try again.")),
+      );
+    } finally {
+      if (mounted) setState(() => _isWorking = false);
+    }
+  }
+
+  Future<void> _convertToRecipe() async {
+    if (!_formKey.currentState!.validate()) return;
+    if (_previewRecipe != null) {
+      ref
+          .read(recipeDraftProvider.notifier)
+          .start(RecipeDraft.fromRecipe(_previewRecipe!));
+      Navigator.of(context).pushNamed('/recipe/new');
+      return;
+    }
+    final link = _parseWebUrl(_urlController.text)!;
+    setState(() => _isWorking = true);
+    final importer = ref.read(recipePageImporterProvider);
+    final abort = Completer<void>();
+    final stage = ValueNotifier(RecipeImportStage.fetching);
+    final task = importer
+        .importRecipe(
+          link,
+          abortTrigger: abort.future,
+          onStage: (value) => stage.value = value,
+        )
+        .then<RecipeImportProgressResult>(
+          (recipe) => RecipeImportProgressResult(recipe: recipe),
+          onError: (Object error) => RecipeImportProgressResult(
+            failure: error is RecipeImportFailure
+                ? error
+                : const RecipeImportFailure(
+                    'This page could not be read. You can still save the link.',
+                    retryable: true,
+                  ),
+          ),
+        );
+    final cancelled = await Navigator.of(context).pushNamed<bool>(
+      AppRouteNames.importProgress,
+      arguments: RecipeImportProgressArgs(
+        task: task,
+        stage: stage,
+        onCancel: () {
+          if (!abort.isCompleted) abort.complete();
+        },
+        uri: link,
+      ),
+    );
+    if (!mounted) return;
+    if (cancelled == true) {
+      stage.dispose();
+      setState(() => _isWorking = false);
+      return;
+    }
+    final result = await task;
+    stage.dispose();
+    if (!mounted) return;
+    setState(() => _isWorking = false);
+    if (result.recipe != null) {
+      ref
+          .read(recipeDraftProvider.notifier)
+          .start(RecipeDraft.fromRecipe(result.recipe!));
+      Navigator.of(context).pushNamed('/recipe/new');
+      return;
+    }
+    if (result.failure?.retryable == true) {
+      final action = await Navigator.of(context)
+          .pushNamed<LinkImportFailedAction>(
+            AppRouteNames.importFailed,
+            arguments: link,
+          );
+      if (!mounted) return;
+      if (action == LinkImportFailedAction.saved) {
+        Navigator.of(context).pop(true);
+      } else if (action == LinkImportFailedAction.retry) {
+        await _convertToRecipe();
+      }
+      return;
+    }
+    final saved = await Navigator.of(context).pushNamed<bool>(
+      AppRouteNames.importNotFound,
+      arguments: RecipeNotFoundArgs(
+        uri: link,
+        message: result.failure?.message,
+      ),
+    );
+    if (saved == true && mounted) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: AppColors.background,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+        systemNavigationBarColor: AppColors.background,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: 'Close',
+            onPressed: () => Navigator.of(context).maybePop(),
+            icon: const Icon(Icons.close),
+          ),
+          title: Text(
+            'Paste a link',
+            style: AppTypography.bodyEmphasized.copyWith(
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppDimensions.screenHorizontalPadding,
+            AppSpacing.element,
+            AppDimensions.screenHorizontalPadding,
+            AppSpacing.large,
+          ),
+          child: Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _urlController,
+                  onChanged: (_) => setState(() => _previewRecipe = null),
+                  validator: _validateUrl,
+                  keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.done,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  onFieldSubmitted: (_) => _convertToRecipe(),
+                  decoration: InputDecoration(
+                    hintText: 'Paste a recipe link',
+                    prefixIcon: const Icon(Icons.link),
+                    filled: true,
+                    fillColor: AppColors.divider,
+                    border: OutlineInputBorder(
+                      borderRadius: AppRadius.mediumShape,
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: AppRadius.mediumShape,
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: AppRadius.mediumShape,
+                      borderSide: const BorderSide(color: AppColors.primary),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.section),
+                Text(
+                  'Crave looks for recipe details provided by the page. If it cannot find them, you can save the link instead.',
+                  style: AppTypography.body.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                if (_previewRecipe != null) ...[
+                  const SizedBox(height: AppSpacing.section),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.divider,
+                      borderRadius: AppRadius.mediumShape,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (_previewRecipe!.sourceImageUrl
+                              case final image?) ...[
+                            ClipRRect(
+                              borderRadius: AppRadius.smallShape,
+                              child: Image.network(
+                                image,
+                                width: 80,
+                                height: 80,
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, _, _) =>
+                                    const SizedBox.shrink(),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.element),
+                          ],
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _previewRecipe!.title,
+                                  style: AppTypography.headlineSmall.copyWith(
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                if (_previewRecipe!.sourcePublisher != null ||
+                                    _previewRecipe!.durationMinutes !=
+                                        null) ...[
+                                  const SizedBox(height: AppSpacing.xSmall),
+                                  Text(
+                                    [
+                                      if (_previewRecipe!.sourcePublisher !=
+                                          null)
+                                        _previewRecipe!.sourcePublisher!,
+                                      if (_previewRecipe!.durationMinutes !=
+                                          null)
+                                        '${_previewRecipe!.durationMinutes!} min',
+                                    ].join(' · '),
+                                    style: AppTypography.label.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                                if (_previewRecipe!.ingredients.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacing.compact),
+                                  Text(
+                                    '${_previewRecipe!.ingredients.length} ingredients found',
+                                    style: AppTypography.label.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                                if (_previewRecipe!.method.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacing.xSmall),
+                                  Text(
+                                    '${_previewRecipe!.method.length} steps found',
+                                    style: AppTypography.label.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                if (_isWorking) ...[
+                  const SizedBox(height: AppSpacing.element),
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: AppSpacing.compact),
+                  Text(
+                    'Finding the recipe…',
+                    style: AppTypography.label.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.screenHorizontalPadding,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: AppDimensions.buttonHeight,
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _isWorking ? null : _convertToRecipe,
+                    child: Text(
+                      _isWorking ? 'Finding recipe…' : 'Convert to recipe',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.compact),
+                SizedBox(
+                  height: AppDimensions.buttonHeight,
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _isWorking ? null : _saveLink,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.divider,
+                      foregroundColor: AppColors.textPrimary,
+                      disabledBackgroundColor: AppColors.divider,
+                      disabledForegroundColor: AppColors.textSecondary,
+                      elevation: 0,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: AppRadius.buttonShape,
+                      ),
+                    ),
+                    child: Text(_isWorking ? 'Please wait…' : 'Save link only'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
