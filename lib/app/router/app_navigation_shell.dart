@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -129,68 +130,82 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
       (Icons.person_outline, Icons.person),
     ];
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: tabSurface.withValues(alpha: 0.78),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(
-          color: AppColors.white.withValues(alpha: 0.47),
-          width: 0.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withValues(alpha: 0.14),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(34),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tabSurface.withValues(alpha: 0.78),
+            borderRadius: BorderRadius.circular(34),
+            border: Border.all(
+              color: AppColors.white.withValues(alpha: 0.47),
+              width: 0.5,
+            ),
           ),
-        ],
-      ),
-      child: SizedBox(
-        height: AppDimensions.bottomNavigationHeight,
-        child: Row(
-          children: [
-            for (final tab in AppTab.values)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: tab == _selectedTab,
-                  label: tab.label,
-                  child: Tooltip(
-                    message: tab.label,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                      onTap: () => _selectTab(tab),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            tab == _selectedTab
-                                ? icons[tab.index].$2
-                                : icons[tab.index].$1,
-                            size: AppDimensions.iconLarge,
-                            color: tab == _selectedTab
-                                ? colorScheme.primary
-                                : colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(height: AppSpacing.xSmall),
-                          Text(
-                            tab.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.label.copyWith(
-                              color: tab == _selectedTab
-                                  ? colorScheme.primary
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
+          child: SizedBox(
+            height: AppDimensions.bottomNavigationHeight,
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Row(
+                children: [
+                  for (final tab in AppTab.values)
+                    Expanded(
+                      child: _buildTabItem(
+                        tab: tab,
+                        icon: icons[tab.index],
+                        colorScheme: colorScheme,
+                        isDark: isDark,
                       ),
                     ),
-                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTabItem({
+    required AppTab tab,
+    required (IconData, IconData) icon,
+    required ColorScheme colorScheme,
+    required bool isDark,
+  }) {
+    final selected = tab == _selectedTab;
+    final color = selected ? colorScheme.primary : colorScheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: tab.label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _selectTab(tab),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: selected
+                ? (isDark ? AppColors.dividerDark : AppColors.divider)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(selected ? icon.$2 : icon.$1, size: 24, color: color),
+              Text(
+                tab.label,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.fade,
+                style: AppTypography.label.copyWith(
+                  color: color,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

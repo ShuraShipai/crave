@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 /// Type scale and font families specified by the Crave design reference.
-/// Font files are not currently present in this repository.
+/// Font files are bundled in assets/fonts (Fraunces, DM Sans, Caveat; OFL).
 abstract final class AppTypography {
   static const String displayFontFamily = 'Fraunces';
   static const String bodyFontFamily = 'DM Sans';
