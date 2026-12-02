@@ -101,9 +101,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
   Future<void> _convertToRecipe() async {
     if (!_formKey.currentState!.validate()) return;
     if (_previewRecipe != null) {
-      ref
-          .read(recipeDraftProvider.notifier)
-          .startFromRecipe(_previewRecipe!);
+      ref.read(recipeDraftProvider.notifier).startFromRecipe(_previewRecipe!);
       openRecipeEditor(context);
       return;
     }
@@ -151,9 +149,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
     if (!mounted) return;
     setState(() => _isWorking = false);
     if (result.recipe != null) {
-      ref
-          .read(recipeDraftProvider.notifier)
-          .startFromRecipe(result.recipe!);
+      ref.read(recipeDraftProvider.notifier).startFromRecipe(result.recipe!);
       openRecipeEditor(context);
       return;
     }
@@ -249,7 +245,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                 ),
                 const SizedBox(height: AppSpacing.section),
                 Text(
-                  'Crave looks for recipe details provided by the page. If it cannot find them, you can save the link instead.',
+                  'Crave fetches the page text online, then saves the recipe on your device.',
                   style: AppTypography.body.copyWith(
                     color: AppColors.textSecondary,
                   ),
