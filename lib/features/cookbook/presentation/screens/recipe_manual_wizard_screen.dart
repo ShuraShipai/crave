@@ -435,7 +435,7 @@ class _RecipeManualWizardScreenState
       ),
     );
     if (discard == true && mounted) {
-      ref.read(recipeDraftProvider.notifier).start();
+      ref.read(recipeDraftProvider.notifier).startBlank();
       Navigator.of(context).pop();
     }
   }
@@ -511,7 +511,7 @@ class _RecipeManualWizardScreenState
         }
       }
       if (mounted) {
-        ref.read(recipeDraftProvider.notifier).start();
+        ref.read(recipeDraftProvider.notifier).startBlank();
         Navigator.of(context).pushNamedAndRemoveUntil(
           '/recipe',
           (route) => route.isFirst,

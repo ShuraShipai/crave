@@ -102,7 +102,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
     if (_previewRecipe != null) {
       ref
           .read(recipeDraftProvider.notifier)
-          .start(RecipeDraft.fromRecipe(_previewRecipe!));
+          .startFromRecipe(_previewRecipe!);
       Navigator.of(context).pushNamed('/recipe/new');
       return;
     }
@@ -152,7 +152,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
     if (result.recipe != null) {
       ref
           .read(recipeDraftProvider.notifier)
-          .start(RecipeDraft.fromRecipe(result.recipe!));
+          .startFromRecipe(result.recipe!);
       Navigator.of(context).pushNamed('/recipe/new');
       return;
     }

@@ -265,6 +265,6 @@ abstract final class AppRouter {
     ProviderScope.containerOf(
       context,
       listen: false,
-    ).read(recipeDraftProvider.notifier).start();
+    ).read(recipeDraftProvider.notifier).startBlank();
   }
 }

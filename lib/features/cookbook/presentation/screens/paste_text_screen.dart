@@ -6,7 +6,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../application/recipe_draft_controller.dart';
-import '../../application/recipe_text_parser.dart';
 
 class PasteTextScreen extends ConsumerStatefulWidget {
   const PasteTextScreen({super.key});
@@ -33,7 +32,7 @@ class _PasteTextScreenState extends ConsumerState<PasteTextScreen> {
     final sourceUrl = ref.read(recipeDraftProvider).sourceUrl;
     ref
         .read(recipeDraftProvider.notifier)
-        .start(recipeDraftFromText(_controller.text, sourceUrl: sourceUrl));
+        .startFromText(_controller.text, sourceUrl: sourceUrl);
     Navigator.of(context).pushNamed('/recipe/new');
   }
 

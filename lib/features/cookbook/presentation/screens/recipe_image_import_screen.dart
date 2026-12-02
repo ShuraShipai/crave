@@ -211,7 +211,7 @@ class _RecipeImageImportScreenState
           if (_error != null)
             TextButton(
               onPressed: () {
-                ref.read(recipeDraftProvider.notifier).start();
+                ref.read(recipeDraftProvider.notifier).startBlank();
                 Navigator.of(context).pushNamed('/cookbook/paste-text');
               },
               child: const Text('Paste text instead'),

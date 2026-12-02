@@ -55,7 +55,7 @@ class _PhotosAccessOffScreenState extends ConsumerState<PhotosAccessOffScreen>
   }
 
   void _pasteText() {
-    ref.read(recipeDraftProvider.notifier).start();
+    ref.read(recipeDraftProvider.notifier).startBlank();
     Navigator.of(context).pushNamed('/cookbook/paste-text');
   }
 

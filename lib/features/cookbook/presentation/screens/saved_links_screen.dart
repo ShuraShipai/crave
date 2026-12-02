@@ -8,7 +8,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
 import '../../application/recipe_draft_controller.dart';
-import '../widgets/recipe_data.dart';
 
 /// A small library for recipe URLs saved on this device.
 class SavedLinksScreen extends ConsumerWidget {
@@ -102,7 +101,7 @@ class SavedLinksScreen extends ConsumerWidget {
                           } else if (action == 'convert') {
                             ref
                                 .read(recipeDraftProvider.notifier)
-                                .start(RecipeDraft(sourceUrl: link));
+                                .startFromUrl(link);
                             Navigator.of(
                               context,
                             ).pushNamed('/cookbook/paste-link');

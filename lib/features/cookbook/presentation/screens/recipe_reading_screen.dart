@@ -66,13 +66,13 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
     final text = _recognizedText ?? '';
     if (_openingEditor || _reading) return;
     setState(() => _openingEditor = true);
-    ref.read(recipeDraftProvider.notifier).start(recipeDraftFromText(text));
+    ref.read(recipeDraftProvider.notifier).startFromText(text);
     if (mounted) Navigator.of(context).pushNamed('/recipe/new');
     if (mounted) setState(() => _openingEditor = false);
   }
 
   Future<void> _writeManually() async {
-    ref.read(recipeDraftProvider.notifier).start();
+    ref.read(recipeDraftProvider.notifier).startBlank();
     if (mounted) Navigator.of(context).pushNamed('/recipe/new');
   }
 

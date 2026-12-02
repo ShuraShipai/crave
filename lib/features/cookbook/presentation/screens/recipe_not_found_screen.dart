@@ -7,7 +7,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
 import '../../application/recipe_draft_controller.dart';
-import '../widgets/recipe_data.dart';
 
 class RecipeNotFoundArgs {
   const RecipeNotFoundArgs({required this.uri, this.message});
@@ -56,7 +55,7 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
   void _pasteDescription() {
     ref
         .read(recipeDraftProvider.notifier)
-        .start(RecipeDraft(sourceUrl: widget.uri.toString()));
+        .startFromUrl(widget.uri.toString());
     Navigator.of(context).pushNamed('/cookbook/paste-text');
   }
 
