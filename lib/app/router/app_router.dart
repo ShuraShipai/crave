@@ -1,8 +1,8 @@
+import '../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../onboarding_complete_provider.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../features/cookbook/presentation/screens/cookbook_home_screen.dart';
 import '../../features/cookbook/presentation/screens/paste_link_screen.dart';
@@ -26,6 +26,7 @@ import '../../features/collections/presentation/screens/collection_detail_screen
 import '../../features/search/search_screen.dart';
 import '../../features/cookbook/presentation/widgets/add_recipe_sheet.dart';
 import '../../features/launch/presentation/screens/launch_screen.dart';
+import '../../features/profile/presentation/screens/preferences_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shopping/presentation/screens/shopping_screen.dart';
 import '../../features/welcome/presentation/screens/welcome_screen.dart';
@@ -44,6 +45,11 @@ abstract final class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const LaunchScreen(),
+        );
+      case AppRouteNames.preferences:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const PreferencesScreen(),
         );
       case AppRouteNames.welcome:
         return MaterialPageRoute<void>(
@@ -90,7 +96,9 @@ abstract final class AppRouter {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(38),
               child: DecoratedBox(
-                decoration: const BoxDecoration(color: AppColors.background),
+                decoration: BoxDecoration(
+                  color: sheetContext.colors.background,
+                ),
                 child: SingleChildScrollView(
                   child: AddRecipeSheet(
                     onPasteLink: () {

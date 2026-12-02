@@ -1,8 +1,8 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../application/open_recipe_editor.dart';
@@ -40,7 +40,7 @@ class _PasteTextScreenState extends ConsumerState<PasteTextScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       leadingWidth: ScreenBackLeading.width,
       leading: const ScreenBackLeading(),

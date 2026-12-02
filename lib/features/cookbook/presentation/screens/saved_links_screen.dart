@@ -1,11 +1,10 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
@@ -31,7 +30,7 @@ class SavedLinksScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final links = ref.watch(savedLinksProvider);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       appBar: AppBar(
         leadingWidth: ScreenBackLeading.width,
         leading: const ScreenBackLeading(),
@@ -52,10 +51,10 @@ class SavedLinksScreen extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.bookmark_border,
                         size: 44,
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                       const SizedBox(height: AppSpacing.element),
                       Text(
@@ -67,7 +66,7 @@ class SavedLinksScreen extends ConsumerWidget {
                         'Links you save from Add Recipe will show up here.',
                         textAlign: TextAlign.center,
                         style: AppTypography.body.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                         ),
                       ),
                     ],
@@ -109,8 +108,9 @@ class SavedLinksScreen extends ConsumerWidget {
                             ref
                                 .read(recipeDraftProvider.notifier)
                                 .startFromUrl(link);
-                            Navigator.of(context)
-                                .pushNamed('/cookbook/paste-link');
+                            Navigator.of(
+                              context,
+                            ).pushNamed('/cookbook/paste-link');
                           } else if (action == 'remove') {
                             await ref
                                 .read(savedLinksProvider.notifier)

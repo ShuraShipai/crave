@@ -1,6 +1,6 @@
+import '../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
@@ -17,18 +17,18 @@ class RecentSearchRow extends StatelessWidget {
     child: Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.element),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.divider)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.colors.divider)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.schedule, color: AppColors.textPrimary, size: 22),
+          Icon(Icons.schedule, color: context.colors.textPrimary, size: 22),
           const SizedBox(width: AppSpacing.row),
           Expanded(
             child: Text(
               query,
               style: AppTypography.bodyLarge.copyWith(
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
             ),
           ),

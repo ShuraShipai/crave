@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -24,8 +24,8 @@ class AddRecipeMethodRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = onPressed == null
-        ? AppColors.textSecondary.withValues(alpha: 0.55)
-        : AppColors.textPrimary;
+        ? context.colors.textSecondary.withValues(alpha: 0.55)
+        : context.colors.textPrimary;
 
     return Semantics(
       button: true,
@@ -41,8 +41,8 @@ class AddRecipeMethodRow extends StatelessWidget {
           child: Row(
             children: [
               DecoratedBox(
-                decoration: const BoxDecoration(
-                  color: AppColors.peach,
+                decoration: BoxDecoration(
+                  color: context.colors.peach,
                   shape: BoxShape.circle,
                 ),
                 child: SizedBox.square(
@@ -50,8 +50,8 @@ class AddRecipeMethodRow extends StatelessWidget {
                   child: Icon(
                     icon,
                     color: onPressed == null
-                        ? AppColors.textSecondary.withValues(alpha: 0.55)
-                        : AppColors.primary,
+                        ? context.colors.textSecondary.withValues(alpha: 0.55)
+                        : context.colors.primary,
                     size: AppDimensions.iconLarge,
                   ),
                 ),
@@ -73,14 +73,14 @@ class AddRecipeMethodRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.label.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     ),
                   ],
                 ),
               ),
               if (onPressed != null)
-                Icon(Icons.chevron_right, color: AppColors.textSecondary),
+                Icon(Icons.chevron_right, color: context.colors.textSecondary),
             ],
           ),
         ),

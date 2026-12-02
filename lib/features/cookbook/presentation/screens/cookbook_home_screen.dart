@@ -1,9 +1,8 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -93,6 +92,7 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
       ..showSnackBar(
         craveSnackBar(
           content: const Text('Moved to Recently Deleted'),
+          behavior: SnackBarBehavior.floating,
           // Sit just above the floating tab bar, like design 33.
           margin: const EdgeInsets.fromLTRB(
             AppDimensions.screenHorizontalPadding,
@@ -130,7 +130,7 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
     final hiddenIds = ref.watch(hiddenRecipeIdsProvider);
     final now = (widget.clock ?? DateTime.now)();
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: SafeArea(
         child: recipesValue.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -143,14 +143,14 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                   Text(
                     'Couldn’t load your recipes',
                     style: AppTypography.headlineMedium.copyWith(
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.element),
                   Text(
                     'Check your connection and try again.',
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                   TextButton(
@@ -290,14 +290,14 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
       ),
       Text(
         greetingForHour(now.hour),
-        style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+        style: AppTypography.body.copyWith(color: context.colors.textSecondary),
       ),
       Padding(
         padding: const EdgeInsets.only(top: 4, bottom: 12),
         child: Text(
           'Cookbook',
           style: AppTypography.screenTitle.copyWith(
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
       ),
@@ -312,19 +312,19 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
       height: AppDimensions.inputHeight,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.medium),
       decoration: BoxDecoration(
-        color: AppColors.divider,
+        color: context.colors.divider,
         borderRadius: AppRadius.mediumShape,
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, color: AppColors.textSecondary),
+          Icon(Icons.search, color: context.colors.textSecondary),
           const SizedBox(width: AppSpacing.element),
           Expanded(
             child: Text(
               'Search recipes or ingredients',
               overflow: TextOverflow.ellipsis,
               style: AppTypography.body.copyWith(
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
           ),

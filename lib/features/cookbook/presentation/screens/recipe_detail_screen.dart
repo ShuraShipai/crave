@@ -1,9 +1,9 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipes_provider.dart';
@@ -17,7 +17,7 @@ class RecipeDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       leadingWidth: ScreenBackLeading.width,
       leading: const ScreenBackLeading(),
@@ -63,7 +63,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                 Text(
                   recipe.title,
                   style: AppTypography.screenTitle.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 if (recipe.category != null ||
@@ -79,7 +79,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                         '${recipe.portions} ${recipe.yieldUnit ?? 'servings'}',
                     ].join(' · '),
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],
@@ -87,7 +87,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                 Text(
                   'Ingredients',
                   style: AppTypography.headlineMedium.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.element),
@@ -95,7 +95,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                   Text(
                     'No ingredients added.',
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   )
                 else
@@ -107,7 +107,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                       child: Text(
                         '•  $item',
                         style: AppTypography.body.copyWith(
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                         ),
                       ),
                     ),
@@ -116,7 +116,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                 Text(
                   'Method',
                   style: AppTypography.headlineMedium.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.element),
@@ -124,7 +124,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                   Text(
                     'No method added.',
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   )
                 else
@@ -142,7 +142,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                           Text(
                             '${entry.$1 + 1}.  ${entry.$2}',
                             style: AppTypography.body.copyWith(
-                              color: AppColors.textPrimary,
+                              color: context.colors.textPrimary,
                             ),
                           ),
                           if (timer != null) ...[

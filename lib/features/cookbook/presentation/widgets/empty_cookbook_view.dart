@@ -1,8 +1,8 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_typography.dart';
 import 'empty_cookbook_actions.dart';
@@ -44,7 +44,7 @@ class EmptyCookbookView extends StatelessWidget {
                       'Your kitchen is waiting',
                       textAlign: TextAlign.center,
                       style: AppTypography.headlineLarge.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -52,7 +52,7 @@ class EmptyCookbookView extends StatelessWidget {
                       'Add the first recipe you grew up with.',
                       textAlign: TextAlign.center,
                       style: AppTypography.body.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     ),
                   ],

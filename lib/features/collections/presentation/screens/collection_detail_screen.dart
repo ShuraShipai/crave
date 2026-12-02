@@ -1,3 +1,4 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -126,8 +127,8 @@ class CollectionDetailScreen extends ConsumerWidget {
         constraints: BoxConstraints(
           maxHeight: MediaQuery.sizeOf(context).height * .78,
         ),
-        decoration: const BoxDecoration(
-          color: AppColors.background,
+        decoration: BoxDecoration(
+          color: context.colors.background,
           borderRadius: AppRadius.sheetShape,
         ),
         child: AddRecipesToCollectionSheet(
@@ -159,7 +160,7 @@ class CollectionDetailScreen extends ConsumerWidget {
         });
       }
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         body: controller.isLoaded
             ? const SizedBox.shrink()
             : const Center(child: CircularProgressIndicator()),
@@ -172,7 +173,7 @@ class CollectionDetailScreen extends ConsumerWidget {
         .where((recipe) => collection.recipeIds.contains(recipe.id))
         .toList();
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -186,7 +187,7 @@ class CollectionDetailScreen extends ConsumerWidget {
                   children: [
                     WizardBackButton(
                       onPressed: () => Navigator.of(context).maybePop(),
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                     ),
                     const Spacer(),
                     CraveRoundButton(
@@ -219,7 +220,7 @@ class CollectionDetailScreen extends ConsumerWidget {
                 child: Text(
                   collection.name,
                   style: AppTypography.screenTitle.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
               ),
@@ -236,7 +237,7 @@ class CollectionDetailScreen extends ConsumerWidget {
                 child: Text(
                   '${recipes.length} ${recipes.length == 1 ? 'recipe' : 'recipes'}',
                   style: AppTypography.body.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ),

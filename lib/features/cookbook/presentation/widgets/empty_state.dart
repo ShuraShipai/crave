@@ -1,6 +1,5 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 
@@ -27,14 +26,14 @@ class EmptyState extends StatelessWidget {
       Text(
         title,
         style: AppTypography.headlineLarge.copyWith(
-          color: AppColors.textPrimary,
+          color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: AppSpacing.element),
       Text(
         message,
-        style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+        style: AppTypography.body.copyWith(color: context.colors.textSecondary),
         textAlign: TextAlign.center,
       ),
       if (pinActionToBottom && actionLabel != null) const Spacer(),

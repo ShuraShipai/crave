@@ -1,8 +1,8 @@
+import '../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
@@ -116,7 +116,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final asyncRecipes = ref.watch(recipesProvider);
     final query = _controller.text;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: Padding(
@@ -137,14 +137,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         horizontal: AppSpacing.medium,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.divider,
+                        color: context.colors.divider,
                         borderRadius: AppRadius.mediumShape,
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.search,
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                           ),
                           const SizedBox(width: AppSpacing.element),
                           Expanded(
@@ -158,7 +158,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               decoration: InputDecoration(
                                 hintText: 'Search recipes or ingredients',
                                 hintStyle: AppTypography.body.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: context.colors.textSecondary,
                                 ),
                                 filled: false,
                                 border: InputBorder.none,
@@ -189,7 +189,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     child: Text(
                       'Cancel',
                       style: AppTypography.bodyEmphasized.copyWith(
-                        color: AppColors.primary,
+                        color: context.colors.primary,
                       ),
                     ),
                   ),
@@ -203,7 +203,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     child: Text(
                       'Couldn’t load recipes. Try again.',
                       style: AppTypography.body.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     ),
                   ),
@@ -227,7 +227,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           Text(
             'Recent',
             style: AppTypography.bodyEmphasized.copyWith(
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
           for (final item in _recents)
@@ -248,7 +248,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             child: Text(
               '${results.length} ${results.length == 1 ? 'recipe' : 'recipes'}',
               style: AppTypography.headlineMedium.copyWith(
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
             ),
           ),

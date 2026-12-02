@@ -1,6 +1,5 @@
+import '../theme/crave_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../theme/app_colors.dart';
 
 /// The one cross button used to cancel or close a sheet without an answer.
 class CraveCloseButton extends StatelessWidget {
@@ -10,6 +9,6 @@ class CraveCloseButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: 'Cancel',
     onPressed: () => Navigator.pop(context),
-    icon: const Icon(Icons.close, color: AppColors.textSecondary),
+    icon: Icon(Icons.close, color: context.colors.textSecondary),
   );
 }

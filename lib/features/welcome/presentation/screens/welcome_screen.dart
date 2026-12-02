@@ -1,9 +1,9 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -22,15 +22,15 @@ class WelcomeScreen extends StatelessWidget {
     final benefitsTop = heroTop + 56 + AppSpacing.element + 27 + 44;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: const SystemUiOverlayStyle(
-        statusBarColor: AppColors.background,
+      value: SystemUiOverlayStyle(
+        statusBarColor: context.colors.background,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: AppColors.background,
+        systemNavigationBarColor: context.colors.background,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         body: LayoutBuilder(
           builder: (context, constraints) {
             final ctaBottom = math.max(34.0, safeInsets.bottom);
@@ -46,7 +46,7 @@ class WelcomeScreen extends StatelessWidget {
                       Text(
                         'Crave',
                         style: AppTypography.wordmark.copyWith(
-                          color: AppColors.primary,
+                          color: context.colors.primary,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.element),
@@ -54,7 +54,7 @@ class WelcomeScreen extends StatelessWidget {
                         'Every recipe has a place.',
                         textAlign: TextAlign.center,
                         style: AppTypography.italicTagline.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                         ),
                       ),
                     ],
@@ -94,7 +94,7 @@ class WelcomeScreen extends StatelessWidget {
                     'Your recipes and saved links stay on this device.',
                     textAlign: TextAlign.center,
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ),
@@ -107,7 +107,7 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: AppRadius.buttonShape,
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.25),
+                          color: context.colors.primary.withValues(alpha: 0.25),
                           offset: const Offset(0, 6),
                           blurRadius: 16,
                         ),

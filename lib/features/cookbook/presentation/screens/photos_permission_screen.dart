@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -11,7 +11,7 @@ class PhotosPermissionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     body: SafeArea(
       child: Column(
         children: [
@@ -21,7 +21,7 @@ class PhotosPermissionScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: WizardBackButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
             ),
           ),
@@ -35,12 +35,12 @@ class PhotosPermissionScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircleAvatar(
+                    CircleAvatar(
                       radius: 48,
-                      backgroundColor: AppColors.peach,
+                      backgroundColor: context.colors.peach,
                       child: Icon(
                         Icons.photo_library_outlined,
-                        color: AppColors.primary,
+                        color: context.colors.primary,
                         size: 32,
                       ),
                     ),
@@ -49,7 +49,7 @@ class PhotosPermissionScreen extends StatelessWidget {
                       'Pick a recipe screenshot',
                       textAlign: TextAlign.center,
                       style: AppTypography.headlineLarge.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.compact),
@@ -57,7 +57,7 @@ class PhotosPermissionScreen extends StatelessWidget {
                       'Crave only sees the photos you choose. Nothing is uploaded.',
                       textAlign: TextAlign.center,
                       style: AppTypography.body.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     ),
                   ],

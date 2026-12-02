@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../cookbook/presentation/widgets/empty_state.dart';
 
 class ShoppingScreen extends StatelessWidget {
@@ -8,8 +8,8 @@ class ShoppingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: AppColors.background,
+    return Scaffold(
+      backgroundColor: context.colors.background,
       body: SafeArea(
         child: EmptyState(
           title: 'Shopping',

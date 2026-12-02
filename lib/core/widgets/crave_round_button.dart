@@ -1,3 +1,4 @@
+import '../theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -20,11 +21,11 @@ class CraveRoundButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: AppColors.elevatedSurface.withValues(alpha: 0.78),
+      color: context.colors.elevatedSurface.withValues(alpha: 0.78),
       shape: BoxShape.circle,
       boxShadow: [
         BoxShadow(
-          color: AppColors.textPrimary.withValues(alpha: 0.16),
+          color: context.colors.textPrimary.withValues(alpha: 0.16),
           offset: const Offset(0, 2),
           blurRadius: 8,
         ),
@@ -44,7 +45,7 @@ class CraveRoundButton extends StatelessWidget {
         icon: Icon(
           icon,
           size: AppDimensions.icon,
-          color: AppColors.textPrimary,
+          color: context.colors.textPrimary,
         ),
       ),
     ),

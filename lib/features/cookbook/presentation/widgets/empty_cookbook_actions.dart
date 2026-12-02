@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -26,7 +26,7 @@ class EmptyCookbookActions extends StatelessWidget {
             borderRadius: AppRadius.buttonShape,
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.25),
+                color: context.colors.primary.withValues(alpha: 0.25),
                 offset: const Offset(0, 6),
                 blurRadius: 16,
               ),
@@ -49,8 +49,8 @@ class EmptyCookbookActions extends StatelessWidget {
           child: FilledButton(
             onPressed: onAddAnotherWay,
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.divider,
-              foregroundColor: AppColors.textPrimary,
+              backgroundColor: context.colors.divider,
+              foregroundColor: context.colors.textPrimary,
               elevation: 0,
               shape: const RoundedRectangleBorder(
                 borderRadius: AppRadius.buttonShape,

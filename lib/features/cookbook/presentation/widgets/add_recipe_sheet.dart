@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -35,7 +35,7 @@ class AddRecipeSheet extends StatelessWidget {
           Center(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: AppColors.divider,
+                color: context.colors.divider,
                 borderRadius: const BorderRadius.all(Radius.circular(3)),
               ),
               child: const SizedBox(
@@ -48,7 +48,7 @@ class AddRecipeSheet extends StatelessWidget {
           Text(
             'Add a recipe',
             style: AppTypography.headlineLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           const SizedBox(height: AppSpacing.xSmall),

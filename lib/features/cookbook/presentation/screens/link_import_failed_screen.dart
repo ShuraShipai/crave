@@ -1,9 +1,8 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -46,7 +45,7 @@ class _LinkImportFailedScreenState
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       leadingWidth: ScreenBackLeading.width,
       leading: const ScreenBackLeading(),
@@ -59,13 +58,13 @@ class _LinkImportFailedScreenState
         child: Column(
           children: [
             const Spacer(),
-            const Icon(Icons.link_off, size: 48, color: AppColors.primary),
+            Icon(Icons.link_off, size: 48, color: context.colors.primary),
             const SizedBox(height: AppSpacing.section),
             Text(
               "Couldn't read this link",
               textAlign: TextAlign.center,
               style: AppTypography.headlineLarge.copyWith(
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
             ),
             const SizedBox(height: AppSpacing.compact),
@@ -73,7 +72,7 @@ class _LinkImportFailedScreenState
               'The page didn’t load or has no recipe. Check your connection and try again.',
               textAlign: TextAlign.center,
               style: AppTypography.body.copyWith(
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
             const Spacer(),
@@ -83,9 +82,9 @@ class _LinkImportFailedScreenState
               child: FilledButton(
                 onPressed: _saving
                     ? null
-                    : () =>
-                          Navigator.of(context)
-                              .pop(LinkImportFailedAction.retry),
+                    : () => Navigator.of(
+                        context,
+                      ).pop(LinkImportFailedAction.retry),
                 child: const Text('Try again'),
               ),
             ),

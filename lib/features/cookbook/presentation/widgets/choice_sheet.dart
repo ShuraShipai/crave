@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/sheet_title_row.dart';
 import 'pill_button.dart';
@@ -38,7 +38,9 @@ class ChoiceSheet<T> extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           message!,
-          style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+          style: AppTypography.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
       ],
       const SizedBox(height: 20),

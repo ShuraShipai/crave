@@ -1,6 +1,6 @@
+import '../theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 
 /// The cream floating card every bottom sheet sits in (designs 43, 48):
@@ -15,7 +15,7 @@ class CraveSheetFrame extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: context.colors.background,
         borderRadius: BorderRadius.circular(AppRadius.sheet),
       ),
       child: SafeArea(
@@ -31,7 +31,7 @@ class CraveSheetFrame extends StatelessWidget {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.border,
+                    color: context.colors.border,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),

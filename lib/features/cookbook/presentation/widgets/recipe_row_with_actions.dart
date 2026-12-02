@@ -1,8 +1,8 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -27,8 +27,8 @@ class RecipeRowWithActions extends StatelessWidget {
     child: Container(
       constraints: const BoxConstraints(minHeight: 84),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.element),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.divider)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.colors.divider)),
       ),
       child: Row(
         children: [
@@ -37,7 +37,7 @@ class RecipeRowWithActions extends StatelessWidget {
             height: 64,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: AppColors.peach,
+              color: context.colors.peach,
               borderRadius: AppRadius.mediumShape,
             ),
             child: recipe.imagePath != null
@@ -47,9 +47,9 @@ class RecipeRowWithActions extends StatelessWidget {
                     width: 64,
                     height: 64,
                     errorBuilder: (_, _, _) =>
-                        const Icon(Icons.restaurant, color: AppColors.primary),
+                        Icon(Icons.restaurant, color: context.colors.primary),
                   )
-                : const Icon(Icons.restaurant, color: AppColors.primary),
+                : Icon(Icons.restaurant, color: context.colors.primary),
           ),
           const SizedBox(width: AppSpacing.row),
           Expanded(
@@ -61,7 +61,7 @@ class RecipeRowWithActions extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.headlineSmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xSmall),
@@ -73,16 +73,20 @@ class RecipeRowWithActions extends StatelessWidget {
                         '${recipe.durationMinutes} min',
                     ].join(' · '),
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
               ],
             ),
           ),
           if (recipe.isFavourite)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(left: AppSpacing.element),
-              child: Icon(Icons.favorite, size: 18, color: AppColors.primary),
+              child: Icon(
+                Icons.favorite,
+                size: 18,
+                color: context.colors.primary,
+              ),
             ),
         ],
       ),

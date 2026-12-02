@@ -1,3 +1,4 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,6 @@ import 'package:flutter/services.dart';
 
 import '../../../../app/onboarding_complete_provider.dart';
 import '../../../../app/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../widgets/crave_logo_mark.dart';
 
 /// Branded, content-free opening screen shown by the current root route.
@@ -46,15 +46,15 @@ class _LaunchScreenState extends ConsumerState<LaunchScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: const SystemUiOverlayStyle(
-        statusBarColor: AppColors.background,
+      value: SystemUiOverlayStyle(
+        statusBarColor: context.colors.background,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: AppColors.background,
+        systemNavigationBarColor: context.colors.background,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         body: const Center(child: CraveLogoMark()),
       ),
     );

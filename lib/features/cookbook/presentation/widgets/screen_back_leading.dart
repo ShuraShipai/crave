@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import 'wizard_back_button.dart';
 
 /// The one back control for every screen's top bar: the round arrow from the
@@ -21,7 +21,7 @@ class ScreenBackLeading extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: WizardBackButton(
         onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
-        color: AppColors.textPrimary,
+        color: context.colors.textPrimary,
       ),
     ),
   );

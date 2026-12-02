@@ -19,6 +19,7 @@ abstract final class AppRouteNames {
   static const String importProgress = '/cookbook/import/progress';
   static const String importNotFound = '/cookbook/import/not-found';
   static const String importFailed = '/cookbook/import/failed';
+  static const String preferences = '/profile/preferences';
   static const String savedLinks = '/cookbook/saved-links';
   static const String search = '/search';
   static const String collection = '/collection';

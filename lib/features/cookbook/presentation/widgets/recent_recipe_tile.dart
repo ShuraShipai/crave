@@ -1,8 +1,7 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/recipe.dart';
 
@@ -30,12 +29,12 @@ class RecentRecipeTile extends StatelessWidget {
             child: Container(
               height: 110,
               width: double.infinity,
-              color: AppColors.peach,
+              color: context.colors.peach,
               child: recipe.imagePath == null
-                  ? const Center(
+                  ? Center(
                       child: Icon(
                         Icons.restaurant,
-                        color: AppColors.primary,
+                        color: context.colors.primary,
                         size: 34,
                       ),
                     )
@@ -44,10 +43,10 @@ class RecentRecipeTile extends StatelessWidget {
                       fit: BoxFit.cover,
                       width: double.infinity,
                       height: double.infinity,
-                      errorBuilder: (_, _, _) => const Center(
+                      errorBuilder: (_, _, _) => Center(
                         child: Icon(
                           Icons.restaurant,
-                          color: AppColors.primary,
+                          color: context.colors.primary,
                           size: 34,
                         ),
                       ),
@@ -60,14 +59,14 @@ class RecentRecipeTile extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.headlineSmall.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           if (recipe.durationMinutes != null)
             Text(
               '${recipe.durationMinutes} min',
               style: AppTypography.label.copyWith(
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
         ],

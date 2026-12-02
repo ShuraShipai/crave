@@ -1,3 +1,4 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -30,7 +31,7 @@ class RecipeSwipeRow extends StatelessWidget {
         padding: const EdgeInsets.only(left: 8),
         child: SwipeActionCircle(
           icon: recipe.isFavourite ? Icons.favorite : Icons.favorite_border,
-          color: AppColors.success,
+          color: context.colors.success,
         ),
       ),
     ),

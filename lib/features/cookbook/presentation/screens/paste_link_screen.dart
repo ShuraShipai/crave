@@ -1,12 +1,11 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -87,8 +86,9 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
         );
         return;
       }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(craveSnackBar(content: Text('Saved on this device.')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(craveSnackBar(content: Text('Saved on this device.')));
       Navigator.of(context).pop(true);
     } catch (_) {
       if (!mounted) return;
@@ -182,22 +182,22 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: const SystemUiOverlayStyle(
-        statusBarColor: AppColors.background,
+      value: SystemUiOverlayStyle(
+        statusBarColor: context.colors.background,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: AppColors.background,
+        systemNavigationBarColor: context.colors.background,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         appBar: AppBar(
           leadingWidth: ScreenBackLeading.width,
           leading: const ScreenBackLeading(),
           title: Text(
             'Paste a link',
             style: AppTypography.bodyEmphasized.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
         ),
@@ -224,14 +224,14 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                   autocorrect: false,
                   enableSuggestions: false,
                   style: AppTypography.body.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                   onFieldSubmitted: (_) => _convertToRecipe(),
                   decoration: InputDecoration(
                     hintText: 'Paste a recipe link',
                     prefixIcon: const Icon(Icons.link),
                     filled: true,
-                    fillColor: AppColors.divider,
+                    fillColor: context.colors.divider,
                     border: OutlineInputBorder(
                       borderRadius: AppRadius.mediumShape,
                       borderSide: BorderSide.none,
@@ -242,7 +242,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: AppRadius.mediumShape,
-                      borderSide: const BorderSide(color: AppColors.primary),
+                      borderSide: BorderSide(color: context.colors.primary),
                     ),
                   ),
                 ),
@@ -250,14 +250,14 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                 Text(
                   'Crave fetches the page text online, then saves the recipe on your device.',
                   style: AppTypography.body.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
                 if (_previewRecipe != null) ...[
                   const SizedBox(height: AppSpacing.section),
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: AppColors.divider,
+                      color: context.colors.divider,
                       borderRadius: AppRadius.mediumShape,
                     ),
                     child: Padding(
@@ -287,7 +287,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                                 Text(
                                   _previewRecipe!.title,
                                   style: AppTypography.headlineSmall.copyWith(
-                                    color: AppColors.textPrimary,
+                                    color: context.colors.textPrimary,
                                   ),
                                 ),
                                 if (_previewRecipe!.sourcePublisher != null ||
@@ -304,7 +304,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                                         '${_previewRecipe!.durationMinutes!} min',
                                     ].join(' · '),
                                     style: AppTypography.label.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: context.colors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -313,7 +313,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                                   Text(
                                     '${_previewRecipe!.ingredients.length} ingredients found',
                                     style: AppTypography.label.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: context.colors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -322,7 +322,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                                   Text(
                                     '${_previewRecipe!.method.length} steps found',
                                     style: AppTypography.label.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: context.colors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -341,7 +341,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                   Text(
                     'Finding the recipe…',
                     style: AppTypography.label.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],
@@ -375,10 +375,10 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                   child: FilledButton(
                     onPressed: _isWorking ? null : _saveLink,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.divider,
-                      foregroundColor: AppColors.textPrimary,
-                      disabledBackgroundColor: AppColors.divider,
-                      disabledForegroundColor: AppColors.textSecondary,
+                      backgroundColor: context.colors.divider,
+                      foregroundColor: context.colors.textPrimary,
+                      disabledBackgroundColor: context.colors.divider,
+                      disabledForegroundColor: context.colors.textSecondary,
                       elevation: 0,
                       shape: const RoundedRectangleBorder(
                         borderRadius: AppRadius.buttonShape,

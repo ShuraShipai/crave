@@ -1,6 +1,6 @@
+import '../theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import 'crave_close_button.dart';
 
@@ -22,7 +22,7 @@ class SheetTitleRow extends StatelessWidget {
           child: Text(
             title,
             style: AppTypography.headlineLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
         ),

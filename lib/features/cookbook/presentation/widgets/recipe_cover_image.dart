@@ -1,8 +1,7 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/app_colors.dart';
 
 /// A recipe's cover photo filling its box, or the plate icon when the recipe
 /// has no photo or the file cannot be read.
@@ -21,7 +20,11 @@ class RecipeCoverImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final placeholder = Center(
-      child: Icon(Icons.restaurant, size: iconSize, color: AppColors.primary),
+      child: Icon(
+        Icons.restaurant,
+        size: iconSize,
+        color: context.colors.primary,
+      ),
     );
     final path = imagePath;
     if (path == null) return placeholder;

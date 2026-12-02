@@ -1,3 +1,4 @@
+import '../../core/theme/crave_colors.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -65,7 +66,7 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
     final colorScheme = theme.colorScheme;
     final backgroundColor = theme.brightness == Brightness.dark
         ? AppColors.backgroundDark
-        : AppColors.background;
+        : context.colors.background;
     // Design 32: the pill floats 24 px above the bottom edge of the phone.
     const barBottom = 24.0;
     final contentBottomPadding =
@@ -117,7 +118,7 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final tabSurface = isDark
         ? AppColors.elevatedSurfaceDark
-        : AppColors.elevatedSurface;
+        : context.colors.elevatedSurface;
     const icons = [
       (Icons.menu_book_outlined, Icons.menu_book),
       (Icons.grid_view_outlined, Icons.grid_view),
@@ -195,7 +196,7 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: selected
-                  ? (isDark ? AppColors.dividerDark : AppColors.divider)
+                  ? (isDark ? AppColors.dividerDark : context.colors.divider)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(28),
             ),

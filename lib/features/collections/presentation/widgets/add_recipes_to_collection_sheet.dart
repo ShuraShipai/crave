@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../cookbook/domain/recipe.dart';
 
@@ -33,7 +33,7 @@ class _AddRecipesToCollectionSheetState
           Text(
             'Add recipes',
             style: AppTypography.headlineLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           const SizedBox(height: 12),

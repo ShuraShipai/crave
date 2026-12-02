@@ -1,7 +1,7 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -95,7 +95,7 @@ class _RecipeImportProgressScreenState
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       automaticallyImplyLeading: false,
       leadingWidth: ScreenBackLeading.width,
@@ -106,18 +106,20 @@ class _RecipeImportProgressScreenState
       child: Column(
         children: [
           const Spacer(),
-          const Icon(Icons.auto_awesome, size: 42, color: AppColors.primary),
+          Icon(Icons.auto_awesome, size: 42, color: context.colors.primary),
           const SizedBox(height: AppSpacing.element),
           Text(
             'Finding the recipe',
             style: AppTypography.headlineLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           const SizedBox(height: AppSpacing.xSmall),
           Text(
             'You can close this. We’ll keep going.',
-            style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+            style: AppTypography.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppSpacing.section),
           ValueListenableBuilder<RecipeImportStage>(
@@ -142,15 +144,15 @@ class _RecipeImportProgressScreenState
                             ? Icons.auto_awesome_outlined
                             : Icons.remove,
                         color: complete || active
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
+                            ? context.colors.primary
+                            : context.colors.textSecondary,
                       ),
                       title: Text(
                         _labels[index],
                         style: AppTypography.body.copyWith(
                           color: active || complete
-                              ? AppColors.textPrimary
-                              : AppColors.textSecondary,
+                              ? context.colors.textPrimary
+                              : context.colors.textSecondary,
                         ),
                       ),
                     );

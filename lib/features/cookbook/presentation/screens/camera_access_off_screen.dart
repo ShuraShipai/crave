@@ -1,9 +1,8 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -64,7 +63,7 @@ class _CameraAccessOffScreenState extends ConsumerState<CameraAccessOffScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       leadingWidth: ScreenBackLeading.width,
       leading: const ScreenBackLeading(),
@@ -78,12 +77,12 @@ class _CameraAccessOffScreenState extends ConsumerState<CameraAccessOffScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 48,
-                    backgroundColor: AppColors.peach,
+                    backgroundColor: context.colors.peach,
                     child: Icon(
                       Icons.camera_alt_outlined,
-                      color: AppColors.primary,
+                      color: context.colors.primary,
                       size: 32,
                     ),
                   ),
@@ -91,14 +90,14 @@ class _CameraAccessOffScreenState extends ConsumerState<CameraAccessOffScreen>
                   Text(
                     'Camera access is off',
                     style: AppTypography.headlineLarge.copyWith(
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.compact),
                   Text(
                     'Turn it on in Settings to scan pages, or write the recipe yourself.',
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],

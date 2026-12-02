@@ -1,3 +1,4 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -85,7 +86,7 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
         ? null
         : parseRecipeText(_recognizedText!);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       appBar: AppBar(
         leadingWidth: ScreenBackLeading.width,
         leading: const ScreenBackLeading(),
@@ -148,7 +149,7 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.headlineSmall.copyWith(
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                             const SizedBox(height: AppSpacing.compact),
@@ -157,7 +158,7 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
                               maxLines: 8,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.body.copyWith(
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -169,7 +170,7 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
                     _reading ? 'Reading your recipe' : 'Reading your recipe',
                     textAlign: TextAlign.center,
                     style: AppTypography.headlineLarge.copyWith(
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xSmall),
@@ -177,7 +178,7 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
                     'Happens on this phone. No internet needed.',
                     textAlign: TextAlign.center,
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                   if (_reading) ...[

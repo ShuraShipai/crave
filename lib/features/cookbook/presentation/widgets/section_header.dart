@@ -1,6 +1,5 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 
 class SectionHeader extends StatelessWidget {
@@ -22,7 +21,7 @@ class SectionHeader extends StatelessWidget {
           title,
           style: AppTypography.headlineMedium.copyWith(
             fontSize: 22,
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
       ),
@@ -32,7 +31,7 @@ class SectionHeader extends StatelessWidget {
           child: Text(
             actionLabel!,
             style: AppTypography.bodyEmphasized.copyWith(
-              color: AppColors.primary,
+              color: context.colors.primary,
             ),
           ),
         ),

@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 
 class EmptyState extends StatelessWidget {
@@ -19,14 +19,14 @@ class EmptyState extends StatelessWidget {
           Container(
             width: 96,
             height: 96,
-            decoration: const BoxDecoration(
-              color: AppColors.peach,
+            decoration: BoxDecoration(
+              color: context.colors.peach,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.grid_view_rounded,
               size: 42,
-              color: AppColors.primary,
+              color: context.colors.primary,
             ),
           ),
           const SizedBox(height: 24),
@@ -34,14 +34,16 @@ class EmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: AppTypography.headlineLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+            style: AppTypography.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),

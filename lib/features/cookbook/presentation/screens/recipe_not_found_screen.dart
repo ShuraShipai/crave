@@ -1,9 +1,8 @@
 import '../../../../core/widgets/crave_snack_bar.dart';
-
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -63,7 +62,7 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     appBar: AppBar(
       leadingWidth: ScreenBackLeading.width,
       leading: const ScreenBackLeading(),
@@ -76,12 +75,12 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
         child: Column(
           children: [
             const Spacer(),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 40,
-              backgroundColor: AppColors.peach,
+              backgroundColor: context.colors.peach,
               child: Icon(
                 Icons.restaurant_menu_outlined,
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
                 size: 32,
               ),
             ),
@@ -93,15 +92,16 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
                   : 'No recipe found on this page',
               textAlign: TextAlign.center,
               style: AppTypography.headlineLarge.copyWith(
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
             ),
             const SizedBox(height: AppSpacing.compact),
             Text(
-              widget.message ?? 'The page does not include recipe ingredients and steps. You can still keep the link.',
+              widget.message ??
+                  'The page does not include recipe ingredients and steps. You can still keep the link.',
               textAlign: TextAlign.center,
               style: AppTypography.body.copyWith(
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
             const Spacer(),

@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../cookbook/presentation/widgets/recipe_cover_image.dart';
 
@@ -31,7 +31,7 @@ class CollectionCard extends StatelessWidget {
           child: Container(
             width: double.infinity,
             height: 150,
-            color: AppColors.peach,
+            color: context.colors.peach,
             child: RecipeCoverImage(imagePath: coverImagePath, iconSize: 38),
           ),
         ),
@@ -41,12 +41,14 @@ class CollectionCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.headlineSmall.copyWith(
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
         Text(
           '$count ${count == 1 ? 'recipe' : 'recipes'}',
-          style: AppTypography.body.copyWith(color: AppColors.textSecondary),
+          style: AppTypography.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
       ],
     ),

@@ -1,6 +1,6 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 
 class WelcomeBenefitRow extends StatelessWidget {
@@ -24,15 +24,15 @@ class WelcomeBenefitRow extends StatelessWidget {
         child: Row(
           children: [
             DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.peach,
+              decoration: BoxDecoration(
+                color: context.colors.peach,
                 shape: BoxShape.circle,
               ),
               child: SizedBox.square(
                 dimension: 52,
                 child: Icon(
                   icon,
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                   size: 24,
                   semanticLabel: null,
                 ),
@@ -47,14 +47,14 @@ class WelcomeBenefitRow extends StatelessWidget {
                   Text(
                     title,
                     style: AppTypography.bodyLarge.copyWith(
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                       fontWeight: AppTypography.semibold,
                     ),
                   ),
                   Text(
                     description,
                     style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],

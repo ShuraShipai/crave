@@ -1,6 +1,5 @@
+import '../../../../core/theme/crave_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/recipe.dart';
 import 'recipe_cover_image.dart';
@@ -29,7 +28,7 @@ class TodaysPickCard extends StatelessWidget {
               child: Container(
                 height: 180,
                 width: double.infinity,
-                color: AppColors.peach,
+                color: context.colors.peach,
                 child: RecipeCoverImage(imagePath: recipe.imagePath),
               ),
             ),
@@ -42,13 +41,13 @@ class TodaysPickCard extends StatelessWidget {
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.peach,
+                  color: context.colors.peach,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
                   'Today’s pick',
                   style: AppTypography.label.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                   ),
                 ),
               ),
@@ -57,12 +56,12 @@ class TodaysPickCard extends StatelessWidget {
               right: 12,
               top: 12,
               child: Material(
-                color: AppColors.elevatedSurface,
+                color: context.colors.elevatedSurface,
                 shape: const CircleBorder(),
                 child: IconButton(
                   tooltip: 'Show another pick',
                   onPressed: onShuffle,
-                  icon: const Icon(Icons.shuffle, color: AppColors.textPrimary),
+                  icon: Icon(Icons.shuffle, color: context.colors.textPrimary),
                 ),
               ),
             ),
@@ -74,7 +73,7 @@ class TodaysPickCard extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.headlineMedium.copyWith(
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
         if (recipe.durationMinutes != null || recipe.portions != null)
@@ -85,7 +84,9 @@ class TodaysPickCard extends StatelessWidget {
               if (recipe.portions != null)
                 '${recipe.portions} ${_unit(recipe)}',
             ].join(' · '),
-            style: AppTypography.label.copyWith(color: AppColors.textSecondary),
+            style: AppTypography.label.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
       ],
     ),
