@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/pill_button.dart';
 
 class RecipeNotFoundArgs {
   const RecipeNotFoundArgs({required this.uri, this.message});
@@ -53,9 +54,7 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
   }
 
   void _pasteDescription() {
-    ref
-        .read(recipeDraftProvider.notifier)
-        .startFromUrl(widget.uri.toString());
+    ref.read(recipeDraftProvider.notifier).startFromUrl(widget.uri.toString());
     Navigator.of(context).pushNamed('/cookbook/paste-text');
   }
 
@@ -112,9 +111,10 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
             SizedBox(
               width: double.infinity,
               height: AppDimensions.buttonHeight,
-              child: FilledButton.tonal(
+              child: PillButton(
+                label: 'Paste the description instead',
+                secondary: true,
                 onPressed: _saving ? null : _pasteDescription,
-                child: const Text('Paste the description instead'),
               ),
             ),
           ],
