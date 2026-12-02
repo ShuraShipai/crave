@@ -3,7 +3,11 @@ import 'package:crave/features/cookbook/application/recipe_text_parser.dart';
 import 'package:crave/features/cookbook/presentation/screens/paste_text_screen.dart';
 import 'package:crave/features/cookbook/presentation/screens/recipe_manual_wizard_screen.dart';
 import 'package:crave/features/cookbook/presentation/screens/camera_permission_screen.dart';
-import 'package:crave/features/cookbook/presentation/widgets/recipe_data.dart';
+import 'package:crave/features/cookbook/application/recipes_provider.dart';
+import 'package:crave/features/cookbook/data/recipe_store.dart';
+import 'package:crave/features/cookbook/domain/recipe.dart';
+import 'package:crave/features/cookbook/domain/recipe_draft.dart';
+import 'package:crave/features/cookbook/domain/recipe_ingredient_draft.dart';
 import 'package:crave/features/collections/presentation/screens/collections_screen.dart'
     show CollectionRecord, CollectionStore, collectionStoreProvider;
 import 'package:flutter/material.dart';

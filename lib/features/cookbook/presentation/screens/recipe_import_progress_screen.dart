@@ -6,7 +6,7 @@ import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipe_page_importer.dart';
-import '../widgets/recipe_data.dart';
+import '../../domain/recipe.dart';
 
 class RecipeImportProgressResult {
   const RecipeImportProgressResult({this.recipe, this.failure});

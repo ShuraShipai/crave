@@ -5,7 +5,7 @@ import 'package:crave/features/cookbook/application/saved_links_controller.dart'
 import 'package:crave/features/cookbook/data/local_saved_link_store.dart';
 import 'package:crave/features/cookbook/presentation/screens/cookbook_home_screen.dart';
 import 'package:crave/features/cookbook/presentation/screens/paste_link_screen.dart';
-import 'package:crave/features/cookbook/presentation/widgets/recipe_data.dart';
+import 'package:crave/features/cookbook/application/recipes_provider.dart';
 import 'package:crave/features/cookbook/presentation/widgets/add_recipe_sheet.dart';
 import 'package:crave/features/cookbook/presentation/widgets/empty_cookbook_illustration.dart';
 import 'package:crave/features/collections/presentation/screens/collections_screen.dart';

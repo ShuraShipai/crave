@@ -6,7 +6,7 @@ import 'package:html/parser.dart' as html_parser;
 import 'package:http/http.dart' as http;
 
 import 'recipe_text_parser.dart';
-import '../presentation/widgets/recipe_data.dart';
+import '../domain/recipe.dart';
 
 final recipePageImporterProvider = Provider<RecipePageImporter>((ref) {
   final importer = RecipePageImporter(http.Client());

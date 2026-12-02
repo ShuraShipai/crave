@@ -13,7 +13,7 @@ import '../../application/recipe_page_importer.dart';
 import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
 import '../../application/saved_links_controller.dart';
-import '../widgets/recipe_data.dart';
+import '../../domain/recipe.dart';
 import 'recipe_import_progress_screen.dart';
 import 'recipe_not_found_screen.dart';
 import 'link_import_failed_screen.dart';

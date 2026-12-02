@@ -1,7 +1,8 @@
 import 'package:crave/features/collections/presentation/screens/collection_detail_screen.dart';
 import 'package:crave/features/collections/presentation/screens/collections_screen.dart';
-import 'package:crave/features/cookbook/presentation/widgets/recipe_data.dart'
-    as cookbook;
+import 'package:crave/features/cookbook/application/recipes_provider.dart' as cookbook;
+import 'package:crave/features/cookbook/data/recipe_store.dart' as cookbook;
+import 'package:crave/features/cookbook/domain/recipe.dart' as cookbook;
 import 'package:crave/features/collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
 import 'package:crave/features/collections/presentation/widgets/collection_card.dart';
 import 'package:crave/features/collections/presentation/widgets/new_collection_sheet.dart';

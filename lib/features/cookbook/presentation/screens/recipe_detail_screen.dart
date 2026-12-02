@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../widgets/recipe_data.dart';
+import '../../application/recipes_provider.dart';
+import '../../domain/recipe.dart';
 import '../../../collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {

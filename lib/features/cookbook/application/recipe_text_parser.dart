@@ -1,4 +1,6 @@
-import '../presentation/widgets/recipe_data.dart';
+import '../domain/recipe_draft.dart';
+import '../domain/recipe_ingredient_draft.dart';
+import '../domain/recipe_method_draft.dart';
 
 class RecipeTextDraft {
   const RecipeTextDraft({

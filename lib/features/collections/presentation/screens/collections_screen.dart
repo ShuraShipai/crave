@@ -8,7 +8,8 @@ import '../widgets/collection_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/new_collection_sheet.dart';
 import '../widgets/section_header.dart';
-import '../../../cookbook/presentation/widgets/recipe_data.dart' as cookbook;
+import '../../../cookbook/application/recipes_provider.dart' as cookbook;
+import '../../../cookbook/domain/recipe.dart' as cookbook;
 
 class CollectionRecord {
   const CollectionRecord({

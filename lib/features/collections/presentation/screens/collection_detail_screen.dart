@@ -9,7 +9,8 @@ import '../widgets/recipe_row_with_actions.dart';
 import '../widgets/rename_collection_dialog.dart';
 import '../widgets/add_recipes_to_collection_sheet.dart';
 import 'collections_screen.dart';
-import '../../../cookbook/presentation/widgets/recipe_data.dart' as cookbook;
+import '../../../cookbook/application/recipes_provider.dart' as cookbook;
+import '../../../cookbook/domain/recipe.dart' as cookbook;
 
 class CollectionDetailScreen extends ConsumerWidget {
   const CollectionDetailScreen({required this.collectionId, super.key});

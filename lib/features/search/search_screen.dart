@@ -8,7 +8,9 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../cookbook/presentation/widgets/empty_state.dart';
-import '../cookbook/presentation/widgets/recipe_data.dart';
+import '../cookbook/application/recipes_provider.dart';
+import '../cookbook/domain/recipe.dart';
+import '../cookbook/domain/recipe_list_rules.dart';
 import '../cookbook/presentation/widgets/recipe_row_with_actions.dart';
 
 const recentSearchesKey = 'crave.recent_searches';

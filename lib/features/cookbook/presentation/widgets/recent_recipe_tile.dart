@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import 'recipe_data.dart';
+import '../../domain/recipe.dart';
 
 class RecentRecipeTile extends StatelessWidget {
   const RecentRecipeTile({

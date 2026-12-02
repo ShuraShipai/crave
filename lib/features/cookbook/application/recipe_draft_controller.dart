@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../presentation/widgets/recipe_data.dart';
+import '../domain/recipe.dart';
+import '../domain/recipe_draft.dart';
 import 'recipe_text_parser.dart';
 
 final recipeDraftProvider =

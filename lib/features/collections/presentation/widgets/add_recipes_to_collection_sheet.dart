@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../cookbook/presentation/widgets/recipe_data.dart';
+import '../../../cookbook/domain/recipe.dart';
 
 class AddRecipesToCollectionSheet extends StatefulWidget {
   const AddRecipesToCollectionSheet({
