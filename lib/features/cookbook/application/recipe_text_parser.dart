@@ -50,6 +50,7 @@ RecipeTextDraft parseRecipeText(String source) {
   if (titleHeading.hasMatch(title)) {
     title = title.replaceFirst(titleHeading, '').trim();
   }
+  if (!_looksLikeTitle(title)) title = '';
   final content = firstLineIsSection ? lines : lines.skip(1).toList();
   final ingredientIndex = content.indexWhere(_isIngredientHeading);
   final methodIndex = content.indexWhere(_isMethodHeading);
@@ -214,3 +215,17 @@ bool _isRecipeMetadataLine(String line) => RegExp(
   r'^\s*(?:serves?|servings?|makes?|yield|prep(?:aration)?\s*time|cook(?:ing)?\s*time|total\s*time)\b',
   caseSensitive: false,
 ).hasMatch(line);
+
+/// A first line is only a recipe name if it reads like one. Greetings
+/// ("Hey guys...") and whole sentences from video descriptions are not.
+bool _looksLikeTitle(String line) {
+  if (line.isEmpty) return true;
+  if (RegExp(
+    r'^(hey|hi|hello|welcome|good (morning|evening))\b',
+    caseSensitive: false,
+  ).hasMatch(line)) {
+    return false;
+  }
+  final words = line.split(RegExp(r'\s+')).length;
+  return words <= 12 && !RegExp(r'[.!?]$').hasMatch(line);
+}
