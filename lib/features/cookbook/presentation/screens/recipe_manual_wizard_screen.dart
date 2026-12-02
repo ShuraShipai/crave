@@ -21,7 +21,6 @@ import '../widgets/method_step_controllers.dart';
 import '../widgets/recipe_amount_dialog.dart';
 import '../widgets/recipe_timer_dialog.dart';
 import '../widgets/recipe_timer_dialog_result.dart';
-import '../../../collections/presentation/screens/collections_screen.dart';
 import '../widgets/circle_icon_button.dart';
 import '../widgets/info_note.dart';
 import '../widgets/pill_button.dart';
@@ -372,21 +371,6 @@ class _RecipeManualWizardScreenState
       final recipe = _draft.toRecipe(imagePath: await _savePhoto());
       await saveRecipe(recipe, store: ref.read(recipeStoreProvider));
       ref.invalidate(recipesProvider);
-      try {
-        await ref
-            .read(collectionsProvider.notifier)
-            .addRecipeToMatchingCollection(recipe.category, recipe.id);
-      } catch (_) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Recipe saved, but its collection could not be updated.',
-              ),
-            ),
-          );
-        }
-      }
       if (mounted) {
         ref.read(recipeDraftProvider.notifier).startBlank();
         Navigator.of(context).pushNamedAndRemoveUntil(
@@ -441,6 +425,12 @@ class _RecipeManualWizardScreenState
           controller: _title,
           textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(labelText: 'Recipe name'),
+        ),
+        const SizedBox(height: AppSpacing.element),
+        TextField(
+          controller: _category,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(labelText: 'Category (optional)'),
         ),
         const SizedBox(height: AppSpacing.element),
         TextField(
