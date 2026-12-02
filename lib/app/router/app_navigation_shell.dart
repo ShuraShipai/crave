@@ -179,31 +179,34 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
       selected: selected,
       label: tab.label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _selectTab(tab),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: selected
-                ? (isDark ? AppColors.dividerDark : AppColors.divider)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(selected ? icon.$2 : icon.$1, size: 24, color: color),
-              Text(
-                tab.label,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.fade,
-                style: AppTypography.label.copyWith(
-                  color: color,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+      child: Tooltip(
+        message: tab.label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _selectTab(tab),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: selected
+                  ? (isDark ? AppColors.dividerDark : AppColors.divider)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(selected ? icon.$2 : icon.$1, size: 24, color: color),
+                Text(
+                  tab.label,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.fade,
+                  style: AppTypography.label.copyWith(
+                    color: color,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
