@@ -70,6 +70,8 @@ class TodaysPickCard extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           recipe.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
           style: AppTypography.headlineMedium.copyWith(
             color: AppColors.textPrimary,
           ),

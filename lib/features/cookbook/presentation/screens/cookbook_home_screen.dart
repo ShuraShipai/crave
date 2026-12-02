@@ -151,15 +151,19 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
                 onAction: _showAll,
               ),
               const SizedBox(height: 8),
-              SizedBox(
-                height: 162,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: recent.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 14),
-                  itemBuilder: (context, index) => RecentRecipeTile(
-                    recipe: recent[index],
-                    onTap: () => _openRecipe(recent[index]),
+              // Two tiles fill the row exactly, like design 03.
+              LayoutBuilder(
+                builder: (context, box) => SizedBox(
+                  height: 162,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: recent.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 14),
+                    itemBuilder: (context, index) => RecentRecipeTile(
+                      recipe: recent[index],
+                      width: (box.maxWidth - 14) / 2,
+                      onTap: () => _openRecipe(recent[index]),
+                    ),
                   ),
                 ),
               ),

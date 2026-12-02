@@ -9,13 +9,15 @@ class RecentRecipeTile extends StatelessWidget {
   const RecentRecipeTile({
     required this.recipe,
     required this.onTap,
+    this.width = 160,
     super.key,
   });
   final Recipe recipe;
   final VoidCallback onTap;
+  final double width;
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 160,
+    width: width,
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(18),
@@ -38,7 +40,9 @@ class RecentRecipeTile extends StatelessWidget {
                     )
                   : Image.file(
                       File(recipe.imagePath!),
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
                       errorBuilder: (_, _, _) => const Center(
                         child: Icon(
                           Icons.restaurant,

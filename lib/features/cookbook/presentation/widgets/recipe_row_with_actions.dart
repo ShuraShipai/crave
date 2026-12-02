@@ -31,6 +31,7 @@ class RecipeRowWithActions extends StatelessWidget {
           Container(
             width: 64,
             height: 64,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: AppColors.peach,
               borderRadius: AppRadius.mediumShape,
@@ -38,7 +39,9 @@ class RecipeRowWithActions extends StatelessWidget {
             child: recipe.imagePath != null
                 ? Image.file(
                     File(recipe.imagePath!),
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
+                    width: 64,
+                    height: 64,
                     errorBuilder: (_, _, _) =>
                         const Icon(Icons.restaurant, color: AppColors.primary),
                   )
@@ -51,6 +54,8 @@ class RecipeRowWithActions extends StatelessWidget {
               children: [
                 Text(
                   recipe.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.headlineSmall.copyWith(
                     fontSize: 17,
                     color: AppColors.textPrimary,
