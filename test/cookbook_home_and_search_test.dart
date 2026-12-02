@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Good morning'), findsOneWidget);
   });
 
-  testWidgets('cookbook add button opens the add recipe sheet', (tester) async {
+  testWidgets('empty cookbook: Add another way opens the add recipe sheet', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [recipesProvider.overrideWith((ref) async => const [])],
@@ -99,7 +99,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Add recipe').first);
+    await tester.tap(find.text('Add another way'));
     await tester.pumpAndSettle();
     expect(find.byType(AddRecipeSheet), findsOneWidget);
     expect(find.text('Add a recipe'), findsOneWidget);

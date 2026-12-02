@@ -6,9 +6,7 @@ import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../widgets/empty_cookbook_illustration.dart';
-import '../widgets/empty_state.dart';
-import '../widgets/empty_cookbook_actions.dart';
+import '../widgets/empty_cookbook_view.dart';
 import '../../application/recipes_provider.dart';
 import '../../domain/cookbook_greeting.dart';
 import '../../domain/recipe.dart';
@@ -117,73 +115,12 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
 
   Widget _buildContent(List<Recipe> recipes, DateTime now) {
     if (recipes.isEmpty) {
-      return LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxHeight < 620) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimensions.screenHorizontalPadding,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _header(now),
-                  const SizedBox(height: 14),
-                  const Center(
-                    child: ClipOval(child: EmptyCookbookIllustration()),
-                  ),
-                  EmptyState(
-                    title: 'Your kitchen is waiting',
-                    message: 'Add the first recipe you grew up with.',
-                    verticalPadding: 24,
-                  ),
-                  EmptyCookbookActions(
-                    onPasteLink: () => Navigator.of(
-                      context,
-                      rootNavigator: true,
-                    ).pushNamed('/cookbook/paste-link'),
-                    onAddAnotherWay: _openAddRecipe,
-                  ),
-                ],
-              ),
-            );
-          }
-          return Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.screenHorizontalPadding,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _header(now),
-                const SizedBox(height: 14),
-                const Center(
-                  child: ClipOval(child: EmptyCookbookIllustration()),
-                ),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Expanded(
-                        child: EmptyState(
-                          title: 'Your kitchen is waiting',
-                          message: 'Add the first recipe you grew up with.',
-                          verticalPadding: 12,
-                        ),
-                      ),
-                      EmptyCookbookActions(
-                        onPasteLink: () => Navigator.of(
-                          context,
-                          rootNavigator: true,
-                        ).pushNamed('/cookbook/paste-link'),
-                        onAddAnotherWay: _openAddRecipe,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
+      return EmptyCookbookView(
+        onPasteLink: () => Navigator.of(
+          context,
+          rootNavigator: true,
+        ).pushNamed('/cookbook/paste-link'),
+        onAddAnotherWay: _openAddRecipe,
       );
     }
     _pick ??= recipes.first;

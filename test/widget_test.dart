@@ -62,12 +62,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CookbookHomeScreen), findsOneWidget);
     expect(find.byType(EmptyCookbookIllustration), findsOneWidget);
-    expect(find.textContaining('Good '), findsOneWidget);
-    expect(find.text('Cookbook'), findsNWidgets(2));
+    expect(find.textContaining('Good '), findsNothing);
+    expect(find.text('Cookbook'), findsOneWidget);
     expect(find.text('Collections'), findsOneWidget);
     expect(find.text('Shopping'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
-    expect(find.text('Search recipes or ingredients'), findsOneWidget);
+    expect(find.text('Search recipes or ingredients'), findsNothing);
     expect(find.text('Your kitchen is waiting'), findsOneWidget);
     expect(find.text('Add the first recipe you grew up with.'), findsOneWidget);
     expect(find.text('Paste a link'), findsOneWidget);
