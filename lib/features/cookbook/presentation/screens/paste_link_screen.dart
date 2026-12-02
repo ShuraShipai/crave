@@ -10,6 +10,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipe_page_importer.dart';
+import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
 import '../../application/saved_links_controller.dart';
 import '../widgets/recipe_data.dart';
@@ -103,7 +104,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
       ref
           .read(recipeDraftProvider.notifier)
           .startFromRecipe(_previewRecipe!);
-      Navigator.of(context).pushNamed('/recipe/new');
+      openRecipeEditor(context);
       return;
     }
     final link = _parseWebUrl(_urlController.text)!;
@@ -153,7 +154,7 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
       ref
           .read(recipeDraftProvider.notifier)
           .startFromRecipe(result.recipe!);
-      Navigator.of(context).pushNamed('/recipe/new');
+      openRecipeEditor(context);
       return;
     }
     if (result.failure?.retryable == true) {

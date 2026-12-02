@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
 
 class PasteTextScreen extends ConsumerStatefulWidget {
@@ -33,7 +34,7 @@ class _PasteTextScreenState extends ConsumerState<PasteTextScreen> {
     ref
         .read(recipeDraftProvider.notifier)
         .startFromText(_controller.text, sourceUrl: sourceUrl);
-    Navigator.of(context).pushNamed('/recipe/new');
+    openRecipeEditor(context);
   }
 
   @override

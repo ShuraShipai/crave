@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipe_text_parser.dart';
 import '../../application/recipe_text_recognizer.dart';
+import '../../application/open_recipe_editor.dart';
 import '../../application/recipe_draft_controller.dart';
 
 class RecipeReadingScreen extends ConsumerStatefulWidget {
@@ -67,13 +68,13 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
     if (_openingEditor || _reading) return;
     setState(() => _openingEditor = true);
     ref.read(recipeDraftProvider.notifier).startFromText(text);
-    if (mounted) Navigator.of(context).pushNamed('/recipe/new');
+    if (mounted) openRecipeEditor(context);
     if (mounted) setState(() => _openingEditor = false);
   }
 
   Future<void> _writeManually() async {
     ref.read(recipeDraftProvider.notifier).startBlank();
-    if (mounted) Navigator.of(context).pushNamed('/recipe/new');
+    if (mounted) openRecipeEditor(context);
   }
 
   @override
