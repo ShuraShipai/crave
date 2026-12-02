@@ -224,6 +224,9 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
                   textInputAction: TextInputAction.done,
                   autocorrect: false,
                   enableSuggestions: false,
+                  style: AppTypography.body.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                   onFieldSubmitted: (_) => _convertToRecipe(),
                   decoration: InputDecoration(
                     hintText: 'Paste a recipe link',
