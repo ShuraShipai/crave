@@ -56,9 +56,8 @@ class _RecipeImageImportScreenState
         return;
       }
       if (_isScan) {
-        final croppedPath = await Navigator.of(
-          context,
-        ).pushNamed<String>('/recipe/scan-crop', arguments: photo.path);
+        final croppedPath = await Navigator.of(context)
+            .pushNamed<String>('/recipe/scan-crop', arguments: photo.path);
         if (!mounted) return;
         if (croppedPath == null) {
           await _pick();
@@ -72,9 +71,8 @@ class _RecipeImageImportScreenState
       final code = error.code.toLowerCase();
       final denied = code.contains('denied') || code.contains('restricted');
       if (denied && _isScan) {
-        final action = await Navigator.of(
-          context,
-        ).pushNamed<PermissionRecoveryAction>('/recipe/camera-access-off');
+        final action = await Navigator.of(context)
+            .pushNamed<PermissionRecoveryAction>('/recipe/camera-access-off');
         if (!mounted) return;
         if (action == PermissionRecoveryAction.recipeSaved) {
           Navigator.of(context).pop(true);
@@ -84,9 +82,8 @@ class _RecipeImageImportScreenState
         return;
       }
       if (denied && !_isScan) {
-        final action = await Navigator.of(
-          context,
-        ).pushNamed<PermissionRecoveryAction>('/recipe/photos-access-off');
+        final action = await Navigator.of(context)
+            .pushNamed<PermissionRecoveryAction>('/recipe/photos-access-off');
         if (!mounted) return;
         if (action == PermissionRecoveryAction.recipeSaved) {
           Navigator.of(context).pop(true);
@@ -121,17 +118,15 @@ class _RecipeImageImportScreenState
       _error = null;
     });
     try {
-      final saved = await Navigator.of(
-        context,
-      ).pushNamed<bool>('/recipe/reading', arguments: photo.path);
+      final saved = await Navigator.of(context)
+          .pushNamed<bool>('/recipe/reading', arguments: photo.path);
       if (saved == true && mounted) Navigator.of(context).pop(true);
     } catch (error, stack) {
       debugPrint('Crave: opening the reading screen failed: $error\n$stack');
       if (mounted) {
         setState(() {
           _reading = false;
-          _error =
-              'Could not read this image. Try another photo or write it yourself.';
+          _error = 'Could not read this image. Try another photo or write it yourself.';
         });
       }
     } finally {
@@ -220,9 +215,9 @@ class _RecipeImageImportScreenState
             ),
           if (_error != null && _isScan)
             TextButton(
-              onPressed: () => Navigator.of(
-                context,
-              ).pushReplacementNamed('/recipe/screenshot'),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .pushReplacementNamed('/recipe/screenshot'),
               child: const Text('Choose a screenshot instead'),
             ),
           Padding(

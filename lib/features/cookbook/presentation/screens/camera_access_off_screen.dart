@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -49,7 +51,7 @@ class _CameraAccessOffScreenState extends ConsumerState<CameraAccessOffScreen>
       _openingSettings = false;
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open Settings.')),
+          craveSnackBar(content: Text('Could not open Settings.')),
         );
       }
     }

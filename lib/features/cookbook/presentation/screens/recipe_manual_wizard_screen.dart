@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -155,7 +157,7 @@ class _RecipeManualWizardScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not add that photo. Try again.')),
+          craveSnackBar(content: Text('Could not add that photo. Try again.')),
         );
       }
     }
@@ -186,7 +188,7 @@ class _RecipeManualWizardScreenState
   void _advance() {
     if (_step == 0 && _title.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add a recipe name to continue.')),
+        craveSnackBar(content: Text('Add a recipe name to continue.')),
       );
       return;
     }
@@ -194,7 +196,7 @@ class _RecipeManualWizardScreenState
         _minutes.text.trim().isNotEmpty &&
         _positiveInteger(_minutes.text) == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        craveSnackBar(
           content: Text('Enter the cooking time in whole minutes.'),
         ),
       );
@@ -313,7 +315,7 @@ class _RecipeManualWizardScreenState
     if (_step != 4) return;
     if (_title.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add a recipe name before saving.')),
+        craveSnackBar(content: Text('Add a recipe name before saving.')),
       );
       setState(() => _step = 0);
       return;
@@ -370,7 +372,7 @@ class _RecipeManualWizardScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          craveSnackBar(
             content: Text('Could not save this recipe. Try again.'),
           ),
         );

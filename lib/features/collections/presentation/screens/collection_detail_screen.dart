@@ -237,9 +237,8 @@ class CollectionDetailScreen extends ConsumerWidget {
                           if (recipes[index].durationMinutes != null)
                             '${recipes[index].durationMinutes} min',
                         ].join(' · '),
-                        onTap: () => Navigator.of(
-                          context,
-                        ).pushNamed('/recipe', arguments: recipes[index].id),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed('/recipe', arguments: recipes[index].id),
                       ),
                     ),
             ),

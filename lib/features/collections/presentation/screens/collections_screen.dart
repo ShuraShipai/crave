@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -238,9 +240,9 @@ class CollectionsScreen extends ConsumerWidget {
                           coverUrl: recipes.isEmpty
                               ? null
                               : recipes.first.thumbnailUrl,
-                          onTap: () => Navigator.of(
-                            context,
-                          ).pushNamed('/collection', arguments: item.id),
+                          onTap: () =>
+                              Navigator.of(context)
+                                  .pushNamed('/collection', arguments: item.id),
                         );
                       },
                     ),

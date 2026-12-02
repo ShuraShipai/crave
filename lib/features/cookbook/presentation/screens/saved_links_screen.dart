@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +23,7 @@ class SavedLinksScreen extends ConsumerWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text("Couldn't open this link.")));
+      ).showSnackBar(craveSnackBar(content: Text("Couldn't open this link.")));
     }
   }
 
@@ -101,15 +103,14 @@ class SavedLinksScreen extends ConsumerWidget {
                             await Clipboard.setData(ClipboardData(text: link));
                             if (!context.mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Link copied')),
+                              craveSnackBar(content: Text('Link copied')),
                             );
                           } else if (action == 'convert') {
                             ref
                                 .read(recipeDraftProvider.notifier)
                                 .startFromUrl(link);
-                            Navigator.of(
-                              context,
-                            ).pushNamed('/cookbook/paste-link');
+                            Navigator.of(context)
+                                .pushNamed('/cookbook/paste-link');
                           } else if (action == 'remove') {
                             await ref
                                 .read(savedLinksProvider.notifier)

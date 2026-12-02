@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -79,20 +81,19 @@ class _PasteLinkScreenState extends ConsumerState<PasteLinkScreen> {
       if (!mounted) return;
       if (result == SaveLinkResult.alreadySaved) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          craveSnackBar(
             content: Text('This link is already in your saved links.'),
           ),
         );
         return;
       }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Saved on this device.')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(craveSnackBar(content: Text('Saved on this device.')));
       Navigator.of(context).pop(true);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Couldn't save this link. Try again.")),
+        craveSnackBar(content: Text("Couldn't save this link. Try again.")),
       );
     } finally {
       if (mounted) setState(() => _isWorking = false);

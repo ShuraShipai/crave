@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,7 +36,7 @@ class _LinkImportFailedScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't save this link. Try again.")),
+          craveSnackBar(content: Text("Couldn't save this link. Try again.")),
         );
       }
     } finally {
@@ -81,9 +83,9 @@ class _LinkImportFailedScreenState
               child: FilledButton(
                 onPressed: _saving
                     ? null
-                    : () => Navigator.of(
-                        context,
-                      ).pop(LinkImportFailedAction.retry),
+                    : () =>
+                          Navigator.of(context)
+                              .pop(LinkImportFailedAction.retry),
                 child: const Text('Try again'),
               ),
             ),

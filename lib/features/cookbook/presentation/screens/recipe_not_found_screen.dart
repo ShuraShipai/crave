@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,14 +41,14 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
       if (!mounted) return;
       if (result == SaveLinkResult.alreadySaved) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('This link is already saved.')),
+          craveSnackBar(content: Text('This link is already saved.')),
         );
       }
       Navigator.of(context).pop(true);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not save this link. Try again.')),
+          craveSnackBar(content: Text('Could not save this link. Try again.')),
         );
       }
     } finally {
@@ -96,8 +98,7 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
             ),
             const SizedBox(height: AppSpacing.compact),
             Text(
-              widget.message ??
-                  'The page does not include recipe ingredients and steps. You can still keep the link.',
+              widget.message ?? 'The page does not include recipe ingredients and steps. You can still keep the link.',
               textAlign: TextAlign.center,
               style: AppTypography.body.copyWith(
                 color: AppColors.textSecondary,

@@ -24,9 +24,8 @@ class LocalRecipeStore implements RecipeStore {
     final rows = await _rows();
     return rows
         .map(
-          (row) => RecipeJsonCodec.fromJson(
-            jsonDecode(row) as Map<String, dynamic>,
-          ),
+          (row) =>
+              RecipeJsonCodec.fromJson(jsonDecode(row) as Map<String, dynamic>),
         )
         .toList();
   }

@@ -78,7 +78,9 @@ void main() {
     expect(find.text('Good morning'), findsOneWidget);
   });
 
-  testWidgets('empty cookbook: Add another way opens the add recipe sheet', (tester) async {
+  testWidgets('empty cookbook: Add another way opens the add recipe sheet', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [recipesProvider.overrideWith((ref) async => const [])],

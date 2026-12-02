@@ -1,3 +1,5 @@
+import '../../../../core/widgets/crave_snack_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -88,10 +90,8 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        craveSnackBar(
           content: const Text('Moved to Recently Deleted'),
-          duration: const Duration(seconds: 5),
-          behavior: SnackBarBehavior.floating,
           // Sit just above the floating tab bar, like design 33.
           margin: const EdgeInsets.fromLTRB(
             AppDimensions.screenHorizontalPadding,
