@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
@@ -7,6 +9,8 @@ import 'package:path_provider/path_provider.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+
+Uint8List _encodeJpeg(img.Image image) => img.encodeJpg(image, quality: 92);
 
 class RecipeScanCropScreen extends StatefulWidget {
   const RecipeScanCropScreen({required this.imagePath, super.key});
@@ -32,7 +36,10 @@ class _RecipeScanCropScreenState extends State<RecipeScanCropScreen> {
 
   Future<void> _loadImage() async {
     try {
-      final decoded = img.decodeImage(
+      // Decoding a full camera photo is slow; do it off the main thread so
+      // the screen does not freeze.
+      final decoded = await compute(
+        img.decodeImage,
         await File(widget.imagePath).readAsBytes(),
       );
       if (mounted) {
@@ -117,7 +124,7 @@ class _RecipeScanCropScreenState extends State<RecipeScanCropScreen> {
       final file = File(
         '${directory.path}/crave-scan-${DateTime.now().microsecondsSinceEpoch}.jpg',
       );
-      await file.writeAsBytes(img.encodeJpg(cropped, quality: 92));
+      await file.writeAsBytes(await compute(_encodeJpeg, cropped));
       if (mounted) Navigator.of(context).pop(file.path);
     } catch (_) {
       if (mounted) {
