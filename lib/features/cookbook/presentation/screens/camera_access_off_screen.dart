@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/permission_recovery.dart';
 import '../../application/recipe_draft_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 class CameraAccessOffScreen extends ConsumerStatefulWidget {
   const CameraAccessOffScreen({super.key});
@@ -62,6 +63,10 @@ class _CameraAccessOffScreenState extends ConsumerState<CameraAccessOffScreen>
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
+    appBar: AppBar(
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
+    ),
     body: SafeArea(
       child: Column(
         children: [

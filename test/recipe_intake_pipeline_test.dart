@@ -313,7 +313,7 @@ void main() {
     expect(find.text('5 min timer'), findsOneWidget);
     await tester.tap(find.text('5 min timer'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Remove timer'));
+    await tester.tap(find.byTooltip('Remove timer'));
     await tester.pumpAndSettle();
     expect(find.text('Add timer'), findsOneWidget);
   });

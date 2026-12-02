@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/sheet_title_row.dart';
 import '../../../cookbook/presentation/widgets/pill_button.dart';
 
 /// Sheet content for renaming a collection. Pops the new name.
@@ -30,12 +29,7 @@ class _RenameCollectionSheetState extends State<RenameCollectionSheet> {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(
-        'Rename collection',
-        style: AppTypography.headlineLarge.copyWith(
-          color: AppColors.textPrimary,
-        ),
-      ),
+      SheetTitleRow(title: 'Rename collection'),
       const SizedBox(height: 14),
       TextField(
         controller: _controller,
@@ -46,12 +40,6 @@ class _RenameCollectionSheetState extends State<RenameCollectionSheet> {
       PillButton(
         label: 'Save',
         onPressed: () => Navigator.pop(context, _controller.text.trim()),
-      ),
-      const SizedBox(height: 10),
-      PillButton(
-        label: 'Cancel',
-        secondary: true,
-        onPressed: () => Navigator.pop(context),
       ),
     ],
   );

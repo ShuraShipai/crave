@@ -8,6 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
 import '../../application/recipe_draft_controller.dart';
 import '../widgets/pill_button.dart';
+import '../widgets/screen_back_leading.dart';
 
 class RecipeNotFoundArgs {
   const RecipeNotFoundArgs({required this.uri, this.message});
@@ -61,6 +62,10 @@ class _RecipeNotFoundScreenState extends ConsumerState<RecipeNotFoundScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
+    appBar: AppBar(
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
+    ),
     body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(

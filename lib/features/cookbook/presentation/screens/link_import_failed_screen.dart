@@ -6,6 +6,7 @@ import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/saved_links_controller.dart';
+import '../widgets/screen_back_leading.dart';
 
 enum LinkImportFailedAction { retry, saved }
 
@@ -44,6 +45,10 @@ class _LinkImportFailedScreenState
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
+    appBar: AppBar(
+      leadingWidth: ScreenBackLeading.width,
+      leading: const ScreenBackLeading(),
+    ),
     body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(

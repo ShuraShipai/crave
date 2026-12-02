@@ -6,6 +6,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/recipe_row_with_actions.dart';
+import '../../../../core/widgets/sheet_title_row.dart';
 import '../../../../core/widgets/show_crave_sheet.dart';
 import '../../../cookbook/presentation/widgets/choice_sheet.dart';
 import '../../../cookbook/presentation/widgets/screen_back_leading.dart';
@@ -25,73 +26,35 @@ class CollectionDetailScreen extends ConsumerWidget {
     WidgetRef ref,
     CollectionRecord collection,
   ) async {
-    final action = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) => Container(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
-        decoration: const BoxDecoration(
-          color: AppColors.background,
-          borderRadius: AppRadius.sheetShape,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(4),
-                ),
+    final action = await showCraveSheet<String>(
+      context,
+      (sheetContext) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SheetTitleRow(title: collection.name),
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.edit_outlined),
+              title: const Text('Rename'),
+              onTap: () => Navigator.pop(sheetContext, 'rename'),
+            ),
+          ),
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.delete_outline, color: AppColors.error),
+              title: const Text(
+                'Delete collection',
+                style: TextStyle(color: AppColors.error),
               ),
+              onTap: () => Navigator.pop(sheetContext, 'delete'),
             ),
-            const SizedBox(height: 18),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                collection.name,
-                style: AppTypography.headlineMedium.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-            Material(
-              color: AppColors.background,
-              child: ListTile(
-                leading: const Icon(Icons.edit_outlined),
-                title: const Text('Rename'),
-                onTap: () => Navigator.pop(sheetContext, 'rename'),
-              ),
-            ),
-            Material(
-              color: AppColors.background,
-              child: ListTile(
-                leading: const Icon(
-                  Icons.delete_outline,
-                  color: AppColors.error,
-                ),
-                title: const Text(
-                  'Delete collection',
-                  style: TextStyle(color: AppColors.error),
-                ),
-                onTap: () => Navigator.pop(sheetContext, 'delete'),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12),
-              child: Text(
-                'Recipes stay in your cookbook.',
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-            ),
-            OutlinedButton(
-              onPressed: () => Navigator.pop(sheetContext),
-              child: const Text('Cancel'),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
     if (!context.mounted) return;
@@ -130,10 +93,7 @@ class CollectionDetailScreen extends ConsumerWidget {
       (_) => const ChoiceSheet<bool>(
         title: 'Delete collection?',
         message: 'Recipes stay in your cookbook.',
-        choices: [
-          SheetChoice('Delete collection', true),
-          SheetChoice('Cancel', false, secondary: true),
-        ],
+        choices: [SheetChoice('Delete collection', true)],
       ),
     );
     if (confirmed == true && context.mounted) {

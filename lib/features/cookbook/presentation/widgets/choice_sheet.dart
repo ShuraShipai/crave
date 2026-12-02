@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/sheet_title_row.dart';
 import 'pill_button.dart';
 
 /// One answer in a [ChoiceSheet].
@@ -32,12 +33,7 @@ class ChoiceSheet<T> extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(
-        title,
-        style: AppTypography.headlineLarge.copyWith(
-          color: AppColors.textPrimary,
-        ),
-      ),
+      SheetTitleRow(title: title),
       if (message != null) ...[
         const SizedBox(height: 8),
         Text(

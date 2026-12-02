@@ -430,9 +430,7 @@ class _RecipeManualWizardScreenState
                 controller: _category,
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  hintText: 'Category',
-                ),
+                decoration: const InputDecoration(hintText: 'Category'),
               ),
             ),
             const SizedBox(width: 10),
@@ -440,9 +438,7 @@ class _RecipeManualWizardScreenState
               child: TextField(
                 controller: _minutes,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  hintText: 'Minutes',
-                ),
+                decoration: const InputDecoration(hintText: 'Minutes'),
               ),
             ),
           ],
@@ -872,7 +868,7 @@ class _RecipeManualWizardScreenState
             ),
             Expanded(
               child: _photoAction(
-                icon: Icons.close,
+                icon: Icons.delete_outline,
                 label: 'Remove',
                 onPressed: _photo == null && !showInitialPhoto
                     ? null
