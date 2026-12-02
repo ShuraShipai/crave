@@ -12,6 +12,7 @@ import '../cookbook/application/recipes_provider.dart';
 import '../cookbook/domain/recipe.dart';
 import '../cookbook/domain/recipe_list_rules.dart';
 import '../cookbook/presentation/widgets/recipe_row_with_actions.dart';
+import 'recent_search_row.dart';
 
 const recentSearchesKey = 'crave.recent_searches';
 
@@ -159,7 +160,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 hintStyle: AppTypography.body.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
+                                filled: false,
                                 border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
                                 isDense: true,
                                 contentPadding: EdgeInsets.zero,
                               ),
@@ -227,7 +231,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ),
           for (final item in _recents)
-            InkWell(
+            RecentSearchRow(
+              query: item,
               onTap: () {
                 _controller.text = item;
                 _controller.selection = TextSelection.collapsed(
@@ -235,30 +240,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 );
                 setState(() {});
               },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.history,
-                      color: AppColors.textSecondary,
-                      size: 20,
-                    ),
-                    const SizedBox(width: AppSpacing.medium),
-                    Text(
-                      item,
-                      style: AppTypography.body.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
         ],
         if (query.trim().isNotEmpty) ...[
           Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 4),
+            padding: const EdgeInsets.only(top: 22, bottom: 4),
             child: Text(
               '${results.length} ${results.length == 1 ? 'recipe' : 'recipes'}',
               style: AppTypography.headlineMedium.copyWith(

@@ -23,9 +23,13 @@ class RecipeRowWithActions extends StatelessWidget {
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
     onLongPress: onLongPress,
-    borderRadius: AppRadius.mediumShape,
-    child: Padding(
+    // Design 04, 05: 84 px rows with a hairline underneath.
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 84),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.element),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.divider)),
+      ),
       child: Row(
         children: [
           Container(
@@ -57,7 +61,6 @@ class RecipeRowWithActions extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.headlineSmall.copyWith(
-                    fontSize: 17,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -69,7 +72,7 @@ class RecipeRowWithActions extends StatelessWidget {
                       if (recipe.durationMinutes != null)
                         '${recipe.durationMinutes} min',
                     ].join(' · '),
-                    style: AppTypography.label.copyWith(
+                    style: AppTypography.body.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
