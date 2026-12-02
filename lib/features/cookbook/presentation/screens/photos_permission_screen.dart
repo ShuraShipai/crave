@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../widgets/wizard_back_button.dart';
 
 class PhotosPermissionScreen extends StatelessWidget {
   const PhotosPermissionScreen({super.key});
@@ -14,36 +15,53 @@ class PhotosPermissionScreen extends StatelessWidget {
     body: SafeArea(
       child: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: WizardBackButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 90, 28, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const CircleAvatar(
-                    radius: 48,
-                    backgroundColor: AppColors.peach,
-                    child: Icon(
-                      Icons.photo_library_outlined,
-                      color: AppColors.primary,
-                      size: 32,
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 24,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CircleAvatar(
+                      radius: 48,
+                      backgroundColor: AppColors.peach,
+                      child: Icon(
+                        Icons.photo_library_outlined,
+                        color: AppColors.primary,
+                        size: 32,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Pick a recipe screenshot',
-                    style: AppTypography.headlineLarge.copyWith(
-                      color: AppColors.textPrimary,
+                    const SizedBox(height: 24),
+                    Text(
+                      'Pick a recipe screenshot',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.headlineLarge.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.compact),
-                  Text(
-                    'Crave only sees the photos you choose. Nothing is uploaded.',
-                    style: AppTypography.body.copyWith(
-                      color: AppColors.textSecondary,
+                    const SizedBox(height: AppSpacing.compact),
+                    Text(
+                      'Crave only sees the photos you choose. Nothing is uploaded.',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.body.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -53,27 +71,14 @@ class PhotosPermissionScreen extends StatelessWidget {
               padding: const EdgeInsets.all(
                 AppDimensions.screenHorizontalPadding,
               ),
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: AppDimensions.buttonHeight,
-                    child: FilledButton(
-                      onPressed: () =>
-                          Navigator.of(context).pushNamed('/recipe/screenshot'),
-                      child: const Text('Choose a photo'),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.compact),
-                  SizedBox(
-                    width: double.infinity,
-                    height: AppDimensions.buttonHeight,
-                    child: FilledButton.tonal(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      child: const Text('Not now'),
-                    ),
-                  ),
-                ],
+              child: SizedBox(
+                width: double.infinity,
+                height: AppDimensions.buttonHeight,
+                child: FilledButton(
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed('/recipe/screenshot'),
+                  child: const Text('Choose a photo'),
+                ),
               ),
             ),
           ),

@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../widgets/wizard_back_button.dart';
 
 class CameraPermissionScreen extends StatelessWidget {
   const CameraPermissionScreen({super.key});
@@ -11,16 +12,19 @@ class CameraPermissionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(
-      leading: IconButton(
-        tooltip: 'Back',
-        onPressed: () => Navigator.of(context).maybePop(),
-        icon: const Icon(Icons.arrow_back_ios_new),
-      ),
-    ),
     body: SafeArea(
       child: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: WizardBackButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
           Expanded(
             child: Center(
               child: SingleChildScrollView(
