@@ -44,6 +44,9 @@ class _RecipeImageImportScreenState
       final photo = await _picker.pickImage(
         source: _source,
         imageQuality: 95,
+        // Shrinks big camera photos natively (also straightens them).
+        maxWidth: 2400,
+        maxHeight: 2400,
         requestFullMetadata: false,
       );
       if (!mounted) return;
@@ -121,7 +124,8 @@ class _RecipeImageImportScreenState
         context,
       ).pushNamed<bool>('/recipe/reading', arguments: photo.path);
       if (saved == true && mounted) Navigator.of(context).pop(true);
-    } catch (_) {
+    } catch (error, stack) {
+      debugPrint('Crave: opening the reading screen failed: $error\n$stack');
       if (mounted) {
         setState(() {
           _reading = false;

@@ -51,7 +51,8 @@ class _RecipeReadingScreenState extends ConsumerState<RecipeReadingScreen> {
       } else {
         setState(() => _recognizedText = text.trim());
       }
-    } catch (_) {
+    } catch (error, stack) {
+      debugPrint('Crave: recipe reading failed: $error\n$stack');
       if (mounted) {
         setState(
           () => _error =

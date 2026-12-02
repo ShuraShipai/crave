@@ -79,10 +79,11 @@ private final class RecipeTextRecognitionPlugin: NSObject, FlutterPlugin {
           .joined(separator: "\n")
         DispatchQueue.main.async { result(text) }
       } catch {
+        NSLog("Crave text recognition failed for \(path): \(error)")
         DispatchQueue.main.async {
           result(FlutterError(
             code: "RECIPE_TEXT_RECOGNITION_FAILED",
-            message: "Could not read text from this image.",
+            message: "Could not read text from this image: \(error.localizedDescription)",
             details: nil
           ))
         }
