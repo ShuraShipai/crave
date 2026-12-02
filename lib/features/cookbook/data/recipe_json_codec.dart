@@ -21,6 +21,8 @@ abstract final class RecipeJsonCodec {
     'durationMinutes': recipe.durationMinutes,
     'portions': recipe.portions,
     'yieldUnit': recipe.yieldUnit,
+    'isFavourite': recipe.isFavourite,
+    'deletedAt': recipe.deletedAt?.toUtc().toIso8601String(),
   };
 
   static Recipe fromJson(Map<String, dynamic> json) {
@@ -49,6 +51,8 @@ abstract final class RecipeJsonCodec {
           : durationMinutes,
       portions: isLegacyRecord && portions == 2 ? null : portions,
       yieldUnit: json['yieldUnit'] as String?,
+      isFavourite: json['isFavourite'] as bool? ?? false,
+      deletedAt: DateTime.tryParse(json['deletedAt'] as String? ?? ''),
     );
   }
 }

@@ -6,7 +6,12 @@ import '../data/recipe_store.dart';
 import '../domain/recipe.dart';
 
 final recipesProvider = FutureProvider<List<Recipe>>((ref) async {
-  return ref.watch(recipeStoreProvider).read();
+  final all = await ref.watch(recipeStoreProvider).read();
+  // Recipes in Recently Deleted stay on disk but never show in the app's lists.
+  return [
+    for (final recipe in all)
+      if (recipe.deletedAt == null) recipe,
+  ];
 });
 
 final recipeStoreProvider = Provider<RecipeStore>(
