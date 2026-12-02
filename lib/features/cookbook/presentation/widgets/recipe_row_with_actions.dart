@@ -76,6 +76,11 @@ class RecipeRowWithActions extends StatelessWidget {
               ],
             ),
           ),
+          if (recipe.isFavourite)
+            const Padding(
+              padding: EdgeInsets.only(left: AppSpacing.element),
+              child: Icon(Icons.favorite, size: 18, color: AppColors.primary),
+            ),
         ],
       ),
     ),

@@ -44,28 +44,6 @@ Future<void> showAddRecipeToCollectionsPicker(
   }
 }
 
-Future<void> showRecipeLongPressMenu(
-  BuildContext context,
-  WidgetRef ref,
-  String recipeId,
-) async {
-  final action = await showCraveSheet<String>(
-    context,
-    (sheetContext) => Material(
-      color: Colors.transparent,
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.collections_bookmark_outlined),
-        title: const Text('Add to collection'),
-        onTap: () => Navigator.of(sheetContext, rootNavigator: true).pop('add'),
-      ),
-    ),
-  );
-  if (action == 'add' && context.mounted) {
-    await showAddRecipeToCollectionsPicker(context, ref, recipeId);
-  }
-}
-
 class AddRecipeToCollectionsResult {
   const AddRecipeToCollectionsResult({
     required this.collectionIds,

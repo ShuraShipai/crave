@@ -7,15 +7,20 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../widgets/empty_cookbook_view.dart';
+import '../../application/hidden_recipe_ids.dart';
+import '../../application/recipe_actions.dart';
 import '../../application/recipes_provider.dart';
 import '../../domain/cookbook_greeting.dart';
 import '../../domain/recipe.dart';
 import '../../domain/recipe_list_rules.dart';
+import '../widgets/recipe_actions_sheet.dart';
 import '../widgets/recipe_row_with_actions.dart';
+import '../widgets/recipe_swipe_row.dart';
 import '../widgets/recent_recipe_tile.dart';
 import '../widgets/section_header.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/todays_pick_card.dart';
+import '../../../../core/widgets/show_crave_sheet.dart';
 import '../../../collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
 
 class CookbookHomeScreen extends ConsumerStatefulWidget {
@@ -71,9 +76,57 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
     }
   }
 
+  Future<void> _deleteRecipe(Recipe recipe) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final actions = ref.read(recipeActionsProvider);
+    final hidden = ref.read(hiddenRecipeIdsProvider.notifier);
+    hidden.hide(recipe.id);
+    await actions.moveToRecentlyDeleted(recipe.id);
+    // Keep the row hidden until the refreshed list no longer has it.
+    await ref.read(recipesProvider.future);
+    hidden.show(recipe.id);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Moved to Recently Deleted'),
+          duration: const Duration(seconds: 5),
+          behavior: SnackBarBehavior.floating,
+          // Sit just above the floating tab bar, like design 33.
+          margin: const EdgeInsets.fromLTRB(
+            AppDimensions.screenHorizontalPadding,
+            0,
+            AppDimensions.screenHorizontalPadding,
+            AppDimensions.bottomNavigationHeight + 24 + 8,
+          ),
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () => actions.restore(recipe.id),
+          ),
+        ),
+      );
+  }
+
+  Future<void> _showRecipeActions(Recipe recipe) async {
+    final action = await showCraveSheet<RecipeAction>(
+      context,
+      (_) => RecipeActionsSheet(recipe: recipe),
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case RecipeAction.favourite:
+        await ref.read(recipeActionsProvider).toggleFavourite(recipe.id);
+      case RecipeAction.addToCollection:
+        await showAddRecipeToCollectionsPicker(context, ref, recipe.id);
+      case RecipeAction.delete:
+        await _deleteRecipe(recipe);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final recipesValue = ref.watch(recipesProvider);
+    final hiddenIds = ref.watch(hiddenRecipeIdsProvider);
     final now = (widget.clock ?? DateTime.now)();
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -107,7 +160,10 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
               ),
             ),
           ),
-          data: (recipes) => _buildContent(recipes, now),
+          data: (recipes) => _buildContent([
+            for (final recipe in recipes)
+              if (!hiddenIds.contains(recipe.id)) recipe,
+          ], now),
         ),
       ),
     );
@@ -122,6 +178,9 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
         ).pushNamed('/cookbook/paste-link'),
         onAddAnotherWay: _openAddRecipe,
       );
+    }
+    if (_pick != null && !recipes.any((recipe) => recipe.id == _pick!.id)) {
+      _pick = null;
     }
     _pick ??= recipes.first;
     final recent = recipes.take(4).toList();
@@ -183,11 +242,16 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate((context, index) {
               final recipe = recipes[index];
-              return RecipeRowWithActions(
+              return RecipeSwipeRow(
                 recipe: recipe,
-                onTap: () => _openRecipe(recipe),
-                onLongPress: () =>
-                    showRecipeLongPressMenu(context, ref, recipe.id),
+                onFavourite: () =>
+                    ref.read(recipeActionsProvider).toggleFavourite(recipe.id),
+                onDelete: () => _deleteRecipe(recipe),
+                child: RecipeRowWithActions(
+                  recipe: recipe,
+                  onTap: () => _openRecipe(recipe),
+                  onLongPress: () => _showRecipeActions(recipe),
+                ),
               );
             }, childCount: recipes.length),
           ),

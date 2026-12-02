@@ -269,8 +269,11 @@ void main() {
             home: Scaffold(
               body: Consumer(
                 builder: (context, ref, _) => TextButton(
-                  onPressed: () =>
-                      showRecipeLongPressMenu(context, ref, 'recipe-1'),
+                  onPressed: () => showAddRecipeToCollectionsPicker(
+                    context,
+                    ref,
+                    'recipe-1',
+                  ),
                   child: const Text('Add to collections'),
                 ),
               ),
@@ -279,8 +282,6 @@ void main() {
         ),
       );
       await tester.tap(find.text('Add to collections'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Add to collection'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('New collection'));
       await tester.pumpAndSettle();

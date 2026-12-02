@@ -8,8 +8,7 @@ class SwipeHint extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 8, bottom: 20),
     child: Text(
-      'Swipe a recipe for more options',
-      textAlign: TextAlign.center,
+      'Swipe right to favourite. Swipe left to delete. Undo shows for a few seconds.',
       style: AppTypography.label.copyWith(color: AppColors.textSecondary),
     ),
   );

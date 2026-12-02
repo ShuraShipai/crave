@@ -164,8 +164,10 @@ abstract final class AppTheme {
         showDragHandle: false,
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: foreground,
-        contentTextStyle: AppTypography.body.copyWith(color: background),
+        backgroundColor: isDark ? surface : AppColors.elevatedSurface,
+        contentTextStyle: AppTypography.body.copyWith(color: foreground),
+        actionTextColor: primary,
+        elevation: 3,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(
           borderRadius: AppRadius.mediumShape,
