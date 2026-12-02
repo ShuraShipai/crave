@@ -42,7 +42,9 @@ class _RecipeManualWizardScreenState
   final _category = TextEditingController();
   final _minutes = TextEditingController();
   final _picker = ImagePicker();
-  final _ingredients = <IngredientEntryControllers>[IngredientEntryControllers()];
+  final _ingredients = <IngredientEntryControllers>[
+    IngredientEntryControllers(),
+  ];
   final _method = <MethodStepControllers>[MethodStepControllers()];
   XFile? _photo;
   int _step = 0;
@@ -199,7 +201,8 @@ class _RecipeManualWizardScreenState
     setState(() => _step++);
   }
 
-  void _addIngredient() => setState(() => _ingredients.add(IngredientEntryControllers()));
+  void _addIngredient() =>
+      setState(() => _ingredients.add(IngredientEntryControllers()));
 
   void _removeIngredient(IngredientEntryControllers item) {
     if (_ingredients.length == 1) {
@@ -424,19 +427,35 @@ class _RecipeManualWizardScreenState
         TextField(
           controller: _title,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(labelText: 'Recipe name'),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+          decoration: const InputDecoration(
+            hintText: 'Recipe name',
+            floatingLabelBehavior: FloatingLabelBehavior.never,
+          ),
         ),
-        const SizedBox(height: AppSpacing.element),
-        TextField(
-          controller: _category,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(labelText: 'Category (optional)'),
-        ),
-        const SizedBox(height: AppSpacing.element),
-        TextField(
-          controller: _minutes,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Minutes (optional)'),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _category,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(
+                  hintText: 'Category (optional)',
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: _minutes,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  hintText: 'Minutes (optional)',
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.section),
         Text(
@@ -730,7 +749,10 @@ class _RecipeManualWizardScreenState
     );
   }
 
-  Widget _reviewIngredientRow(IngredientEntryControllers item, RecipeWizardTheme tokens) {
+  Widget _reviewIngredientRow(
+    IngredientEntryControllers item,
+    RecipeWizardTheme tokens,
+  ) {
     final missing = item.amount.text.trim().isEmpty;
     return Container(
       constraints: const BoxConstraints(
@@ -947,7 +969,7 @@ class _RecipeManualWizardScreenState
         if (!didPop) _goBack();
       },
       child: RecipeWizardScaffold(
-        title: _step == 0 ? 'Recipe' : _stepNames[_step],
+        title: _step == 0 ? 'New recipe' : _stepNames[_step],
         step: _step + 1,
         stepName: _step == 4 ? 'Cover' : _stepNames[_step],
         onBack: _goBack,
