@@ -16,6 +16,8 @@ import '../../domain/recipe.dart';
 import '../../domain/recipe_draft.dart';
 import '../../domain/recipe_ingredient_draft.dart';
 import '../../domain/recipe_method_draft.dart';
+import '../widgets/discard_recipe_sheet.dart';
+import '../widgets/ingredient_edit_row.dart';
 import '../widgets/ingredient_entry_controllers.dart';
 import '../widgets/method_step_controllers.dart';
 import '../widgets/recipe_amount_dialog.dart';
@@ -295,22 +297,11 @@ class _RecipeManualWizardScreenState
   }
 
   Future<void> _confirmDiscard() async {
-    final discard = await showDialog<bool>(
+    final discard = await showModalBottomSheet<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Discard this recipe?'),
-        content: const Text('Your changes will be lost.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Keep editing'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Discard'),
-          ),
-        ],
-      ),
+      useRootNavigator: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const DiscardRecipeSheet(),
     );
     if (discard == true && mounted) {
       ref.read(recipeDraftProvider.notifier).startBlank();
@@ -428,7 +419,10 @@ class _RecipeManualWizardScreenState
           controller: _title,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          style: AppTypography.bodyLarge.copyWith(
+            fontWeight: FontWeight.w700,
+            color: tokens.ink,
+          ),
           decoration: const InputDecoration(
             hintText: 'Recipe name',
             floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -465,34 +459,25 @@ class _RecipeManualWizardScreenState
           style: AppTypography.headlineSmall.copyWith(color: tokens.ink),
         ),
         const SizedBox(height: AppSpacing.compact),
-        for (final ingredient in _ingredients) ...[
-          Row(
-            children: [
-              SizedBox(
-                width: 88,
-                child: TextField(
-                  controller: ingredient.amount,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(labelText: 'Amount'),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.compact),
-              Expanded(
-                child: TextField(
-                  controller: ingredient.name,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(labelText: 'Ingredient'),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Remove ingredient',
-                onPressed: () => _removeIngredient(ingredient),
-                icon: const Icon(Icons.remove_circle_outline),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xSmall),
-        ],
+        ReorderableListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          itemCount: _ingredients.length,
+          onReorderItem: (oldIndex, newIndex) => setState(() {
+            final item = _ingredients.removeAt(oldIndex);
+            _ingredients.insert(newIndex, item);
+          }),
+          itemBuilder: (context, index) {
+            final ingredient = _ingredients[index];
+            return IngredientEditRow(
+              key: ObjectKey(ingredient),
+              index: index,
+              controllers: ingredient,
+              onRemove: () => _removeIngredient(ingredient),
+            );
+          },
+        ),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
