@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'dart:convert';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/widgets/crave_round_button.dart';
 import '../widgets/collection_card.dart';
 import '../widgets/empty_state.dart';
 import '../../../../core/widgets/show_crave_sheet.dart';
@@ -37,7 +37,6 @@ extension CollectionRecipeDisplay on cookbook.Recipe {
     ?category,
     if (durationMinutes != null) '$durationMinutes min',
   ].join(' · ');
-  String? get thumbnailUrl => sourceImageUrl;
 }
 
 abstract interface class CollectionStore {
@@ -192,19 +191,30 @@ class CollectionsScreen extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 16, 16),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(
+                AppDimensions.screenHorizontalPadding,
+                0,
+                AppDimensions.screenHorizontalPadding,
+                12,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Expanded(child: SectionHeader('Collections')),
-                  IconButton(
-                    tooltip: 'New collection',
-                    onPressed: () => _createCollection(context, ref),
-                    icon: const Icon(
-                      Icons.add,
-                      size: 26,
-                      color: AppColors.textPrimary,
+                  SizedBox(
+                    height: 52,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Transform.translate(
+                        offset: const Offset(4, 0),
+                        child: CraveRoundButton(
+                          icon: Icons.add,
+                          tooltip: 'New collection',
+                          onPressed: () => _createCollection(context, ref),
+                        ),
+                      ),
                     ),
                   ),
+                  const SectionHeader('Collections'),
                 ],
               ),
             ),
@@ -221,7 +231,7 @@ class CollectionsScreen extends ConsumerWidget {
                             crossAxisCount: 2,
                             crossAxisSpacing: 16,
                             mainAxisSpacing: 18,
-                            childAspectRatio: .72,
+                            mainAxisExtent: 222,
                           ),
                       itemCount: collections.length,
                       itemBuilder: (context, index) {
@@ -237,12 +247,12 @@ class CollectionsScreen extends ConsumerWidget {
                         return CollectionCard(
                           name: item.name,
                           count: recipes.length,
-                          coverUrl: recipes.isEmpty
+                          coverImagePath: recipes.isEmpty
                               ? null
-                              : recipes.first.thumbnailUrl,
-                          onTap: () =>
-                              Navigator.of(context)
-                                  .pushNamed('/collection', arguments: item.id),
+                              : recipes.first.imagePath,
+                          onTap: () => Navigator.of(
+                            context,
+                          ).pushNamed('/collection', arguments: item.id),
                         );
                       },
                     ),

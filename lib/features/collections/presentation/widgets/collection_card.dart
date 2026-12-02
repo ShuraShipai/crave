@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../cookbook/presentation/widgets/recipe_cover_image.dart';
 
+/// One collection tile: the first recipe's photo, the name, the recipe count.
 class CollectionCard extends StatelessWidget {
   const CollectionCard({
     required this.name,
     required this.count,
     required this.onTap,
-    this.coverUrl,
+    this.coverImagePath,
     super.key,
   });
 
   final String name;
   final int count;
-  final String? coverUrl;
+  final String? coverImagePath;
   final VoidCallback onTap;
 
   @override
@@ -26,19 +28,14 @@ class CollectionCard extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(24),
-          child: SizedBox(
+          child: Container(
             width: double.infinity,
             height: 150,
-            child: coverUrl == null || coverUrl!.isEmpty
-                ? _placeholder()
-                : Image.network(
-                    coverUrl!,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => _placeholder(),
-                  ),
+            color: AppColors.peach,
+            child: RecipeCoverImage(imagePath: coverImagePath, iconSize: 38),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
           name,
           maxLines: 1,
@@ -49,20 +46,9 @@ class CollectionCard extends StatelessWidget {
         ),
         Text(
           '$count ${count == 1 ? 'recipe' : 'recipes'}',
-          style: AppTypography.label.copyWith(color: AppColors.textSecondary),
+          style: AppTypography.body.copyWith(color: AppColors.textSecondary),
         ),
       ],
-    ),
-  );
-
-  Widget _placeholder() => ColoredBox(
-    color: AppColors.peach,
-    child: Center(
-      child: Icon(
-        Icons.restaurant_menu,
-        size: 38,
-        color: AppColors.primary.withValues(alpha: .55),
-      ),
     ),
   );
 }

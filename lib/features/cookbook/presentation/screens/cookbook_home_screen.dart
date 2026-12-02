@@ -22,6 +22,7 @@ import '../widgets/recent_recipe_tile.dart';
 import '../widgets/section_header.dart';
 import '../widgets/swipe_hint.dart';
 import '../widgets/todays_pick_card.dart';
+import '../../../../core/widgets/crave_round_button.dart';
 import '../../../../core/widgets/show_crave_sheet.dart';
 import '../../../collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
 
@@ -278,36 +279,10 @@ class _CookbookHomeScreenState extends ConsumerState<CookbookHomeScreen> {
           children: [
             Transform.translate(
               offset: const Offset(4, 0),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.elevatedSurface.withValues(alpha: 0.78),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.textPrimary.withValues(alpha: 0.16),
-                      offset: const Offset(0, 2),
-                      blurRadius: 8,
-                    ),
-                  ],
-                  border: Border.all(
-                    color: AppColors.white.withValues(alpha: 0.47),
-                    width: 0.5,
-                  ),
-                ),
-                child: SizedBox(
-                  width: AppDimensions.iconButtonSize,
-                  height: AppDimensions.iconButtonSize,
-                  child: IconButton(
-                    tooltip: 'Add recipe',
-                    onPressed: _openAddRecipe,
-                    padding: EdgeInsets.zero,
-                    icon: const Icon(
-                      Icons.add,
-                      size: AppDimensions.icon,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
+              child: CraveRoundButton(
+                icon: Icons.add,
+                tooltip: 'Add recipe',
+                onPressed: _openAddRecipe,
               ),
             ),
           ],

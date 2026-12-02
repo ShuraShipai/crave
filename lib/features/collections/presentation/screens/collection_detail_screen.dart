@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
 import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../widgets/empty_state.dart';
-import '../widgets/recipe_row_with_actions.dart';
+import '../../../cookbook/presentation/widgets/recipe_row_with_actions.dart';
+import '../widgets/add_recipe_to_collections_sheet.dart';
+import '../../../../core/widgets/crave_round_button.dart';
 import '../../../../core/widgets/sheet_title_row.dart';
 import '../../../../core/widgets/show_crave_sheet.dart';
 import '../../../cookbook/presentation/widgets/choice_sheet.dart';
-import '../../../cookbook/presentation/widgets/screen_back_leading.dart';
+import '../../../cookbook/presentation/widgets/wizard_back_button.dart';
 import '../widgets/rename_collection_sheet.dart';
 import '../widgets/add_recipes_to_collection_sheet.dart';
 import 'collections_screen.dart';
@@ -173,31 +177,45 @@ class CollectionDetailScreen extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
-              child: Row(
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.only(left: 8),
-                    child: ScreenBackLeading(),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: 'Collection options',
-                    onPressed: () => _showOptions(context, ref, collection),
-                    icon: const Icon(Icons.more_horiz),
-                  ),
-                  IconButton(
-                    tooltip: 'Add recipe',
-                    onPressed: () => _addRecipe(context, ref),
-                    icon: const Icon(Icons.add),
-                  ),
-                ],
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.screenHorizontalPadding,
+              ),
+              child: SizedBox(
+                height: 52,
+                child: Row(
+                  children: [
+                    WizardBackButton(
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      color: AppColors.textPrimary,
+                    ),
+                    const Spacer(),
+                    CraveRoundButton(
+                      icon: Icons.more_horiz,
+                      tooltip: 'Collection options',
+                      onPressed: () => _showOptions(context, ref, collection),
+                    ),
+                    const SizedBox(width: AppSpacing.element),
+                    Transform.translate(
+                      offset: const Offset(4, 0),
+                      child: CraveRoundButton(
+                        icon: Icons.add,
+                        tooltip: 'Add recipe',
+                        onPressed: () => _addRecipe(context, ref),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             SizedBox(
               width: double.infinity,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 2, 20, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.screenHorizontalPadding,
+                  8,
+                  AppDimensions.screenHorizontalPadding,
+                  4,
+                ),
                 child: Text(
                   collection.name,
                   style: AppTypography.screenTitle.copyWith(
@@ -209,10 +227,15 @@ class CollectionDetailScreen extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.screenHorizontalPadding,
+                  0,
+                  AppDimensions.screenHorizontalPadding,
+                  8,
+                ),
                 child: Text(
                   '${recipes.length} ${recipes.length == 1 ? 'recipe' : 'recipes'}',
-                  style: AppTypography.label.copyWith(
+                  style: AppTypography.body.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -224,21 +247,21 @@ class CollectionDetailScreen extends ConsumerWidget {
                       title: 'No recipes here yet',
                       message: 'Add recipes from your cookbook.',
                     )
-                  : ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.screenHorizontalPadding,
+                      ),
                       itemCount: recipes.length,
-                      separatorBuilder: (_, _) =>
-                          const Divider(height: 1, color: AppColors.divider),
                       itemBuilder: (context, index) => RecipeRowWithActions(
-                        title: recipes[index].title,
-                        subtitle: [
-                          if (recipes[index].category != null)
-                            recipes[index].category!,
-                          if (recipes[index].durationMinutes != null)
-                            '${recipes[index].durationMinutes} min',
-                        ].join(' · '),
-                        onTap: () => Navigator.of(context)
-                            .pushNamed('/recipe', arguments: recipes[index].id),
+                        recipe: recipes[index],
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed('/recipe', arguments: recipes[index].id),
+                        onLongPress: () => showAddRecipeToCollectionsPicker(
+                          context,
+                          ref,
+                          recipes[index].id,
+                        ),
                       ),
                     ),
             ),
