@@ -11,6 +11,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../application/recipe_draft_controller.dart';
 import '../widgets/recipe_data.dart';
+import '../widgets/ingredient_entry_controllers.dart';
+import '../widgets/method_step_controllers.dart';
+import '../widgets/recipe_amount_dialog.dart';
+import '../widgets/recipe_timer_dialog.dart';
+import '../widgets/recipe_timer_dialog_result.dart';
 import '../../../collections/presentation/screens/collections_screen.dart';
 import '../widgets/recipe_wizard_components.dart';
 import '../widgets/recipe_wizard_theme.dart';
@@ -23,156 +28,14 @@ class RecipeManualWizardScreen extends ConsumerStatefulWidget {
       _RecipeManualWizardScreenState();
 }
 
-class _IngredientDraft {
-  _IngredientDraft({String amount = '', String name = ''})
-    : amount = TextEditingController(text: amount),
-      name = TextEditingController(text: name);
-
-  final TextEditingController amount;
-  final TextEditingController name;
-
-  void dispose() {
-    amount.dispose();
-    name.dispose();
-  }
-}
-
-class _MethodDraft {
-  _MethodDraft({String text = ''})
-    : id = DateTime.now().microsecondsSinceEpoch.toString(),
-      text = TextEditingController(text: text);
-
-  final String id;
-  final TextEditingController text;
-  final FocusNode focusNode = FocusNode();
-  int? timerMinutes;
-
-  void dispose() {
-    text.dispose();
-    focusNode.dispose();
-  }
-}
-
-class _TimerDialogResult {
-  const _TimerDialogResult.set(this.minutes) : remove = false;
-  const _TimerDialogResult.remove() : minutes = null, remove = true;
-
-  final int? minutes;
-  final bool remove;
-}
-
-class _TimerDialog extends StatefulWidget {
-  const _TimerDialog({this.initialMinutes});
-
-  final int? initialMinutes;
-
-  @override
-  State<_TimerDialog> createState() => _TimerDialogState();
-}
-
-class _TimerDialogState extends State<_TimerDialog> {
-  late final TextEditingController _controller = TextEditingController(
-    text: widget.initialMinutes?.toString() ?? '',
-  );
-
-  int? _positiveInteger(String value) {
-    final result = int.tryParse(value.trim());
-    return result != null && result > 0 ? result : null;
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Add a timer'),
-    content: TextField(
-      controller: _controller,
-      autofocus: true,
-      keyboardType: TextInputType.number,
-      decoration: const InputDecoration(labelText: 'Minutes'),
-    ),
-    actions: [
-      if (widget.initialMinutes != null)
-        TextButton(
-          onPressed: () =>
-              Navigator.pop(context, const _TimerDialogResult.remove()),
-          child: const Text('Remove timer'),
-        ),
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
-      ),
-      FilledButton(
-        onPressed: () {
-          final minutes = _positiveInteger(_controller.text);
-          if (minutes != null) {
-            Navigator.pop(context, _TimerDialogResult.set(minutes));
-          }
-        },
-        child: const Text('Save timer'),
-      ),
-    ],
-  );
-}
-
-class _AmountDialog extends StatefulWidget {
-  const _AmountDialog({
-    required this.ingredientName,
-    required this.initialAmount,
-  });
-
-  final String ingredientName;
-  final String initialAmount;
-
-  @override
-  State<_AmountDialog> createState() => _AmountDialogState();
-}
-
-class _AmountDialogState extends State<_AmountDialog> {
-  late final TextEditingController _controller = TextEditingController(
-    text: widget.initialAmount,
-  );
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text('Set the ${widget.ingredientName} amount'),
-    content: TextField(
-      controller: _controller,
-      autofocus: true,
-      textCapitalization: TextCapitalization.sentences,
-      decoration: const InputDecoration(hintText: 'e.g. 200 g'),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Cancel'),
-      ),
-      FilledButton(
-        onPressed: () => Navigator.pop(context, _controller.text),
-        child: const Text('Save amount'),
-      ),
-    ],
-  );
-}
-
 class _RecipeManualWizardScreenState
     extends ConsumerState<RecipeManualWizardScreen> {
   final _title = TextEditingController();
   final _category = TextEditingController();
   final _minutes = TextEditingController();
   final _picker = ImagePicker();
-  final _ingredients = <_IngredientDraft>[_IngredientDraft()];
-  final _method = <_MethodDraft>[_MethodDraft()];
+  final _ingredients = <IngredientEntryControllers>[IngredientEntryControllers()];
+  final _method = <MethodStepControllers>[MethodStepControllers()];
   XFile? _photo;
   int _step = 0;
   int? _yieldCount;
@@ -214,7 +77,7 @@ class _RecipeManualWizardScreenState
     _ingredients
       ..clear()
       ..addAll(recipe.ingredients.map(_ingredientFromLine));
-    if (_ingredients.isEmpty) _ingredients.add(_IngredientDraft());
+    if (_ingredients.isEmpty) _ingredients.add(IngredientEntryControllers());
 
     for (final item in _method) {
       item.dispose();
@@ -223,15 +86,15 @@ class _RecipeManualWizardScreenState
       ..clear()
       ..addAll([
         for (var index = 0; index < recipe.method.length; index++)
-          _MethodDraft(text: _cleanMethodStep(recipe.method[index]))
+          MethodStepControllers(text: _cleanMethodStep(recipe.method[index]))
             ..timerMinutes = index < recipe.methodTimersMinutes.length
                 ? recipe.methodTimersMinutes[index]
                 : null,
       ]);
-    if (_method.isEmpty) _method.add(_MethodDraft());
+    if (_method.isEmpty) _method.add(MethodStepControllers());
   }
 
-  _IngredientDraft _ingredientFromLine(String source) {
+  IngredientEntryControllers _ingredientFromLine(String source) {
     final line = source
         .replaceFirst(RegExp(r'^\s*(?:[-•*]|\d+[.)])\s*'), '')
         .trim();
@@ -239,9 +102,9 @@ class _RecipeManualWizardScreenState
       r'^((?:\d+\s+)?\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½¼¾⅓⅔])\s*(g|kg|mg|ml|l|tsp|tbsp|cups?|oz|lb|pinch|cloves?)?\s+(.+)$',
       caseSensitive: false,
     ).firstMatch(line);
-    if (match == null) return _IngredientDraft(name: line);
+    if (match == null) return IngredientEntryControllers(name: line);
     final unit = match.group(2);
-    return _IngredientDraft(
+    return IngredientEntryControllers(
       amount: [match.group(1), ?unit].join(' '),
       name: match.group(3)!.trim(),
     );
@@ -255,10 +118,10 @@ class _RecipeManualWizardScreenState
       )
       .trim();
 
-  List<_IngredientDraft> get _namedIngredients =>
+  List<IngredientEntryControllers> get _namedIngredients =>
       _ingredients.where((item) => item.name.text.trim().isNotEmpty).toList();
 
-  List<_IngredientDraft> get _missingAmounts => _namedIngredients
+  List<IngredientEntryControllers> get _missingAmounts => _namedIngredients
       .where((item) => item.amount.text.trim().isEmpty)
       .toList();
 
@@ -298,7 +161,7 @@ class _RecipeManualWizardScreenState
     )).path;
   }
 
-  List<_MethodDraft> get _writtenSteps =>
+  List<MethodStepControllers> get _writtenSteps =>
       _method.where((step) => step.text.text.trim().isNotEmpty).toList();
 
   int? _positiveInteger(String value) {
@@ -328,9 +191,9 @@ class _RecipeManualWizardScreenState
     setState(() => _step++);
   }
 
-  void _addIngredient() => setState(() => _ingredients.add(_IngredientDraft()));
+  void _addIngredient() => setState(() => _ingredients.add(IngredientEntryControllers()));
 
-  void _removeIngredient(_IngredientDraft item) {
+  void _removeIngredient(IngredientEntryControllers item) {
     if (_ingredients.length == 1) {
       item.amount.clear();
       item.name.clear();
@@ -346,27 +209,27 @@ class _RecipeManualWizardScreenState
       _method.last.focusNode.requestFocus();
       return;
     }
-    final step = _MethodDraft();
+    final step = MethodStepControllers();
     setState(() => _method.add(step));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) step.focusNode.requestFocus();
     });
   }
 
-  Future<void> _editTimer(_MethodDraft item) async {
-    final result = await showDialog<_TimerDialogResult>(
+  Future<void> _editTimer(MethodStepControllers item) async {
+    final result = await showDialog<RecipeTimerDialogResult>(
       context: context,
-      builder: (_) => _TimerDialog(initialMinutes: item.timerMinutes),
+      builder: (_) => RecipeTimerDialog(initialMinutes: item.timerMinutes),
     );
     if (result != null && mounted) {
       setState(() => item.timerMinutes = result.remove ? null : result.minutes);
     }
   }
 
-  Future<bool> _setMissingAmount(_IngredientDraft item) async {
+  Future<bool> _setMissingAmount(IngredientEntryControllers item) async {
     final amount = await showDialog<String>(
       context: context,
-      builder: (_) => _AmountDialog(
+      builder: (_) => RecipeAmountDialog(
         ingredientName: item.name.text.trim(),
         initialAmount: item.amount.text,
       ),
@@ -866,7 +729,7 @@ class _RecipeManualWizardScreenState
     );
   }
 
-  Widget _reviewIngredientRow(_IngredientDraft item, RecipeWizardTheme tokens) {
+  Widget _reviewIngredientRow(IngredientEntryControllers item, RecipeWizardTheme tokens) {
     final missing = item.amount.text.trim().isEmpty;
     return Container(
       constraints: const BoxConstraints(
