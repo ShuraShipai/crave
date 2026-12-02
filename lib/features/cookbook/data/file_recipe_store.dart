@@ -18,13 +18,20 @@ import 'recipe_store.dart';
 /// If [legacy] is given, recipes saved by the older store are copied across
 /// the first time this store is used. The legacy data is never deleted.
 class FileRecipeStore implements RecipeStore {
-  FileRecipeStore({Future<Directory> Function()? directory, this.legacy})
-    : _directory = directory ?? _defaultDirectory;
+  FileRecipeStore({
+    Future<Directory> Function()? directory,
+    Future<Directory> Function()? documentsDirectory,
+    this.legacy,
+  }) : _directory = directory ?? _defaultDirectory,
+       _documents = documentsDirectory ?? getApplicationDocumentsDirectory;
 
   static const migrationMarkerName = '.migrated_from_legacy';
 
   final RecipeStore? legacy;
   final Future<Directory> Function() _directory;
+  final Future<Directory> Function() _documents;
+
+  static const _imageFolder = 'recipe_images';
 
   Future<void> _queue = Future.value();
   Future<void>? _migration;
@@ -71,6 +78,36 @@ class FileRecipeStore implements RecipeStore {
     }
   }
 
+  /// Cover photos are saved under Documents/recipe_images. iOS can change the
+  /// full path of the Documents folder (app update, restore from backup), so
+  /// only the part after Documents is stored.
+  static String? _toStoredImagePath(String? path, String documents) {
+    if (path == null) return null;
+    if (path.startsWith('$documents/')) {
+      return path.substring(documents.length + 1);
+    }
+    final marker = '/$_imageFolder/';
+    final at = path.lastIndexOf(marker);
+    if (path.startsWith('/') && at >= 0) return path.substring(at + 1);
+    return path;
+  }
+
+  /// Rebuilds the full path under the current Documents folder. A full path
+  /// saved by an older version whose folder has moved is repaired the same way.
+  static Recipe _withResolvedImage(Recipe recipe, String documents) {
+    final path = recipe.imagePath;
+    if (path == null) return recipe;
+    String? resolved;
+    if (!path.startsWith('/')) {
+      resolved = '$documents/$path';
+    } else if (!File(path).existsSync()) {
+      final marker = '/$_imageFolder/';
+      final at = path.lastIndexOf(marker);
+      if (at >= 0) resolved = '$documents${path.substring(at)}';
+    }
+    return resolved == null ? recipe : recipe.withImagePath(resolved);
+  }
+
   File _fileFor(Directory directory, String id) {
     final safe = id.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
     return File('${directory.path}/$safe.json');
@@ -79,22 +116,24 @@ class FileRecipeStore implements RecipeStore {
   Future<void> _write(Directory directory, Recipe recipe) async {
     final target = _fileFor(directory, recipe.id);
     final temporary = File('${target.path}.tmp');
-    await temporary.writeAsString(
-      jsonEncode(RecipeJsonCodec.toJson(recipe)),
-      flush: true,
-    );
+    final documents = (await _documents()).path;
+    final json = RecipeJsonCodec.toJson(recipe);
+    json['imagePath'] = _toStoredImagePath(recipe.imagePath, documents);
+    await temporary.writeAsString(jsonEncode(json), flush: true);
     await temporary.rename(target.path);
   }
 
   @override
   Future<List<Recipe>> read() => _serialized(() async {
     final directory = await _ready();
+    final documents = (await _documents()).path;
     final recipes = <Recipe>[];
     await for (final entry in directory.list()) {
       if (entry is! File || !entry.path.endsWith('.json')) continue;
       try {
         final json = jsonDecode(await entry.readAsString());
-        recipes.add(RecipeJsonCodec.fromJson(json as Map<String, dynamic>));
+        final recipe = RecipeJsonCodec.fromJson(json as Map<String, dynamic>);
+        recipes.add(_withResolvedImage(recipe, documents));
       } catch (_) {
         // A damaged file is skipped and left on disk, never deleted, so it
         // can still be recovered by hand.

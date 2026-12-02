@@ -28,4 +28,21 @@ class Recipe {
   final int? durationMinutes;
   final int? portions;
   final String? yieldUnit;
+
+  /// The same recipe with a different cover photo path.
+  Recipe withImagePath(String? path) => Recipe(
+    id: id,
+    title: title,
+    ingredients: ingredients,
+    method: method,
+    methodTimersMinutes: methodTimersMinutes,
+    imagePath: path,
+    sourceImageUrl: sourceImageUrl,
+    sourcePublisher: sourcePublisher,
+    sourceUrl: sourceUrl,
+    category: category,
+    durationMinutes: durationMinutes,
+    portions: portions,
+    yieldUnit: yieldUnit,
+  );
 }

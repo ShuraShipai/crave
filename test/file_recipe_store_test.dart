@@ -28,18 +28,30 @@ class _FakeLegacyStore implements RecipeStore {
   Future<void> delete(String recipeId) async {}
 }
 
+Recipe _withPhoto(String id, String path) => Recipe(
+  id: id,
+  title: 'Photo $id',
+  ingredients: const ['x'],
+  imagePath: path,
+);
+
 void main() {
   late Directory dir;
+  late Directory docs;
 
   setUp(() async {
-    dir = await Directory.systemTemp.createTemp('crave_recipes_');
+    docs = await Directory.systemTemp.createTemp('crave_docs_');
+    dir = Directory('${docs.path}/recipes');
   });
   tearDown(() async {
-    if (await dir.exists()) await dir.delete(recursive: true);
+    if (await docs.exists()) await docs.delete(recursive: true);
   });
 
-  FileRecipeStore store({RecipeStore? legacy}) =>
-      FileRecipeStore(directory: () async => dir, legacy: legacy);
+  FileRecipeStore store({RecipeStore? legacy}) => FileRecipeStore(
+    directory: () async => dir,
+    documentsDirectory: () async => docs,
+    legacy: legacy,
+  );
 
   test('saves and reads recipes back, oldest first', () async {
     final s = store();
@@ -138,6 +150,53 @@ void main() {
     final s = store(legacy: failing);
     expect(await s.read(), isEmpty);
     expect((await s.read()).single.title, 'Old');
+  });
+
+  test('cover photo path is stored relative to Documents', () async {
+    final s = store();
+    await s.save(_withPhoto('1', '${docs.path}/recipe_images/9.jpg'));
+    final raw = File('${dir.path}/1.json').readAsStringSync();
+    expect(raw.contains('"imagePath":"recipe_images/9.jpg"'), isTrue);
+    expect(raw.contains(docs.path), isFalse);
+    expect(
+      (await s.read()).single.imagePath,
+      '${docs.path}/recipe_images/9.jpg',
+    );
+  });
+
+  test('photo still found when the Documents folder has moved', () async {
+    final s = store();
+    await s.save(_withPhoto('1', '${docs.path}/recipe_images/9.jpg'));
+    // Simulate iOS giving the app a new container path.
+    final moved = Directory('${docs.path}_moved');
+    await docs.rename(moved.path);
+    docs = moved;
+    final after = FileRecipeStore(
+      directory: () async => Directory('${docs.path}/recipes'),
+      documentsDirectory: () async => docs,
+    );
+    expect(
+      (await after.read()).single.imagePath,
+      '${docs.path}/recipe_images/9.jpg',
+    );
+  });
+
+  test('old absolute path from a moved container is repaired', () async {
+    final legacy = _FakeLegacyStore([
+      _withPhoto('7', '/var/mobile/OLD-UUID/Documents/recipe_images/7.jpg'),
+    ]);
+    final all = await store(legacy: legacy).read();
+    expect(all.single.imagePath, '${docs.path}/recipe_images/7.jpg');
+    expect(
+      legacy.recipes.single.imagePath,
+      '/var/mobile/OLD-UUID/Documents/recipe_images/7.jpg',
+    );
+  });
+
+  test('a photo outside Documents keeps its path', () async {
+    final s = store();
+    await s.save(_withPhoto('1', '/tmp/somewhere/else.jpg'));
+    expect((await s.read()).single.imagePath, '/tmp/somewhere/else.jpg');
   });
 }
 
