@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widgets/collection_card.dart';
 import '../widgets/empty_state.dart';
+import '../../../../core/widgets/show_crave_sheet.dart';
 import '../widgets/new_collection_sheet.dart';
 import '../widgets/section_header.dart';
 import '../../../cookbook/application/recipes_provider.dart' as cookbook;
@@ -171,12 +172,9 @@ class CollectionsScreen extends ConsumerWidget {
   const CollectionsScreen({super.key});
 
   Future<void> _createCollection(BuildContext context, WidgetRef ref) async {
-    final name = await showModalBottomSheet<String>(
-      context: context,
-      useRootNavigator: true,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const NewCollectionSheet(),
+    final name = await showCraveSheet<String>(
+      context,
+      (_) => const NewCollectionSheet(),
     );
     if (name != null && name.trim().isNotEmpty) {
       await ref.read(collectionsProvider.notifier).create(name.trim());

@@ -59,15 +59,15 @@ void main() {
     );
     await tester.tap(find.byTooltip('New collection'));
     await tester.pumpAndSettle();
-    final create = tester.widget<ElevatedButton>(
-      find.widgetWithText(ElevatedButton, 'Create'),
+    final create = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Create'),
     );
     expect(create.onPressed, isNull);
     await tester.enterText(find.byType(TextField), '  Weeknight meals  ');
     await tester.pump();
     expect(
       tester
-          .widget<ElevatedButton>(find.widgetWithText(ElevatedButton, 'Create'))
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Create'))
           .onPressed,
       isNotNull,
     );
@@ -205,7 +205,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'Sunday brunch');
       await tester.pump();
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Create'));
       await tester.pumpAndSettle();
       expect(persistedCollections.collections, hasLength(1));
       expect(find.byType(NewCollectionSheet), findsNothing);

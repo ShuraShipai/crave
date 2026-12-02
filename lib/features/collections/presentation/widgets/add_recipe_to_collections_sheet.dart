@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/show_crave_sheet.dart';
 import '../screens/collections_screen.dart';
 
 Future<void> showAddRecipeToCollectionsPicker(
@@ -15,41 +14,15 @@ Future<void> showAddRecipeToCollectionsPicker(
   await controller.ensureLoaded();
   if (!context.mounted) return;
   final collections = ref.read(collectionsProvider);
-  final result = await showModalBottomSheet<AddRecipeToCollectionsResult>(
-    context: context,
-    useRootNavigator: true,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (sheetContext) {
-      final media = MediaQuery.of(sheetContext);
-      final availableHeight = media.size.height - media.viewInsets.bottom;
-      final colors = Theme.of(sheetContext).colorScheme;
-      return AnimatedPadding(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOut,
-        padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-        child: Container(
-          constraints: BoxConstraints(
-            minHeight: availableHeight * .42,
-            maxHeight: availableHeight * .78,
-          ),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: AppRadius.sheetShape,
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: AddRecipeToCollectionsSheet(
-              collections: collections,
-              selectedCollectionIds: {
-                for (final collection in collections)
-                  if (collection.recipeIds.contains(recipeId)) collection.id,
-              },
-            ),
-          ),
-        ),
-      );
-    },
+  final result = await showCraveSheet<AddRecipeToCollectionsResult>(
+    context,
+    (_) => AddRecipeToCollectionsSheet(
+      collections: collections,
+      selectedCollectionIds: {
+        for (final collection in collections)
+          if (collection.recipeIds.contains(recipeId)) collection.id,
+      },
+    ),
   );
   if (result == null || !context.mounted) return;
   final selectedIds = {...result.collectionIds};
@@ -76,24 +49,15 @@ Future<void> showRecipeLongPressMenu(
   WidgetRef ref,
   String recipeId,
 ) async {
-  final action = await showModalBottomSheet<String>(
-    context: context,
-    useRootNavigator: true,
-    backgroundColor: Colors.transparent,
-    builder: (_) => Container(
-      decoration: const BoxDecoration(
-        color: AppColors.background,
-        borderRadius: AppRadius.sheetShape,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: SafeArea(
-          child: ListTile(
-            leading: const Icon(Icons.collections_bookmark_outlined),
-            title: const Text('Add to collection'),
-            onTap: () => Navigator.of(context, rootNavigator: true).pop('add'),
-          ),
-        ),
+  final action = await showCraveSheet<String>(
+    context,
+    (sheetContext) => Material(
+      color: Colors.transparent,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.collections_bookmark_outlined),
+        title: const Text('Add to collection'),
+        onTap: () => Navigator.of(sheetContext, rootNavigator: true).pop('add'),
       ),
     ),
   );
@@ -143,125 +107,104 @@ class _AddRecipeToCollectionsSheetState
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final foreground = scheme.onSurface;
-    final height =
-        MediaQuery.sizeOf(context).height -
-        MediaQuery.viewInsetsOf(context).bottom;
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: height * .38),
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 5,
-                  margin: const EdgeInsets.only(bottom: 14),
-                  decoration: BoxDecoration(
-                    color: scheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Add to collection',
-                  style: AppTypography.headlineLarge.copyWith(
-                    color: foreground,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: ListView.builder(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.zero,
-                  itemCount: widget.collections.length,
-                  itemBuilder: (context, index) {
-                    final collection = widget.collections[index];
-                    final checked = _selected.contains(collection.id);
-                    return Semantics(
-                      checked: checked,
-                      button: true,
-                      child: InkWell(
-                        onTap: () => _toggle(collection.id, !checked),
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 56),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: scheme.outlineVariant),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  collection.name,
-                                  style: AppTypography.body.copyWith(
-                                    color: foreground,
-                                  ),
-                                ),
-                              ),
-                              _CollectionCheck(selected: checked),
-                            ],
-                          ),
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .6,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Add to collection',
+              style: AppTypography.headlineLarge.copyWith(color: foreground),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Flexible(
+            child: ListView.builder(
+              shrinkWrap: true,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.zero,
+              itemCount: widget.collections.length,
+              itemBuilder: (context, index) {
+                final collection = widget.collections[index];
+                final checked = _selected.contains(collection.id);
+                return Semantics(
+                  checked: checked,
+                  button: true,
+                  child: InkWell(
+                    onTap: () => _toggle(collection.id, !checked),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 56),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: scheme.outlineVariant),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-              if (_creating)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: TextField(
-                    controller: _newName,
-                    autofocus: true,
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(
-                      hintText: 'Collection name',
-                    ),
-                    onChanged: (_) => setState(() {}),
-                  ),
-                )
-              else
-                SizedBox(
-                  width: double.infinity,
-                  child: TextButton.icon(
-                    onPressed: () => setState(() => _creating = true),
-                    style: TextButton.styleFrom(
-                      alignment: Alignment.centerLeft,
-                      minimumSize: const Size(44, 48),
-                    ),
-                    icon: const Icon(Icons.add),
-                    label: const Text('New collection'),
-                  ),
-                ),
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: FilledButton(
-                  onPressed: _creating && _newName.text.trim().isEmpty
-                      ? null
-                      : () => Navigator.of(context).pop(
-                          AddRecipeToCollectionsResult(
-                            collectionIds: _selected,
-                            newCollectionName: _creating
-                                ? _newName.text.trim()
-                                : null,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              collection.name,
+                              style: AppTypography.body.copyWith(
+                                color: foreground,
+                              ),
+                            ),
                           ),
-                        ),
-                  child: const Text('Done'),
-                ),
-              ),
-            ],
+                          _CollectionCheck(selected: checked),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
-        ),
+          if (_creating)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: TextField(
+                controller: _newName,
+                autofocus: true,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(hintText: 'Collection name'),
+                onChanged: (_) => setState(() {}),
+              ),
+            )
+          else
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _creating = true),
+                style: TextButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  minimumSize: const Size(44, 48),
+                ),
+                icon: const Icon(Icons.add),
+                label: const Text('New collection'),
+              ),
+            ),
+          SizedBox(
+            width: double.infinity,
+            height: 54,
+            child: FilledButton(
+              onPressed: _creating && _newName.text.trim().isEmpty
+                  ? null
+                  : () => Navigator.of(context).pop(
+                      AddRecipeToCollectionsResult(
+                        collectionIds: _selected,
+                        newCollectionName: _creating
+                            ? _newName.text.trim()
+                            : null,
+                      ),
+                    ),
+              child: const Text('Done'),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -6,7 +6,9 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/recipe_row_with_actions.dart';
-import '../widgets/rename_collection_dialog.dart';
+import '../../../../core/widgets/show_crave_sheet.dart';
+import '../../../cookbook/presentation/widgets/choice_sheet.dart';
+import '../widgets/rename_collection_sheet.dart';
 import '../widgets/add_recipes_to_collection_sheet.dart';
 import 'collections_screen.dart';
 import '../../../cookbook/application/recipes_provider.dart' as cookbook;
@@ -106,9 +108,9 @@ class CollectionDetailScreen extends ConsumerWidget {
     WidgetRef ref,
     CollectionRecord collection,
   ) async {
-    final name = await showDialog<String>(
-      context: context,
-      builder: (_) => RenameCollectionDialog(initialName: collection.name),
+    final name = await showCraveSheet<String>(
+      context,
+      (_) => RenameCollectionSheet(initialName: collection.name),
     );
     if (name != null && name.trim().isNotEmpty) {
       await ref
@@ -122,20 +124,14 @@ class CollectionDetailScreen extends ConsumerWidget {
     WidgetRef ref,
     CollectionRecord collection,
   ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete collection?'),
-        content: const Text('Recipes stay in your cookbook.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete collection'),
-          ),
+    final confirmed = await showCraveSheet<bool>(
+      context,
+      (_) => const ChoiceSheet<bool>(
+        title: 'Delete collection?',
+        message: 'Recipes stay in your cookbook.',
+        choices: [
+          SheetChoice('Delete collection', true),
+          SheetChoice('Cancel', false, secondary: true),
         ],
       ),
     );

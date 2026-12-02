@@ -16,12 +16,14 @@ import '../../domain/recipe.dart';
 import '../../domain/recipe_draft.dart';
 import '../../domain/recipe_ingredient_draft.dart';
 import '../../domain/recipe_method_draft.dart';
+import '../../../../core/widgets/show_crave_sheet.dart';
+import '../widgets/choice_sheet.dart';
 import '../widgets/discard_recipe_sheet.dart';
 import '../widgets/ingredient_edit_row.dart';
 import '../widgets/ingredient_entry_controllers.dart';
 import '../widgets/method_step_controllers.dart';
-import '../widgets/recipe_amount_dialog.dart';
-import '../widgets/recipe_timer_dialog.dart';
+import '../widgets/recipe_amount_sheet.dart';
+import '../widgets/recipe_timer_sheet.dart';
 import '../widgets/recipe_timer_dialog_result.dart';
 import '../widgets/circle_icon_button.dart';
 import '../widgets/info_note.dart';
@@ -230,9 +232,9 @@ class _RecipeManualWizardScreenState
   }
 
   Future<void> _editTimer(MethodStepControllers item) async {
-    final result = await showDialog<RecipeTimerDialogResult>(
-      context: context,
-      builder: (_) => RecipeTimerDialog(initialMinutes: item.timerMinutes),
+    final result = await showCraveSheet<RecipeTimerDialogResult>(
+      context,
+      (_) => RecipeTimerSheet(initialMinutes: item.timerMinutes),
     );
     if (result != null && mounted) {
       setState(() => item.timerMinutes = result.remove ? null : result.minutes);
@@ -240,9 +242,9 @@ class _RecipeManualWizardScreenState
   }
 
   Future<bool> _setMissingAmount(IngredientEntryControllers item) async {
-    final amount = await showDialog<String>(
-      context: context,
-      builder: (_) => RecipeAmountDialog(
+    final amount = await showCraveSheet<String>(
+      context,
+      (_) => RecipeAmountSheet(
         ingredientName: item.name.text.trim(),
         initialAmount: item.amount.text,
       ),
@@ -297,11 +299,9 @@ class _RecipeManualWizardScreenState
   }
 
   Future<void> _confirmDiscard() async {
-    final discard = await showModalBottomSheet<bool>(
-      context: context,
-      useRootNavigator: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const DiscardRecipeSheet(),
+    final discard = await showCraveSheet<bool>(
+      context,
+      (_) => const DiscardRecipeSheet(),
     );
     if (discard == true && mounted) {
       ref.read(recipeDraftProvider.notifier).startBlank();
@@ -329,20 +329,14 @@ class _RecipeManualWizardScreenState
           )
           .firstOrNull;
       if (duplicate != null && mounted) {
-        final action = await showDialog<String>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: const Text('You already saved this'),
-            content: Text(duplicate.title),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext, 'open'),
-                child: const Text('Open saved recipe'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext, 'copy'),
-                child: const Text('Save a second copy'),
-              ),
+        final action = await showCraveSheet<String>(
+          context,
+          (_) => ChoiceSheet<String>(
+            title: 'You already saved this',
+            message: duplicate.title,
+            choices: const [
+              SheetChoice('Open saved recipe', 'open'),
+              SheetChoice('Save a second copy', 'copy', secondary: true),
             ],
           ),
         );
