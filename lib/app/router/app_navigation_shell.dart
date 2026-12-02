@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -67,11 +66,8 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
     final backgroundColor = theme.brightness == Brightness.dark
         ? AppColors.backgroundDark
         : AppColors.background;
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-    final barBottom = math.max(
-      AppSpacing.medium,
-      bottomInset + AppSpacing.small,
-    );
+    // Design 32: the pill floats 24 px above the bottom edge of the phone.
+    const barBottom = 24.0;
     final contentBottomPadding =
         AppDimensions.bottomNavigationHeight + barBottom + AppSpacing.medium;
 
@@ -129,35 +125,47 @@ class _AppNavigationShellState extends State<AppNavigationShell> {
       (Icons.person_outline, Icons.person),
     ];
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(34),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: tabSurface.withValues(alpha: 0.78),
-            borderRadius: BorderRadius.circular(34),
-            border: Border.all(
-              color: AppColors.white.withValues(alpha: 0.47),
-              width: 0.5,
-            ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(34),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x334A342B),
+            offset: Offset(0, 8),
+            blurRadius: 24,
           ),
-          child: SizedBox(
-            height: AppDimensions.bottomNavigationHeight,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Row(
-                children: [
-                  for (final tab in AppTab.values)
-                    Expanded(
-                      child: _buildTabItem(
-                        tab: tab,
-                        icon: icons[tab.index],
-                        colorScheme: colorScheme,
-                        isDark: isDark,
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(34),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tabSurface.withValues(alpha: isDark ? 0.72 : 0.78),
+              borderRadius: BorderRadius.circular(34),
+              border: Border.all(
+                color: AppColors.white.withValues(alpha: 0.47),
+                width: 0.5,
+              ),
+            ),
+            child: SizedBox(
+              height: AppDimensions.bottomNavigationHeight,
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Row(
+                  children: [
+                    for (final tab in AppTab.values)
+                      Expanded(
+                        child: _buildTabItem(
+                          tab: tab,
+                          icon: icons[tab.index],
+                          colorScheme: colorScheme,
+                          isDark: isDark,
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
