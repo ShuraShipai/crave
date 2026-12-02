@@ -431,7 +431,7 @@ class _RecipeManualWizardScreenState
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(
-                  hintText: 'Category (optional)',
+                  hintText: 'Category',
                 ),
               ),
             ),
@@ -441,7 +441,7 @@ class _RecipeManualWizardScreenState
                 controller: _minutes,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
-                  hintText: 'Minutes (optional)',
+                  hintText: 'Minutes',
                 ),
               ),
             ),
@@ -508,17 +508,18 @@ class _RecipeManualWizardScreenState
                 constraints: const BoxConstraints(
                   minHeight: RecipeWizardTheme.rowMinHeight,
                 ),
+                padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: tokens.divider)),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.row),
+                    // Fixed-width number column so every step's text lines up.
+                    SizedBox(
+                      width: 32,
                       child: Text('${index + 1}', style: tokens.methodNumber),
                     ),
-                    const SizedBox(width: AppSpacing.compact),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -596,8 +597,12 @@ class _RecipeManualWizardScreenState
                     ReorderableDragStartListener(
                       index: index,
                       child: Padding(
-                        padding: EdgeInsets.all(AppSpacing.medium),
-                        child: Icon(Icons.drag_handle, color: tokens.muted),
+                        padding: const EdgeInsets.only(left: 12),
+                        child: Icon(
+                          Icons.drag_handle,
+                          size: 20,
+                          color: tokens.muted,
+                        ),
                       ),
                     ),
                   ],

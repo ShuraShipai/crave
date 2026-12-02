@@ -33,21 +33,23 @@ class IngredientEditRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = RecipeWizardTheme.of(context);
     return Container(
-      constraints: const BoxConstraints(minHeight: 52),
+      constraints: const BoxConstraints(minHeight: 56),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: tokens.divider)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ReorderableDragStartListener(
             index: index,
             child: Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: Icon(Icons.drag_handle, color: tokens.muted),
+              child: Icon(Icons.drag_handle, size: 20, color: tokens.muted),
             ),
           ),
+          // Wide enough for "1 1/2 cups"; design 14 only shows bare numbers.
           SizedBox(
-            width: 64,
+            width: 104,
             child: TextField(
               controller: controllers.amount,
               autocorrect: false,
@@ -63,6 +65,8 @@ class IngredientEditRow extends StatelessWidget {
           Expanded(
             child: TextField(
               controller: controllers.name,
+              minLines: 1,
+              maxLines: 3,
               textCapitalization: TextCapitalization.sentences,
               style: AppTypography.bodyLarge.copyWith(color: tokens.ink),
               decoration: _decoration('Ingredient', tokens.muted),
