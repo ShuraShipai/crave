@@ -2,7 +2,7 @@ import 'package:crave/core/theme/app_theme.dart';
 import 'package:crave/features/cookbook/application/recipe_draft_controller.dart';
 import 'package:crave/features/cookbook/presentation/screens/recipe_manual_wizard_screen.dart';
 import 'package:crave/features/cookbook/presentation/widgets/recipe_data.dart';
-import 'package:crave/features/cookbook/presentation/widgets/recipe_wizard_components.dart';
+import 'package:crave/features/cookbook/presentation/widgets/recipe_wizard_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

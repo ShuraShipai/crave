@@ -17,7 +17,11 @@ import '../widgets/recipe_amount_dialog.dart';
 import '../widgets/recipe_timer_dialog.dart';
 import '../widgets/recipe_timer_dialog_result.dart';
 import '../../../collections/presentation/screens/collections_screen.dart';
-import '../widgets/recipe_wizard_components.dart';
+import '../widgets/circle_icon_button.dart';
+import '../widgets/info_note.dart';
+import '../widgets/pill_button.dart';
+import '../widgets/recipe_wizard_scaffold.dart';
+import '../widgets/yield_segmented_control.dart';
 import '../widgets/recipe_wizard_theme.dart';
 
 class RecipeManualWizardScreen extends ConsumerStatefulWidget {
