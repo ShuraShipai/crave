@@ -102,7 +102,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Step 1 of 5 · Recipe'), findsOneWidget);
-      expect(find.text('Category (optional)'), findsNothing);
+      expect(find.text('Category (optional)'), findsOneWidget);
       expect(find.byType(TextField), findsAtLeastNWidgets(1));
 
       await tester.enterText(find.byType(TextField).first, 'Test recipe');
@@ -200,9 +200,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Recipe Details '), findsOneWidget);
       expect(store.recipes.single.title, 'Test pancakes');
-      expect(collectionStore.collections.single.recipeIds, [
-        store.recipes.single.id,
-      ]);
+      expect(collectionStore.collections.single.recipeIds, isEmpty);
       expect(container.read(recipeDraftProvider).title, isEmpty);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

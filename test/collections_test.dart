@@ -1,6 +1,7 @@
 import 'package:crave/features/collections/presentation/screens/collection_detail_screen.dart';
 import 'package:crave/features/collections/presentation/screens/collections_screen.dart';
-import 'package:crave/features/cookbook/application/recipes_provider.dart' as cookbook;
+import 'package:crave/features/cookbook/application/recipes_provider.dart'
+    as cookbook;
 import 'package:crave/features/cookbook/data/recipe_store.dart' as cookbook;
 import 'package:crave/features/cookbook/domain/recipe.dart' as cookbook;
 import 'package:crave/features/collections/presentation/widgets/add_recipe_to_collections_sheet.dart';
@@ -310,8 +311,12 @@ void main() {
   );
 
   testWidgets(
-    'existing category-matched recipes are backfilled into collections',
+    'a recipe category never links a recipe to a collection by name',
     (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(393, 852);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
       final collectionsStore = _PersistedCollectionStore([
         const CollectionRecord(id: 'moms', name: "Mom's recipes"),
       ]);
@@ -319,7 +324,7 @@ void main() {
         const cookbook.Recipe(
           id: 'recipe-1',
           title: 'Mutton tikka',
-          category: 'Moms recipe',
+          category: "Mom's recipes",
         ),
       ]);
       final container = _newContainer(collectionsStore, recipesStore);
@@ -335,12 +340,43 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Mutton tikka'), findsOneWidget);
-      expect(find.text('1 recipe'), findsOneWidget);
-      expect(collectionsStore.collections.single.recipeIds, ['recipe-1']);
-      expect(collectionsStore.collections.single.categorySyncComplete, isTrue);
+      expect(find.text('Mutton tikka'), findsNothing);
+      expect(collectionsStore.collections.single.recipeIds, isEmpty);
     },
   );
+
+  test('creating a collection never adds recipes by matching names', () async {
+    final collectionsStore = _PersistedCollectionStore();
+    final recipesStore = _PersistedRecipeStore([
+      const cookbook.Recipe(
+        id: 'recipe-1',
+        title: 'Mutton tikka',
+        category: 'Sunday brunch',
+      ),
+    ]);
+    final container = _newContainer(collectionsStore, recipesStore);
+    addTearDown(container.dispose);
+
+    final created = await container
+        .read(collectionsProvider.notifier)
+        .create('Sunday brunch');
+    expect(created!.recipeIds, isEmpty);
+    expect(collectionsStore.collections.single.recipeIds, isEmpty);
+  });
+
+  test('stored recipe ids are kept exactly as saved', () async {
+    final collectionsStore = _PersistedCollectionStore([
+      const CollectionRecord(id: 'a', name: 'A', recipeIds: ['r1', 'r2']),
+    ]);
+    final container = _newContainer(
+      collectionsStore,
+      _PersistedRecipeStore(const []),
+    );
+    addTearDown(container.dispose);
+    final controller = container.read(collectionsProvider.notifier);
+    await controller.ensureLoaded();
+    expect(container.read(collectionsProvider).single.recipeIds, ['r1', 'r2']);
+  });
 }
 
 const _defaultCollections = [
@@ -381,7 +417,6 @@ class _PersistedCollectionStore implements CollectionStore {
           id: item.id,
           name: item.name,
           recipeIds: [...item.recipeIds],
-          categorySyncComplete: item.categorySyncComplete,
         ),
       )
       .toList();
@@ -394,7 +429,6 @@ class _PersistedCollectionStore implements CollectionStore {
             id: item.id,
             name: item.name,
             recipeIds: [...item.recipeIds],
-            categorySyncComplete: item.categorySyncComplete,
           ),
         )
         .toList();

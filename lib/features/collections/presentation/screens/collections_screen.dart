@@ -16,22 +16,16 @@ class CollectionRecord {
     required this.id,
     required this.name,
     this.recipeIds = const [],
-    this.categorySyncComplete = false,
   });
   final String id;
   final String name;
   final List<String> recipeIds;
-  final bool categorySyncComplete;
-  CollectionRecord copyWith({
-    String? name,
-    List<String>? recipeIds,
-    bool? categorySyncComplete,
-  }) => CollectionRecord(
-    id: id,
-    name: name ?? this.name,
-    recipeIds: recipeIds ?? this.recipeIds,
-    categorySyncComplete: categorySyncComplete ?? this.categorySyncComplete,
-  );
+  CollectionRecord copyWith({String? name, List<String>? recipeIds}) =>
+      CollectionRecord(
+        id: id,
+        name: name ?? this.name,
+        recipeIds: recipeIds ?? this.recipeIds,
+      );
 }
 
 extension CollectionRecipeDisplay on cookbook.Recipe {
@@ -63,7 +57,6 @@ class LocalCollectionStore implements CollectionStore {
           name: json['name'] as String,
           recipeIds: (json['recipeIds'] as List<dynamic>? ?? const [])
               .cast<String>(),
-          categorySyncComplete: json['categorySyncComplete'] as bool? ?? false,
         );
       }).toList();
 
@@ -77,7 +70,6 @@ class LocalCollectionStore implements CollectionStore {
                 'id': item.id,
                 'name': item.name,
                 'recipeIds': item.recipeIds,
-                'categorySyncComplete': item.categorySyncComplete,
               }),
             )
             .toList(),
@@ -106,25 +98,7 @@ class CollectionsController extends Notifier<List<CollectionRecord>> {
   }
 
   Future<void> _loadPersistedCollections() async {
-    var collections = await ref.read(collectionStoreProvider).read();
-    if (collections.any((collection) => !collection.categorySyncComplete)) {
-      try {
-        final recipes = await ref.read(cookbook.recipesProvider.future);
-        collections = [
-          for (final collection in collections)
-            if (!collection.categorySyncComplete)
-              collection.copyWith(
-                recipeIds: _recipeIdsForCollection(collection, recipes),
-                categorySyncComplete: true,
-              )
-            else
-              collection,
-        ];
-        await ref.read(collectionStoreProvider).write(collections);
-      } catch (_) {
-        // Leave the sync flag false so a later load can retry the migration.
-      }
-    }
+    final collections = await ref.read(collectionStoreProvider).read();
     _loaded = true;
     state = collections;
   }
@@ -137,16 +111,16 @@ class CollectionsController extends Notifier<List<CollectionRecord>> {
   Future<void> _persist(List<CollectionRecord> value) =>
       ref.read(collectionStoreProvider).write(value);
 
+  /// Makes a new, empty collection. Recipes join a collection only when the
+  /// user adds them (see the Add to collection picker); a recipe's category
+  /// text never links it to a collection.
   Future<CollectionRecord?> create(String name) async {
     await ensureLoaded();
     final trimmed = name.trim();
     if (trimmed.isEmpty) return null;
-    final recipes = await ref.read(cookbook.recipesProvider.future);
     final created = CollectionRecord(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       name: trimmed,
-      recipeIds: _recipeIdsForCollectionName(trimmed, recipes),
-      categorySyncComplete: true,
     );
     state = [...state, created];
     await _persist(state);
@@ -182,25 +156,6 @@ class CollectionsController extends Notifier<List<CollectionRecord>> {
     await _persist(state);
   }
 
-  Future<void> addRecipeToMatchingCollection(
-    String? category,
-    String recipeId,
-  ) async {
-    if (category == null || category.trim().isEmpty) return;
-    await ensureLoaded();
-    final matchingIds = state
-        .where(
-          (collection) =>
-              _collectionCategoryKey(collection.name) ==
-              _collectionCategoryKey(category),
-        )
-        .map((collection) => collection.id)
-        .toList();
-    for (final id in matchingIds) {
-      await addRecipe(id, recipeId);
-    }
-  }
-
   Future<void> setRecipeIds(String id, Iterable<String> recipeIds) async {
     await ensureLoaded();
     final uniqueIds = recipeIds.toSet().toList();
@@ -210,43 +165,6 @@ class CollectionsController extends Notifier<List<CollectionRecord>> {
     ];
     await _persist(state);
   }
-}
-
-List<String> _recipeIdsForCollection(
-  CollectionRecord collection,
-  List<cookbook.Recipe> recipes,
-) => _recipeIdsForCollectionName(
-  collection.name,
-  recipes,
-  existing: collection.recipeIds,
-);
-
-List<String> _recipeIdsForCollectionName(
-  String collectionName,
-  List<cookbook.Recipe> recipes, {
-  Iterable<String> existing = const [],
-}) {
-  final categoryKey = _collectionCategoryKey(collectionName);
-  return {
-    ...existing,
-    for (final recipe in recipes)
-      if (_collectionCategoryKey(recipe.category ?? '') == categoryKey)
-        recipe.id,
-  }.toList();
-}
-
-String _collectionCategoryKey(String value) {
-  final normalized = value
-      .trim()
-      .toLowerCase()
-      .replaceAll(RegExp("['’]"), '')
-      .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
-      .trim();
-  final words = normalized.split(RegExp(r'\s+'));
-  if (words.isNotEmpty && words.last == 'recipes') {
-    words[words.length - 1] = 'recipe';
-  }
-  return words.join(' ');
 }
 
 class CollectionsScreen extends ConsumerWidget {
