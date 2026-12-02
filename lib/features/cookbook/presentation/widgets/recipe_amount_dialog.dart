@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class RecipeAmountDialog extends StatefulWidget {
   const RecipeAmountDialog({
+    super.key,
     required this.ingredientName,
     required this.initialAmount,
   });

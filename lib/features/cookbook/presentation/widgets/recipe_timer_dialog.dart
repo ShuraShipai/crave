@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'recipe_timer_dialog_result.dart';
 
 class RecipeTimerDialog extends StatefulWidget {
-  const RecipeTimerDialog({this.initialMinutes});
+  const RecipeTimerDialog({super.key, this.initialMinutes});
 
   final int? initialMinutes;
 

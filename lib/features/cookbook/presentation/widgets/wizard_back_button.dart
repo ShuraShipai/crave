@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'recipe_wizard_theme.dart';
 
 class WizardBackButton extends StatelessWidget {
-  const WizardBackButton({required this.onPressed, required this.color});
+  const WizardBackButton({
+    required this.onPressed,
+    required this.color,
+    super.key,
+  });
 
   final VoidCallback onPressed;
   final Color color;
